@@ -37,6 +37,9 @@
 		z-index: -1;
 		opacity: 80%;
 		border-radius: 4%;
+        -webkit-backface-visibility: hidden; /* Safari */
+		backface-visibility: hidden;
+    visibility: visible;
     
 	}
 </style>
