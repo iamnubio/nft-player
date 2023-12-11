@@ -48,6 +48,7 @@
 		background-color: #18181565;
 		position: absolute;
 		background: none;
+		padding: 1em;
 		
 		
 	}
