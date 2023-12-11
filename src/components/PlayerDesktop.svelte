@@ -4,6 +4,7 @@
     import VolumeSlider from "./VolumeSlider.svelte";
     import tracks from "../dust.json";
     import "@fontsource/material-symbols-outlined";
+    
 
     let trackPlaying = false;
     let volumemuted = false;
@@ -53,7 +54,6 @@
         lyricsURL = "assets/tracks/" + `${tracks[trackindex].Lyrics}`;
         let imgURL = `${tracks[trackindex].Image}`;
         image = imgURL;
-
 
         getLyrics();
         switchTrack();
@@ -245,6 +245,7 @@
 </audio>
 
 <style>
+    
     .artist-name {
         margin: 0;
     }
@@ -305,8 +306,6 @@
     }
 
     .player {
-        width: 400px;
-        height: 560px;
         margin: auto;
         text-align: center;
         padding: 1em;
@@ -321,48 +320,6 @@
     }
     .albumTitle {
         margin: 0%;
-    }
-
-    :global(.range-slider) {
-        margin-top: 1.25em;
-        margin-bottom: 0em;
-        position: relative;
-        display: flex;
-        user-select: none;
-    }
-
-    :global(.slider) {
-        -webkit-appearance: none;
-        appearance: none;
-        width: 100%;
-        height: 0.4em;
-        outline: none;
-        border-radius: 3px;
-        background: #1f1f1f;
-        box-shadow:
-            inset 3px 3px 6px #000,
-            1px 1px 1px #909090;
-        cursor: pointer;
-    }
-
-    :global(.slider::-webkit-slider-thumb) {
-        -webkit-appearance: none;
-        width: 1.7em;
-        height: 1.7em;
-        z-index: 3;
-        position: relative;
-    }
-
-    :global(.progress) {
-        width: 0;
-        height: 0.4em;
-        border-radius: 3px;
-        background: linear-gradient(90deg, #403601, #ffff01);
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        left: 0;
-        pointer-events: none;
     }
 
     .timeline-slider {
