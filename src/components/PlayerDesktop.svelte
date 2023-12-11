@@ -299,12 +299,6 @@
         color: #fff;
     }
 
-    @media screen and (max-width: 500px) {
-        .btn {
-            font-size: 0.8em;
-        }
-    }
-
     .player {
         margin: auto;
         text-align: center;

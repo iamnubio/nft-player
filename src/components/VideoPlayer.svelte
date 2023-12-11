@@ -13,7 +13,7 @@
 </script>
 
 <video
-    
+    autoplay
     muted
     loop
     poster=""

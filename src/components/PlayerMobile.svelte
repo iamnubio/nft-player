@@ -5,6 +5,7 @@
     import tracks from "../dust.json";
     import "@fontsource/material-symbols-outlined";
 
+
     let trackPlaying = false;
     let volumemuted = false;
     let volume = 0.5;
@@ -53,7 +54,6 @@
         lyricsURL = "assets/tracks/" + `${tracks[trackindex].Lyrics}`;
         let imgURL = `${tracks[trackindex].Image}`;
         image = imgURL;
-
 
         getLyrics();
         switchTrack();
@@ -245,6 +245,7 @@
 </audio>
 
 <style>
+
     .artist-name {
         margin: 0;
     }
@@ -298,12 +299,6 @@
         color: #fff;
     }
 
-    @media screen and (max-width: 500px) {
-        .btn {
-            font-size: 0.8em;
-        }
-    }
-
     .player {
         margin: auto;
         text-align: center;
@@ -320,7 +315,6 @@
     .albumTitle {
         margin: 0%;
     }
-
 
     .timeline-slider {
         margin: 0em auto;
