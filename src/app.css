@@ -96,6 +96,7 @@ a:hover {
   border-radius: 4%;
 		-webkit-backface-visibility: hidden; /* Safari */
 		backface-visibility: hidden;
+    visibility: visible;
   
 }
 

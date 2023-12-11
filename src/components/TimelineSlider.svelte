@@ -37,6 +37,8 @@
         z-index: 2;
         pointer-events: none;
         opacity: 90%;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
     }
 
 </style>
