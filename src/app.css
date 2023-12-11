@@ -94,7 +94,8 @@ a:hover {
   display: flex;
   /* opacity: 80%; */
   border-radius: 4%;
-	
+	    backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
   
 }
 
