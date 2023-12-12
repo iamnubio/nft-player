@@ -31,7 +31,7 @@
 {#if Device.isMobile}
 <style>
     video {
-		object-fit: fill;
+		object-fit: cover;
 		width: 400px;
 		height: 560px;
 		position: fixed;
