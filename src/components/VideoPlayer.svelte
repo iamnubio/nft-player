@@ -1,4 +1,6 @@
 <script>
+    import Device from "svelte-device-info"
+
     let videoPlayer;
     let vidPlaying = false;
 
@@ -26,6 +28,7 @@
     />
 </video>
 
+{#if Device.isMobile}
 <style>
     video {
 		object-fit: fill;
@@ -43,3 +46,21 @@
     
 	}
 </style>
+{:else}
+<style>
+    video {
+		object-fit: fill;
+		/* width: 400px;
+		height: 560px; */
+		position: fixed;
+		top: 0;
+		left: 0;
+		z-index: -1;
+		opacity: 80%;
+        -webkit-backface-visibility: hidden; /* Safari */
+		backface-visibility: hidden;
+        visibility: visible;
+    
+	}
+</style>
+{/if}

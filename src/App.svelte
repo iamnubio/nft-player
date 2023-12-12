@@ -10,34 +10,61 @@
 	
 	
 </script>
-
-<main>	
-	<div class="card">
-	<div class="flip-card">		
-		<div class="flip-card-inner" class:flip-it={showCardBack}>
-			<div class="flip-card-front">
-				<div class="bg" >
-					<VideoPlayer />
 					{#if Device.isMobile}
-					<PlayerMobile />
+					<main>	
+						<div class="card">
+						<div class="flip-card">		
+							<div class="flip-card-inner" class:flip-it={showCardBack}>
+								<div class="flip-card-front">
+									<div class="bg-mobile" >
+										<VideoPlayer />
+										
+										<PlayerMobile />
+
+									</div>
+								</div>
+								<div class="flip-card-back" class:conceal-answer={showCardBack}>
+									<p id="lyrics" class="lyrics"></p>
+								</div>
+							</div>
+						</div>
+						<button class="flip-btn" on:click={toggleShowBack}>
+							{showCardBack ? "Cover" : "Lyrics"}
+						</button>
+					</div>
+					</main>
 					{:else}
-					<PlayerDesktop />
-					{/if}
+					<main>	
+						<VideoPlayer />
+						<div class="card">
+						<div class="flip-card">		
+							<div class="flip-card-inner" class:flip-it={showCardBack}>
+								<div class="flip-card-front">
+									<div class="bg-desktop" >
+										
+										
+										<PlayerDesktop />
+									</div>
+								</div>
+								<div class="flip-card-back" class:conceal-answer={showCardBack}>
+									<p id="lyrics" class="lyrics"></p>
+								</div>
+							</div>
+						</div>
+						<button class="flip-btn" on:click={toggleShowBack}>
+							{showCardBack ? "Cover" : "Lyrics"}
+						</button>
+					</div>
+					</main>
 					
-				</div>
-			</div>
-			<div class="flip-card-back" class:conceal-answer={showCardBack}>
-				<p id="lyrics" class="lyrics"></p>
-			</div>
-		</div>
-	</div>
-	<button class="flip-btn" on:click={toggleShowBack}>
-		{showCardBack ? "Cover" : "Lyrics"}
-	</button>
-</div>
-</main>
+					{/if}
+
+
+
+
 
 <style>
+	
 	.card {
 		display: flex;
 

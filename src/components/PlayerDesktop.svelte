@@ -251,7 +251,7 @@
     }
     .btn {
         margin: 1em;
-        background: linear-gradient(-60deg, #1e1f23, #2e3137);
+        background: linear-gradient(-60deg, #a7a73df2, #d8c63d);
         border: none;
         box-shadow: var(--btn-neu);
         width: 4em;
@@ -259,6 +259,7 @@
         border: 0.2em #1c2023 solid;
         border-radius: 50%;
         cursor: pointer;
+        color: #eee;
     }
     .prevbtn {
         margin: 1em;
@@ -269,7 +270,6 @@
         height: 4em;
         border: 0.2em #1c2023 solid;
         border-radius: 50%;
-        cursor: pointer;
     }
     .nextbtn {
         margin: 1em;
@@ -280,7 +280,6 @@
         height: 4em;
         border: 0.2em #1c2023 solid;
         border-radius: 50%;
-        cursor: pointer;
     }
 
     .btn:hover {
