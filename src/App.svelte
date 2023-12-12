@@ -72,8 +72,8 @@
 	.flip-btn {
 		letter-spacing: 3px;
 		color:  rgb(255, 239, 95);
-		background-color: #18181565;
-		position: absolute;
+		/* background-color: #18181565; */
+		position: fixed;
 		/* background: none; */
 		padding: 1em;
 		
@@ -116,7 +116,7 @@
 		width: 400px;
 		height: 560px;
 		perspective: 1000px; /* Remove this if you don't want the 3D effect */
-		padding-top: 35px;
+		/* padding-top: 35px; */
 	}
 
 	/* This container is needed to position the front and back side */
