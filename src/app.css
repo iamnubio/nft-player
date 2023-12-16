@@ -133,6 +133,7 @@ h1 {
   margin: auto;
   text-align: center;
   display: inline-flex;
+  padding: 1em;
   /* overflow: auto; */
 }
 
