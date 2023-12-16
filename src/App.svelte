@@ -108,6 +108,8 @@
 	.flip-card-back {
 		color: white;
 		transform: rotateY(180deg);
+		height: 560px;
+		overflow: visible;
 	}
 
 	/* The flip card container - set the width and height to whatever you want. We have added the border property to demonstrate that the flip itself goes out of the card on hover (remove perspective if you don't want the 3D effect */
@@ -135,11 +137,14 @@
 	
 	.lyrics {
 		width: 400px;
+		height: 560px;
 		text-align: center;
 		background-color: #151618;
 		opacity: 80%;
 		white-space-collapse: preserve;
 		word-wrap: break-word;
+		overflow-y: auto;    /* Enables vertical scrolling */
+  		overflow-x: hidden; 
 		
 	}
 </style>
