@@ -13,10 +13,10 @@ export default defineConfig({
       injectRegister: 'auto',
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'robots.txt', 'apple-touch-icon.png', 'kaneLogo-thumb.svg'], // additional assets to include
-      workbox: {
-        // Use injectManifest mode
-        injectManifest: true,
-      },
+      // workbox: {
+      //   // Use injectManifest mode
+      //   injectManifest: true,
+      // },
       manifest: {
         name: 'DUST App',
         short_name: 'DUST',
