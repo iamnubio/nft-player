@@ -319,6 +319,7 @@
     .timeline-slider {
         margin: 0em auto;
         max-width: 20em;
+        padding: 0.5em;
     }
 
     .timeline {

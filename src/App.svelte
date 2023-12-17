@@ -3,6 +3,7 @@
     import PlayerMobile from "./components/PlayerMobile.svelte";
     import PlayerDesktop from "./components/PlayerDesktop.svelte";
 	import VideoPlayer from './components/VideoPlayer.svelte';
+	
 
 	let showCardBack = false;
 
@@ -35,13 +36,13 @@
 					</main>
 					{:else}
 					<main>	
-						<VideoPlayer />
+						
 						<div class="card">
 						<div class="flip-card">		
 							<div class="flip-card-inner" class:flip-it={showCardBack}>
 								<div class="flip-card-front">
 									<div class="bg-desktop" >
-										
+										<VideoPlayer />
 										
 										<PlayerDesktop />
 									</div>
