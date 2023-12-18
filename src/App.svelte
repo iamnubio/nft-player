@@ -19,7 +19,6 @@
 								<div class="flip-card-front">
 									<div class="bg-mobile" >
 										<VideoPlayer />
-										
 										<PlayerMobile />
 
 									</div>
@@ -43,7 +42,6 @@
 								<div class="flip-card-front">
 									<div class="bg-desktop" >
 										<VideoPlayer />
-										
 										<PlayerDesktop />
 									</div>
 								</div>
