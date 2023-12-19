@@ -8,21 +8,10 @@
     let video_count = videos.length;
     let video_index = 0;
     let videoPlayer;
-    let vidPlaying = false;
-
-  
+    export let vidPlaying = false;
 
     export function playpauseVid() {
-        console.log(
-            video_count +
-                ":" +
-                video_index +
-                ":" +
-                videos[video_index] +
-                ":" +
-                vidPlaying,
-        );
-
+        
         if (vidPlaying === false) {
             vidPlaying = true;
             videoPlayer.play();
@@ -42,21 +31,13 @@
         videoPlayer.play();
     }
 
-    function vidended() {
-        const vid = document.querySelector("video");
 
-        vid.addEventListener("ended", (event) => {
-            console.log(
-                "Video stopped either because it has finished playing or no further data is available.",
-            );
-        });
-    }
 </script>
 
 <video
     autoplay
     muted
-    
+    playsinline
     poster=""
     id="bgvid"
     bind:this={videoPlayer}
