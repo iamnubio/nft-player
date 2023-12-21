@@ -3,6 +3,7 @@
     import PlayerMobile from "./components/PlayerMobile.svelte";
     import PlayerDesktop from "./components/PlayerDesktop.svelte";
 	import VideoPlayer from './components/VideoPlayer.svelte';
+    import Player from "./components/Player.svelte";
 	
 
 	let showCardBack = false;
@@ -19,7 +20,7 @@
 								<div class="flip-card-front">
 									<div class="bg-mobile" >
 										<VideoPlayer />
-										<PlayerMobile />
+										<Player />
 
 									</div>
 								</div>
@@ -42,7 +43,7 @@
 								<div class="flip-card-front">
 									<div class="bg-desktop" >
 										<VideoPlayer />
-										<PlayerDesktop />
+										<Player />
 									</div>
 								</div>
 								<div class="flip-card-back" class:conceal-answer={showCardBack}>

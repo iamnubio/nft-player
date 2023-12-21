@@ -5,7 +5,8 @@
     import tracks from "../dust.json";
     import "@fontsource/material-symbols-outlined";
 
-    
+
+    let albumns = []
     let trackPlaying = false;
     let volumemuted = false;
     let volume = 0.5;
