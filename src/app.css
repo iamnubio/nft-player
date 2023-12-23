@@ -111,6 +111,22 @@ a:hover {
   
 }
 
+.bg-boombox {
+  background-color: #151618;
+
+  font-family: "Material Symbols Outlined";
+  height: 560px;
+  width: 800px;
+  display: flex;
+  opacity: 80%;
+  border-radius: 4%;
+		-webkit-backface-visibility: hidden; /* Safari */
+		backface-visibility: hidden;
+    visibility: visible;
+  
+}
+
+
 body {
   display: flex;
   margin: 0px;
@@ -128,7 +144,7 @@ h1 {
 
 #app {
   display: flex;
-  width: 420px;
+  /* width: 420px; */
   height: auto;
   margin: auto;
   text-align: center;

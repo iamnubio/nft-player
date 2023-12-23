@@ -30,6 +30,7 @@
     let lyrics;
     let lyricsURL;
     let image;
+    let assetURL = "assets/" + selectedalbumn[albumns_index].Album + "/tracks/" ;
     
     export function playPause() {
         if (trackPlaying === false) {
@@ -45,7 +46,7 @@
         }
     }
     function loadTrack() {
-        audioSrc = "assets/" + selectedalbumn[albumns_index].Album + "/tracks/" + `${tracks[trackindex].Filename}`;
+        audioSrc = assetURL + `${tracks[trackindex].Filename}`;
         audioPlayer.load();
         timeline = 0;
         album = tracks[trackindex].Album;
@@ -54,8 +55,8 @@
         duration = tracks[trackindex].Length;
         lyrics = tracks[trackindex].Lyrics;
         image = tracks[trackindex].Image;
-        lyricsURL = "assets/" + selectedalbumn[albumns_index].Album + "/tracks/" + `${tracks[trackindex].Lyrics}`;
-        let imgURL = `${tracks[trackindex].Image}`;
+        lyricsURL = assetURL + `${tracks[trackindex].Lyrics}`;
+        let imgURL = assetURL  + `${tracks[trackindex].Image}`;
         image = imgURL;
 
         getLyrics();
@@ -354,8 +355,6 @@
         color: rgb(218, 218, 218);
         cursor: pointer;
         border: none;
-        /* border: 1px solid black;
-        border-radius: 3px; */
         width: 80%;
         text-align: center;
         font-size: 1.3em;

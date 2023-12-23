@@ -4,6 +4,8 @@
     import PlayerDesktop from "./components/PlayerDesktop.svelte";
 	import VideoPlayer from './components/VideoPlayer.svelte';
     import Player from "./components/Player.svelte";
+    import BoomBox from "./components/BoomBox.svelte";
+	
 	
 
 	let showCardBack = false;
@@ -12,7 +14,7 @@
 	
 	
 </script>
-					{#if Device.isMobile}
+					<!-- {#if Device.isMobile}
 					<main>	
 						<div class="card">
 						<div class="flip-card">		
@@ -43,7 +45,7 @@
 								<div class="flip-card-front">
 									<div class="bg-desktop" >
 										<VideoPlayer />
-										<Player />
+										<BoomBox />
 									</div>
 								</div>
 								<div class="flip-card-back" class:conceal-answer={showCardBack}>
@@ -57,8 +59,9 @@
 					</div>
 					</main>
 					
-					{/if}
+					{/if} -->
 
+<BoomBox/>
 
 
 
