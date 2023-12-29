@@ -1,6 +1,5 @@
 <script>
     import { onMount } from "svelte";
-    import Device from "svelte-device-info"
     import TimelineSlider from "./TimelineSlider.svelte";
     import VolumeSlider from "./VolumeSlider.svelte";
     import dusttracks from "../dust.json";
@@ -170,6 +169,7 @@
 <div class="player">
     <img src={image} class="cover" alt="cover" />
     <h2 class="albumTitle">{album}</h2>
+
     <div>
         <h3>
             <select
