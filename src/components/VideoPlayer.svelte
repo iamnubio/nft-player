@@ -68,14 +68,14 @@
     <style>
         video {
             object-fit: cover;
-            /* width: 400px;
-            height: 560px; */
+            width: 400px;
+            height: 560px;
             position: fixed;
             top: 0;
             left: 0;
             z-index: -1;
             opacity: 80%;
-            /* border-radius: 4%; */
+            border-radius: 4%;
             -webkit-backface-visibility: hidden; /* Safari */
             backface-visibility: hidden;
             visibility: visible;
