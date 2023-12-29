@@ -1,16 +1,17 @@
 <script>
     import { onMount } from "svelte";
+    import Device from "svelte-device-info"
     import TimelineSlider from "./TimelineSlider.svelte";
     import VolumeSlider from "./VolumeSlider.svelte";
     import dusttracks from "../dust.json";
     import electrumtracks from "../electrum.json"
     import "@fontsource/material-symbols-outlined";
     
-    let albumns = [dusttracks, electrumtracks];
-    let albumns_count = albumns.length;
-    let albumns_index = 1;
-    let selectedalbumn = albumns[albumns_index]
-    let tracks = albumns[albumns_index];
+    let albums = [dusttracks, electrumtracks];
+    let albums_count = albums.length;
+    let albums_index = 1;
+    let selectedalbum = albums[albums_index]
+    let tracks = albums[albums_index];
     let trackPlaying = false;
     let volumemuted = false;
     let volume = 0.5;
@@ -45,7 +46,7 @@
         }
     }
     function loadTrack() {
-        audioSrc = "assets/" + selectedalbumn[albumns_index].Album + "/tracks/" + `${tracks[trackindex].Filename}`;
+        audioSrc = "assets/" + selectedalbum[albums_index].Album + "/tracks/" + `${tracks[trackindex].Filename}`;
         audioPlayer.load();
         timeline = 0;
         album = tracks[trackindex].Album;
@@ -54,7 +55,7 @@
         duration = tracks[trackindex].Length;
         lyrics = tracks[trackindex].Lyrics;
         image = tracks[trackindex].Image;
-        lyricsURL = "assets/" + selectedalbumn[albumns_index].Album + "/tracks/" + `${tracks[trackindex].Lyrics}`;
+        lyricsURL = "assets/" + selectedalbum[albums_index].Album + "/tracks/" + `${tracks[trackindex].Lyrics}`;
         let imgURL = `${tracks[trackindex].Image}`;
         image = imgURL;
 

@@ -4,7 +4,7 @@
         "https://arweave.net/JHeQAR8GSGfgBX2fZnRAYtn-EV3_MuSZQLRNar_k4jU/bczRLJ_video.mp4";
     let papervid =
         "http://arweave.net/IrV_7iSrXcNg_JyWk-FMIxaLKz0aydgUtHASnQ_ncGY/bczRLJ_video.mp4";
-    let videos = [dustvid, papervid];
+    let videos = [papervid, papervid];
     let video_count = videos.length;
     let video_index = 0;
     let videoPlayer;
@@ -81,20 +81,5 @@
             visibility: visible;
         }
     </style>
-    <!-- <style>
-    video {
-		object-fit: fill;
-		/* width: 400px;
-		height: 560px; */
-		position: fixed;
-		top: 0;
-		left: 0;
-		z-index: -1;
-		opacity: 80%;
-        -webkit-backface-visibility: hidden; /* Safari */
-		backface-visibility: hidden;
-        visibility: visible;
-    
-	}
-</style> -->
+
 {/if}

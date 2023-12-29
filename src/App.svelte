@@ -1,7 +1,4 @@
 <script>
-	import Device from "svelte-device-info"
-    import PlayerMobile from "./components/PlayerMobile.svelte";
-    import PlayerDesktop from "./components/PlayerDesktop.svelte";
 	import VideoPlayer from './components/VideoPlayer.svelte';
     import Player from "./components/Player.svelte";
 	
@@ -12,29 +9,6 @@
 	
 	
 </script>
-					{#if Device.isMobile}
-					<main>	
-						<div class="card">
-						<div class="flip-card">		
-							<div class="flip-card-inner" class:flip-it={showCardBack}>
-								<div class="flip-card-front">
-									<div class="bg-mobile" >
-										<VideoPlayer />
-										<Player />
-
-									</div>
-								</div>
-								<div class="flip-card-back" class:conceal-answer={showCardBack}>
-									<p id="lyrics" class="lyrics"></p>
-								</div>
-							</div>
-						</div>
-						<button class="flip-btn" on:click={toggleShowBack}>
-							{showCardBack ? "Cover" : "Lyrics"}
-						</button>
-					</div>
-					</main>
-					{:else}
 					<main>	
 						
 						<div class="card">
@@ -57,12 +31,6 @@
 					</div>
 					</main>
 					
-					{/if}
-
-
-
-
-
 <style>
 	
 	.card {
