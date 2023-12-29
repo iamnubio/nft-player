@@ -11,7 +11,7 @@
     let albums_index = 1;
     let selectedalbum = albums[albums_index]
     let tracks = albums[albums_index];
-    let trackPlaying = false;
+    let trackPlaying = false;    
     let volumemuted = false;
     let volume = 0.5;
     let volumeSliderValue = 0;
@@ -30,6 +30,7 @@
     let lyrics;
     let lyricsURL;
     let image;
+
     
     export function playPause() {
         if (trackPlaying === false) {
@@ -55,7 +56,7 @@
         lyrics = tracks[trackindex].Lyrics;
         image = tracks[trackindex].Image;
         lyricsURL = "assets/" + selectedalbum[albums_index].Album + "/tracks/" + `${tracks[trackindex].Lyrics}`;
-        let imgURL = `${tracks[trackindex].Image}`;
+        let imgURL = "assets/" + selectedalbum[albums_index].Album + "/tracks/" +`${tracks[trackindex].Image}`;
         image = imgURL;
 
         getLyrics();
