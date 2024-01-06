@@ -2,15 +2,16 @@
     import { onMount } from "svelte";
     import TimelineSlider from "./TimelineSlider.svelte";
     import VolumeSlider from "./VolumeSlider.svelte";
-    import dusttracks from "../dust.json";
-    import electrumtracks from "../electrum.json"
+    import dust from "../dust.json";
+    import electrum from "../electrum.json"
     import "@fontsource/material-symbols-outlined";
     
-    let albums = [dusttracks, electrumtracks];
+    let albums = [dust, electrum];
     let albums_count = albums.length;
     let albums_index = 1;
-    let selectedalbum = albums[albums_index]
-    let tracks = albums[albums_index];
+    let selectedalbum = albums[albums_index][albums_index]
+    let albumname = selectedalbum.Album
+    let tracks = albums[albums_index] ;
     let trackPlaying = false;    
     let volumemuted = false;
     let volume = 0.5;
@@ -45,8 +46,21 @@
 
         }
     }
+    function loadAlbum() {
+        // if (albums_index > albums_count - 1) albums_index = 0;
+        albums_index = albums_index
+        albumname = albums[albums_index][albums_index].Album
+        console.log(albums_index, albumname )
+
+       //loadTrack();
+    }
+
     function loadTrack() {
-        audioSrc = "assets/" + selectedalbum[albums_index].Album + "/tracks/" + `${tracks[trackindex].Filename}`;
+        loadAlbum();
+        let albumName = albumname
+        tracks = albums[albums_index]
+        console.log("loadTrack:", albumName, "tracks: ", tracks )
+        audioSrc = "assets/" + albumName + "/tracks/" + `${tracks[trackindex].Filename}`;
         audioPlayer.load();
         timeline = 0;
         album = tracks[trackindex].Album;
@@ -55,8 +69,8 @@
         duration = tracks[trackindex].Length;
         lyrics = tracks[trackindex].Lyrics;
         image = tracks[trackindex].Image;
-        lyricsURL = "assets/" + selectedalbum[albums_index].Album + "/tracks/" + `${tracks[trackindex].Lyrics}`;
-        let imgURL = "assets/" + selectedalbum[albums_index].Album + "/tracks/" +`${tracks[trackindex].Image}`;
+        lyricsURL = "assets/" + albumName + "/tracks/" + `${tracks[trackindex].Lyrics}`;
+        let imgURL = "assets/" + albumName + "/tracks/" +`${tracks[trackindex].Image}`;
         image = imgURL;
 
         getLyrics();
@@ -97,6 +111,7 @@
 
 
     onMount(() => {
+        //loadAlbum();
         loadTrack();
     });
 
@@ -169,8 +184,19 @@
 
 <div class="player">
     <img src={image} class="cover" alt="cover" />
-    <h2 class="albumTitle">{album}</h2>
-
+    <!-- <h2 class="albumTitle">{album}</h2> -->
+    <h3>
+        <select
+            class="dropdown"
+            name="albums"
+            bind:value={albums_index}
+            on:change={loadTrack}
+        >
+            {#each albums as name, albums_index}
+                <option value={albums_index}>{albums[albums_index][albums_index].Album}</option>
+            {/each}
+        </select>
+    </h3>
     <div>
         <h3>
             <select
