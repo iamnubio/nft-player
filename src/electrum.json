@@ -1,5 +1,18 @@
 [
   {
+    "Title": "Intro",
+    "Artist": "Kane Mayfield",
+    "Album": "Electrum",
+    "Track": "00",
+    "Year": 2023,
+    "Length": 104,
+    "Size": "3.30 MB",
+    "Last Modified": "12/20/2023",
+    "Image": "00 Intro - Kane Mayfield - Electrum.jpg",
+    "Filename": "00 Intro - Kane Mayfield - Electrum.mp3",
+    "Lyrics": "00 Intro - Kane Mayfield - Electrum.txt"
+  },
+  {
     "Title": "Overlordian",
     "Artist": "Kane Mayfield",
     "Album": "Electrum",
@@ -141,5 +154,18 @@
     "Image": "11 Radio Play - Kane Mayfield - Electrum.jpg",
     "Filename": "11 Radio Play - Kane Mayfield - Electrum.mp3",
     "Lyrics": "11 Radio Play - Kane Mayfield - Electrum.txt"
+  },
+  {
+    "Title": "Outro",
+    "Artist": "Kane Mayfield",
+    "Album": "Electrum",
+    "Track": 12,
+    "Year": 2023,
+    "Length": 161,
+    "Size": "5.14 MB",
+    "Last Modified": "12/20/2023",
+    "Image": "12 Outro - Kane Mayfield - Electrum.jpg",
+    "Filename": "12 Outro - Kane Mayfield - Electrum.mp3",
+    "Lyrics": "12 Outro - Kane Mayfield - Electrum.txt"
   }
 ]

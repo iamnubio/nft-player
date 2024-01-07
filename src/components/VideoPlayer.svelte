@@ -4,7 +4,8 @@
         "https://arweave.net/JHeQAR8GSGfgBX2fZnRAYtn-EV3_MuSZQLRNar_k4jU/bczRLJ_video.mp4";
     let papervid =
         "http://arweave.net/IrV_7iSrXcNg_JyWk-FMIxaLKz0aydgUtHASnQ_ncGY/bczRLJ_video.mp4";
-    let videos = [papervid, papervid];
+    let electrumVid = "/electrum-002_1.mp4"    
+    let videos = [electrumVid, electrumVid,];
     let video_count = videos.length;
     let video_index = 0;
     let videoPlayer;
@@ -67,7 +68,7 @@
 {:else}
     <style>
         video {
-            object-fit: cover;
+            object-fit: fill;
             width: 400px;
             height: 560px;
             position: fixed;
