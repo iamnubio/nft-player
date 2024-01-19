@@ -78,6 +78,7 @@
         let imgURL = "assets/" + albumName + "/tracks/" +`${tracks[trackindex].Image}`;
         image = imgURL;
 
+
         getLyrics();
         switchTrack();
         handleLoadedAudio();
@@ -88,7 +89,7 @@
             album: tracks[trackindex].Album,
             artwork: [
             {
-                src: tracks[trackindex].Image,                
+                src: imgURL,                
                 type: "image/jpg",
             }
             ],
