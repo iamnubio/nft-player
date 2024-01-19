@@ -1,7 +1,6 @@
 <script>
 	import VideoPlayer from './components/VideoPlayer.svelte';
-    import Player from "./components/Player.svelte";
-	
+    import Player from "./components/Player.svelte";	
 
 	let showCardBack = false;
 

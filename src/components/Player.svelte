@@ -1,23 +1,24 @@
 <script>
     import { onMount } from "svelte";
+    import { albumName } from '../store'
     import TimelineSlider from "./TimelineSlider.svelte";
     import VolumeSlider from "./VolumeSlider.svelte";
+    import videoPlayer from '../components/VideoPlayer.svelte'
     import dust from "../dust.json";
     import electrum from "../electrum.json"
     import "@fontsource/material-symbols-outlined";
     
     let albums = [dust, electrum];
-    let albums_count = albums.length;
-    let albums_index = 1;
+    let albums_index = 0;
     let selectedalbum = albums[albums_index][albums_index]
-    let albumname = selectedalbum.Album
+    let albumname = selectedalbum.Album;
+    let selectedAlbum = albumname;
     let tracks = albums[albums_index] ;
     let trackPlaying = false;    
     let volumemuted = false;
     let volume = 0.5;
     let volumeSliderValue = 0;
     let maxVolume = 100;
-    let trackId = 0;
     let audioPlayer;
     let timeline = 0;
     let sliderValue = 0;
@@ -31,6 +32,11 @@
     let lyrics;
     let lyricsURL;
     let image;
+
+    $: if (selectedAlbum) {
+    albumName.set(selectedalbum.Album);
+   
+  }
 
     
     export function playPause() {
@@ -47,19 +53,18 @@
         }
     }
     function loadAlbum() {
-        // if (albums_index > albums_count - 1) albums_index = 0;
+       
         albums_index = albums_index
         albumname = albums[albums_index][albums_index].Album
-        console.log(albums_index, albumname )
-
-       //loadTrack();
+        $albumName = albumname;
+        console.log(albums_index, albumname, $albumName )
+        
     }
 
     function loadTrack() {
         loadAlbum();
         let albumName = albumname
         tracks = albums[albums_index]
-        console.log("loadTrack:", albumName, "tracks: ", tracks )
         audioSrc = "assets/" + albumName + "/tracks/" + `${tracks[trackindex].Filename}`;
         audioPlayer.load();
         timeline = 0;
@@ -111,7 +116,6 @@
 
 
     onMount(() => {
-        //loadAlbum();
         loadTrack();
     });
 
@@ -184,7 +188,6 @@
 
 <div class="player">
     <img src={image} class="cover" alt="cover" />
-    <!-- <h2 class="albumTitle">{album}</h2> -->
     <h3>
         <select
             class="dropdown"
@@ -342,10 +345,7 @@
         border-radius: 50%;
         box-shadow: var(--neu);
     }
-    .albumTitle {
-        margin: 0%;
-    }
-
+  
     .timeline-slider {
         margin: 0em auto;
         max-width: 20em;
