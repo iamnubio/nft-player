@@ -338,6 +338,7 @@
         text-align: center;
         padding: 1em;
         color: #eee;
+        
     }
 
     .cover {
