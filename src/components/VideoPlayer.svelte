@@ -12,21 +12,20 @@
     let videoPlayer;
     let videosource;
     let selectedalbum;
-    let albumcolor = "";
     let color = "#ffffff"
    
     export let vidPlaying = false;
-
+    
     $: if ($albumName) {
        selectedalbum = $albumName;
        updateBgcolor($albumName);             
     }
 
-    function updateBgcolor(albumcolor) {
+    function updateBgcolor(album) {
        
-        if (albumcolor == "Dust") {
+        if (album == "Dust") {
             color = '#312f2f';
-        } else if ( albumcolor == "Electrum") {
+        } else if ( album == "Electrum") {
             color = '#787e28';
         }
 
@@ -57,7 +56,6 @@
 
 </script>
 
-
 {#if $albumName == "Dust"}
 <video
     autoplay
@@ -78,11 +76,12 @@
     autoplay
     muted
     playsinline
+    loop
     poster=""
     id="bgvid"
     bind:this={videoPlayer}
     on:load={playpauseVid}
-    on:ended={nextVid}
+    
 >
     <source src={electrumVid} type="video/mp4" />
 </video>
