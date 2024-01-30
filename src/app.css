@@ -12,12 +12,6 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  --neu:
-  0.8em 0.8em 1.8em #151618,
-  0.8em 0.8em 1.8em #33353b;
-  --btn-neu:
-  0.8em 0.8em 1.8em #151618,
-  0.8em 0.8em 1.8em #33353b;
 }
 
 
@@ -111,7 +105,6 @@ a:hover {
 
 .bg-boombox {
   background-color: #151618;
-
   font-family: "Material Symbols Outlined";
   height: 560px;
   width: 800px;
@@ -142,7 +135,6 @@ h1 {
 
 #app {
   display: flex;
-  /* width: 420px; */
   height: auto;
   margin: auto;
   text-align: center;
