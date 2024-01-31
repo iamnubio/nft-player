@@ -12,7 +12,7 @@
     let videoPlayer;
     let videosource;
     let selectedalbum;
-    let color = "#ffffff"
+    let color = "#ffffff";
    
     export let vidPlaying = false;
     
@@ -94,10 +94,10 @@
         width: 400px;
         height: 560px;
         position: fixed;
-        top: 0;
-        left: 0;
+        top: 0px;
+        left: 0.2em;
         z-index: -1;
-        opacity: 80%;
+        opacity: 0.8;
         border-radius: 4%;
         -webkit-backface-visibility: hidden; /* Safari */
         backface-visibility: hidden;
