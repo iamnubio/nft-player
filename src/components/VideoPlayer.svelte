@@ -94,8 +94,8 @@
         width: 400px;
         height: 560px;
         position: fixed;
-        top: 0px;
-        left: 0.2em;
+        /* top: 0;
+        left: 0; */
         z-index: -1;
         opacity: 0.8;
         border-radius: 4%;
