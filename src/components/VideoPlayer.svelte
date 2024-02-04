@@ -56,6 +56,8 @@
 
 </script>
 
+
+
 {#if $albumName == "Dust"}
 <video
     autoplay
@@ -103,4 +105,21 @@
         backface-visibility: hidden;
         visibility: visible;
     }
+
+    @media (max-width: 300px) {
+        video {
+        object-fit: fill;
+        width: 400px;
+        height: 560px;
+        position: fixed;
+        /* top: 0;
+        left: 0; */
+        z-index: -1;
+        opacity: 0.8;
+        border-radius: 4%;
+        -webkit-backface-visibility: hidden; /* Safari */
+        backface-visibility: hidden;
+        visibility:hidden;
+    }
+}
 </style>

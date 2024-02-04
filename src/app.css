@@ -14,8 +14,6 @@
 
 }
 
-
-
 :global(*) {
   box-sizing: border-box;
   margin: 0;
@@ -91,18 +89,50 @@ a:hover {
   
 }
 .bg-desktop {
-  background-color: #151618;
-
+  background-color: #15161800;
   font-family: "Material Symbols Outlined";
   height: 560px;
   width: 400px;
   display: flex;
-  opacity: 80%;
+  /* opacity: 80%; */
   border-radius: 4%;
 		-webkit-backface-visibility: hidden; /* Safari */
 		backface-visibility: hidden;
     visibility: visible;
   
+}
+
+@media (max-width: 300px) {
+  .cover {
+  display: contents;    
+  width: 60%;
+  max-width: 16em;
+}
+
+.coverimage {
+  max-width: 25em;
+  border-radius: 14%;
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  z-index: -1;
+  opacity: 75%;
+}
+
+.bg-desktop {
+  background-color: #15161800;
+  font-family: "Material Symbols Outlined";
+  height: 560px;
+  width: 400px;
+  display: flex;
+  /* opacity: 80%; */
+  border-radius: 4%;
+		-webkit-backface-visibility: hidden; /* Safari */
+		backface-visibility: hidden;
+    visibility: visible;
+  
+}
+
 }
 
 body {
@@ -128,6 +158,7 @@ h1 {
   text-align: center;
   display: inline-flex;
   padding: 0.95em;
+  
  
 }
 
@@ -145,16 +176,6 @@ button {
   transition: border-color 0.25s;
 }
 
-/* video {
-  object-fit:fill;
-  width: 100vw;
-  min-height: 100vh;
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: -1;
-} */
-/* width */
 ::-webkit-scrollbar {
   width: 7px;
 }

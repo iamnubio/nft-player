@@ -188,32 +188,34 @@
 </script>
 
 <div class="player">
-    <img src={image} class="cover" alt="cover" />
+    
+    <img class="coverimage" src={image} alt="cover" />
+    <!-- <img src={image} class="cover" alt="cover" /> -->
     <h3>
-        <select
-            class="dropdown"
-            name="albums"
-            bind:value={albums_index}
-            on:change={loadTrack}
-        >
-            {#each albums as name, albums_index}
-                <option value={albums_index}>{albums[albums_index][albums_index].Album}</option>
-            {/each}
-        </select>
+    <select
+    class="dropdown"
+    name="albums"
+    bind:value={albums_index}
+    on:change={loadTrack}
+    >
+    {#each albums as name, albums_index}
+        <option value={albums_index}>{albums[albums_index][albums_index].Album}</option>
+    {/each}
+    </select>
     </h3>
     <div>
         <h3>
-            <select
-                class="dropdown"
-                name="tracks"
-                bind:value={trackindex}
-                on:change={loadTrack}
-            >
-                {#each tracks as track, trackindex}
-                    <option value={trackindex}>{track.Title}</option>
-                {/each}
-            </select>
-        </h3>
+        <select
+        class="dropdown"
+        name="tracks"
+        bind:value={trackindex}
+        on:change={loadTrack}
+    >
+        {#each tracks as track, trackindex}
+            <option value={trackindex}>{track.Title}</option>
+        {/each}
+    </select>
+</h3>
     </div>
     <p class="artist-name">{artist}</p>
 
@@ -284,7 +286,7 @@
     .artist-name {
         margin: 0;
     }
-    .btn {
+        .btn {
         margin: 1em;
         background: linear-gradient(-60deg, #a7a73df2, #d8c63d);
         border: none;
@@ -336,18 +338,117 @@
     .player {
         margin: auto;
         text-align: center;
-        padding: 1em;
+        /* padding: 1em; */
         color: #eee;
         
     }
 
-    .cover {
-        width: 60%;
-        max-width: 16em;
+    .coverimage {
+        max-width: 12em;
         border-radius: 50%;
         box-shadow: var(--neu);
+        
     }
-  
+
+
+
+    @media (max-width: 300px) {
+
+       
+     .coverimage {
+        max-width: 25em;
+        border-radius: 5%;
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        z-index: -1;
+        opacity: 75%;
+    }
+
+    .player {
+        display: block;
+        margin-top: 50px;
+        /* margin: 0px; */
+        /* padding: 3em; */
+        color: #ebdd5d;
+        
+    }
+
+    .dropdown {
+        margin: 0 0.5em;
+        cursor: pointer;
+        appearance: none;
+        outline: 0;
+        background: #eeeeee00;
+        background-image: none;
+        color: #ebdd5d;
+        cursor: pointer;
+        border: none;
+        /* border: 1px solid black;
+        border-radius: 3px; */
+        width: 80%;
+        text-align: center;
+        font-size: 1.0em;
+        font-variant-caps: all-petite-caps;
+
+    }
+
+    .dropdown:hover {
+        box-shadow: 0 0 4px rgb(204, 204, 204);
+    }
+    .dropdown:active {
+        background-color: #00000036;
+    }
+
+    .btn {
+        margin: 0.5em;
+        background: linear-gradient(-60deg, #a7a73df2, #d8c63d);
+        border: none;
+        box-shadow: var(--btn-neu);
+        border: 0.2em #1c2023 solid;
+        border-radius: 50%;
+        cursor: pointer;
+        color: #eee;
+    }
+
+   
+    .prevbtn {
+        margin: 1em;
+        background: none;
+        border: none;
+        box-shadow: var(--btn-neu);
+        border: 0.2em #1c2023 solid;
+        border-radius: 50%;
+    }
+    .nextbtn {
+        margin: 1em;
+        background: none;
+        border: none;
+        box-shadow: var(--btn-neu);
+        border: 0.2em #1c2023 solid;
+        border-radius: 50%;
+    }
+
+    .btn:hover {
+        box-shadow: 0 0 4px rgb(204, 204, 204);
+        background: linear-gradient(60deg, #c79611, #ffff01);
+
+    }
+
+    .btn-main {
+        background: none;
+    }
+    .btn-main:hover {
+        background: linear-gradient(60deg, #c79611, #ffff01);
+    }
+    .btn-main span {
+        color: #fff;
+    }
+
+
+    }
+
+    
     .timeline-slider {
         margin: 0em auto;
         max-width: 20em;
@@ -388,7 +489,8 @@
         border-radius: 3px; */
         width: 80%;
         text-align: center;
-        font-size: 1.3em;
+        font-size: 1.2em;
+        font-variant-caps: all-petite-caps;
     }
 
     .dropdown:hover {

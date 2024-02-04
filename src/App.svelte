@@ -38,14 +38,15 @@
 							display: flex;
 					
 						}
-						@media (max-width: 480px) {
+						@media (max-width: 300px) {
 							.card {
 							display: flex;
 							position: absolute;
-							left: 0px;
+							left: 0.2em;
 							top: 0px;
 					
 						}
+						
 						}
 						.flip-btn {
 							letter-spacing: 3px;
@@ -122,7 +123,7 @@
 							white-space-collapse: preserve;
 							word-wrap: break-word;
 							overflow-y: auto;    /* Enables vertical scrolling */
-							  overflow-x: hidden; 
+							overflow-x: hidden; 
 							
 						}
 					</style>
