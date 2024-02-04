@@ -118,6 +118,10 @@
 
     onMount(() => {
         loadTrack();
+        applyStylesForIframe();
+        window.addEventListener('resize', applyStylesForIframe);
+
+
     });
 
     function handleLoadedAudio() {
@@ -184,14 +188,39 @@
         const text = await response.text();
         l.innerHTML = text;
     }
+
+    function isInIframe() {
+  return window.self !== window.top;
+}
+
+function applyStylesForIframe() {
+  if (isInIframe() && window.innerWidth <= 300) {
+   
+  const player = document.getElementById('player');
+  const cover = document.getElementById('coverimage');
+  const timeline = document.getElementById('timeline');
+  const volume = document.getElementById('volume');
+  const lyricsbtn = document.getElementById('lyricsbtn');
+
+
+  player.style.marginTop = "10px";
+  player.style.marginLeft = "2px";
+  cover.style.maxWidth = "18em";
+  timeline.style.maxWidth = "14em";
+  volume.style.maxWidth = "14em";
+  lyricsbtn.style.fontSize = "x-small";
+
+console.log("im in an iframe");
+    
+  }
+}
+
     
 </script>
 
-<div class="player">
+<div id="player" class="player">
     
-    <img class="coverimage" src={image} alt="cover" />
-    <!-- <img src={image} class="cover" alt="cover" /> -->
-    <h3>
+    <img id="coverimage" class="coverimage" src={image} alt="cover" />
     <select
     class="dropdown"
     name="albums"
@@ -202,9 +231,9 @@
         <option value={albums_index}>{albums[albums_index][albums_index].Album}</option>
     {/each}
     </select>
-    </h3>
+    
     <div>
-        <h3>
+       
         <select
         class="dropdown"
         name="tracks"
@@ -215,11 +244,11 @@
             <option value={trackindex}>{track.Title}</option>
         {/each}
     </select>
-</h3>
+
     </div>
     <p class="artist-name">{artist}</p>
 
-    <div class="timeline-slider">
+    <div id="timeline" class="timeline-slider">
         <div class="timeline">
             <small class="time">{format(timeline)}</small>
             <small class="fulltime">{format(duration)}</small>
@@ -234,7 +263,7 @@
             {sliderValue}
         />
     </div>
-    <div class="volume-slider">
+    <div id="volume" class="volume-slider">
         <!-- svelte-ignore a11y-no-static-element-interactions -->
         <div class="volume-icon" on:click={muteUnmute} on:keydown={muteUnmute}>
             {#if volume > 0.5}
@@ -290,7 +319,7 @@
         margin: 1em;
         background: linear-gradient(-60deg, #a7a73df2, #d8c63d);
         border: none;
-        box-shadow: var(--btn-neu);
+        box-shadow: 1px 3px 20px 6px rgb(0, 0, 0);
         width: 4em;
         height: 4em;
         border: 0.2em #1c2023 solid;
@@ -302,7 +331,7 @@
         margin: 1em;
         background: none;
         border: none;
-        box-shadow: var(--btn-neu);
+        box-shadow: 1px 3px 20px 6px rgb(0, 0, 0);
         width: 4em;
         height: 4em;
         border: 0.2em #1c2023 solid;
@@ -312,7 +341,7 @@
         margin: 1em;
         background: none;
         border: none;
-        box-shadow: var(--btn-neu);
+        box-shadow: 1px 3px 20px 6px rgb(0, 0, 0);
         width: 4em;
         height: 4em;
         border: 0.2em #1c2023 solid;
@@ -344,110 +373,11 @@
     }
 
     .coverimage {
-        max-width: 12em;
+        max-width: 13em;
         border-radius: 50%;
-        box-shadow: var(--neu);
+        box-shadow: 10px 5px 5px rgb(0, 0, 0);
         
     }
-
-
-
-    @media (max-width: 300px) {
-
-       
-     .coverimage {
-        max-width: 25em;
-        border-radius: 5%;
-        position: absolute;
-        top: 0px;
-        left: 0px;
-        z-index: -1;
-        opacity: 75%;
-    }
-
-    .player {
-        display: block;
-        margin-top: 50px;
-        /* margin: 0px; */
-        /* padding: 3em; */
-        color: #ebdd5d;
-        
-    }
-
-    .dropdown {
-        margin: 0 0.5em;
-        cursor: pointer;
-        appearance: none;
-        outline: 0;
-        background: #eeeeee00;
-        background-image: none;
-        color: #ebdd5d;
-        cursor: pointer;
-        border: none;
-        /* border: 1px solid black;
-        border-radius: 3px; */
-        width: 80%;
-        text-align: center;
-        font-size: 1.0em;
-        font-variant-caps: all-petite-caps;
-
-    }
-
-    .dropdown:hover {
-        box-shadow: 0 0 4px rgb(204, 204, 204);
-    }
-    .dropdown:active {
-        background-color: #00000036;
-    }
-
-    .btn {
-        margin: 0.5em;
-        background: linear-gradient(-60deg, #a7a73df2, #d8c63d);
-        border: none;
-        box-shadow: var(--btn-neu);
-        border: 0.2em #1c2023 solid;
-        border-radius: 50%;
-        cursor: pointer;
-        color: #eee;
-    }
-
-   
-    .prevbtn {
-        margin: 1em;
-        background: none;
-        border: none;
-        box-shadow: var(--btn-neu);
-        border: 0.2em #1c2023 solid;
-        border-radius: 50%;
-    }
-    .nextbtn {
-        margin: 1em;
-        background: none;
-        border: none;
-        box-shadow: var(--btn-neu);
-        border: 0.2em #1c2023 solid;
-        border-radius: 50%;
-    }
-
-    .btn:hover {
-        box-shadow: 0 0 4px rgb(204, 204, 204);
-        background: linear-gradient(60deg, #c79611, #ffff01);
-
-    }
-
-    .btn-main {
-        background: none;
-    }
-    .btn-main:hover {
-        background: linear-gradient(60deg, #c79611, #ffff01);
-    }
-    .btn-main span {
-        color: #fff;
-    }
-
-
-    }
-
     
     .timeline-slider {
         margin: 0em auto;
@@ -489,7 +419,7 @@
         border-radius: 3px; */
         width: 80%;
         text-align: center;
-        font-size: 1.2em;
+        font-size: 1.6em;
         font-variant-caps: all-petite-caps;
     }
 
@@ -505,4 +435,99 @@
         margin: 0px;
         font-size: 0.95em;
     }
+
+
+    @media (max-width: 300px) {
+
+       
+.coverimage {
+   max-width: 25em;
+   border-radius: 0%;
+   position: absolute;
+   top: 0px;
+   left: 0px;
+   z-index: -1;
+   opacity: 75%;
+}
+
+.player {
+   display: block;
+   margin-top: 50px;
+   /* margin: 0px; */
+   /* padding: 3em; */
+   color: #ebdd5d;
+   
+}
+
+.dropdown {
+   margin: 0 0.5em;
+   cursor: pointer;
+   appearance: none;
+   outline: 0;
+   background: #eeeeee00;
+   background-image: none;
+   color: #ebdd5d;
+   cursor: pointer;
+   border: none;
+   /* border: 1px solid black;
+   border-radius: 3px; */
+   width: 80%;
+   text-align: center;
+   font-size: 1.5em;
+   font-variant-caps: all-petite-caps;
+
+}
+
+.dropdown:hover {
+   box-shadow: 0 0 4px rgb(204, 204, 204);
+}
+.dropdown:active {
+   background-color: #00000036;
+}
+
+.btn {
+   margin: 1em;
+   background: linear-gradient(-60deg, #a7a73df2, #d8c63d);
+   border: none;
+   border: 0.2em #1c2023 solid;
+   border-radius: 50%;
+   cursor: pointer;
+   color: #eee;
+}
+
+
+.prevbtn {
+   margin: 1em;
+   background: none;
+   border: none;
+   border: 0.2em #1c2023 solid;
+   border-radius: 50%;
+}
+.nextbtn {
+   margin: 1em;
+   background: none;
+   border: none;
+   border: 0.2em #1c2023 solid;
+   border-radius: 50%;
+}
+
+.btn:hover {
+   box-shadow: 0 0 4px rgb(204, 204, 204);
+   background: linear-gradient(60deg, #c79611, #ffff01);
+
+}
+
+.btn-main {
+   background: none;
+}
+.btn-main:hover {
+   background: linear-gradient(60deg, #c79611, #ffff01);
+}
+.btn-main span {
+   color: #fff;
+}
+
+
+}
+
 </style>
