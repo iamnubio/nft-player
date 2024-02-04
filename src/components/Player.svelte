@@ -233,7 +233,7 @@ console.log("im in an iframe");
     </select>
     
     <div>
-       
+       <p>
         <select
         class="dropdown"
         name="tracks"
@@ -244,7 +244,7 @@ console.log("im in an iframe");
             <option value={trackindex}>{track.Title}</option>
         {/each}
     </select>
-
+</p>
     </div>
     <p class="artist-name">{artist}</p>
 
@@ -420,7 +420,7 @@ console.log("im in an iframe");
         width: 80%;
         text-align: center;
         font-size: 1.6em;
-        font-variant-caps: all-petite-caps;
+        text-transform: uppercase;
     }
 
     .dropdown:hover {
@@ -474,7 +474,8 @@ console.log("im in an iframe");
    width: 80%;
    text-align: center;
    font-size: 1.5em;
-   font-variant-caps: all-petite-caps;
+   text-transform: uppercase;
+   -webkit-margin-start: 6em;
 
 }
 
