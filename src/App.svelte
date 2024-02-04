@@ -6,6 +6,7 @@
 	let showCardBack = false;
 
 	const toggleShowBack = () => (showCardBack = !showCardBack);
+ 
 	
 	
 </script>
@@ -25,7 +26,7 @@
 								</div>
 							</div>
 						</div>
-						<button class="flip-btn" on:click={toggleShowBack}>
+						<button id="lyricsbtn" class="flip-btn" on:click={toggleShowBack}>
 							{showCardBack ? "Cover" : "Lyrics"}
 						</button>
 					</div>
@@ -42,7 +43,7 @@
 							.card {
 							display: flex;
 							position: absolute;
-							left: 0.2em;
+							left: 0.1em;
 							top: 0px;
 					
 						}
