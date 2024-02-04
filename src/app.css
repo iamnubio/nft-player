@@ -110,7 +110,7 @@ a:hover {
 }
 
 .coverimage {
-  max-width: 25em;
+  /* max-width: 25em; */
   border-radius: 14%;
   position: absolute;
   top: 0px;
@@ -157,7 +157,7 @@ h1 {
   margin: auto;
   text-align: center;
   display: inline-flex;
-  padding: 0.95em;
+  padding: 0.25em;
   
  
 }
