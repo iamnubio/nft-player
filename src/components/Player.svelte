@@ -421,8 +421,6 @@ console.log("im in an iframe");
         text-align: center;
         font-size: 1.6em;
         text-transform: uppercase;
-        -webkit-margin-start: 6em;
-
     }
 
     .dropdown:hover {
@@ -477,7 +475,6 @@ console.log("im in an iframe");
    text-align: center;
    font-size: 1.5em;
    text-transform: uppercase;
-   -webkit-margin-start: 6em;
 
 }
 
