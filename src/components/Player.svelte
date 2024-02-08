@@ -209,6 +209,7 @@ function applyStylesForIframe() {
   timeline.style.maxWidth = "14em";
   volume.style.maxWidth = "14em";
   lyricsbtn.style.fontSize = "x-small";
+  
 
 console.log("im in an iframe");
     
@@ -232,7 +233,7 @@ console.log("im in an iframe");
     {/each}
     </select>
     
-    <div>
+    <div id="trascksDropdown">
        <p>
         <select
         class="dropdown"
@@ -283,15 +284,15 @@ console.log("im in an iframe");
         />
     </div>
     <div class="controls">
-        <button class="btn prevbtn" on:click={prevTrack}>
+        <button id="prevbtn" class="btn prevbtn" on:click={prevTrack}>
             <span class="material-symbols-outlined"> fast_rewind </span>
         </button>
-        <button class="btn btn-main" on:click={playPause}>
+        <button id="btnmain" class="btn btn-main" on:click={playPause}>
             <span class="material-symbols-outlined">
                 {trackPlaying ? "pause" : "play_arrow"}
             </span>
         </button>
-        <button class="btn nextbtn" on:click={nextTrack}>
+        <button id="nextbtn" class="btn nextbtn" on:click={nextTrack}>
             <span class="material-symbols-outlined"> fast_forward </span>
         </button>
     </div>
@@ -439,6 +440,10 @@ console.log("im in an iframe");
 
     @media (max-width: 300px) {
 
+        .artist-name {
+        margin: 0;
+        font-size: small;
+    }
        
 .coverimage {
    max-width: 25em;
@@ -486,13 +491,16 @@ console.log("im in an iframe");
 }
 
 .btn {
-   margin: 1em;
+
+   margin: 0 1em;
    background: linear-gradient(-60deg, #a7a73df2, #d8c63d);
    border: none;
    border: 0.2em #1c2023 solid;
    border-radius: 50%;
    cursor: pointer;
    color: #eee;
+   scale: 0.7;
+   padding: 0%;
 }
 
 
@@ -526,6 +534,12 @@ console.log("im in an iframe");
 .btn-main span {
    color: #fff;
 }
+
+.controls {
+        padding: 0;
+        margin: -16px 0px 0px 0px;
+        font-size: 0.95em;
+    }
 
 
 }
