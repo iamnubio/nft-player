@@ -6,13 +6,13 @@
     export let getPercentage;
     export let timeChange;
     export let sliderValue;
-    import kaneLogo from "/kaneLogo-thumb.svg"
+    import artistLogo from "/artistLogo-thumb.svg"
 </script>
 
 <div class="range-slider">
     <input type="range" min={min} max={trackLoaded && duration} class="slider"
     bind:value={sliderValue} on:input={() => timeChange(sliderValue)}/>
-    <img src={kaneLogo} alt="" class="slider-thumb"
+    <img src={artistLogo} alt="" class="slider-thumb"
     style="left: calc({getPercentage(timeline)} - 0.5em);">
 
     <div class="progress"

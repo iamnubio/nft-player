@@ -12,7 +12,7 @@ export default defineConfig({
       // PWA plugin options
       injectRegister: 'auto',
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'robots.txt', 'apple-touch-icon.png', 'kaneLogo-thumb.svg'], // additional assets to include
+      includeAssets: ['favicon.svg', 'robots.txt', 'apple-touch-icon.png', 'artistLogo-thumb.svg'], // additional assets to include
       // workbox: {
       //   // Use injectManifest mode
       //   injectManifest: true,
