@@ -5,7 +5,7 @@
         "https://arweave.net/JHeQAR8GSGfgBX2fZnRAYtn-EV3_MuSZQLRNar_k4jU/bczRLJ_video.mp4";
     let video2 =
         "http://arweave.net/IrV_7iSrXcNg_JyWk-FMIxaLKz0aydgUtHASnQ_ncGY/bczRLJ_video.mp4";
-    let electrumVid = "https://arweave.net/hLKPA17H8wtfh1-VK52Pz-hL_XmESCOVk5mE7kqvn9g/bczRLJ_video.mp4"    
+    let video3 = "https://arweave.net/hLKPA17H8wtfh1-VK52Pz-hL_XmESCOVk5mE7kqvn9g/bczRLJ_video.mp4"    
     let videos = [video1, video2];
     let video_count = videos.length;
     let video_index = 0;
@@ -25,7 +25,7 @@
        
         if (album == "album1") {
             color = '#312f2f';
-        } else if ( album == "Electrum") {
+        } else if ( album == "album2") {
             color = '#787e28';
         }
 
@@ -85,7 +85,7 @@
     on:load={playpauseVid}
     
 >
-    <source src={electrumVid} type="video/mp4" />
+    <source src={video3} type="video/mp4" />
 </video>
    
 {/if}
