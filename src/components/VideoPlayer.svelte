@@ -1,12 +1,10 @@
 <script>
     import Device from "svelte-device-info";
     import { albumName } from "../store";
-    let video1 =
-        "https://arweave.net/JHeQAR8GSGfgBX2fZnRAYtn-EV3_MuSZQLRNar_k4jU/bczRLJ_video.mp4";
-    let video2 =
-        "http://arweave.net/IrV_7iSrXcNg_JyWk-FMIxaLKz0aydgUtHASnQ_ncGY/bczRLJ_video.mp4";
-    let video3 = "https://arweave.net/hLKPA17H8wtfh1-VK52Pz-hL_XmESCOVk5mE7kqvn9g/bczRLJ_video.mp4"    
-    let videos = [video1, video2];
+    let video1 = "";
+    let video2 = "";
+    let video3 = ""    
+    let videos = [video1, video2, video3];
     let video_count = videos.length;
     let video_index = 0;
     let videoPlayer;
