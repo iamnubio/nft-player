@@ -4,11 +4,11 @@
     import TimelineSlider from "./TimelineSlider.svelte";
     import VolumeSlider from "./VolumeSlider.svelte";
     import videoPlayer from '../components/VideoPlayer.svelte'
-    import dust from "../dust.json";
-    import electrum from "../electrum.json"
+    import album1 from "../album1.json";
+    import album2 from "../album2.json"
     import "@fontsource/material-symbols-outlined";
     
-    let albums = [dust, electrum];
+    let albums = [album1, album2];
     let albums_index = 0;
     let selectedalbum = albums[albums_index][albums_index]
     let albumname = selectedalbum.Album;

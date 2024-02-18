@@ -7,14 +7,14 @@ precacheAndRoute(self.__WB_MANIFEST)
 // Claim any clients immediately
 clientsClaim()
 
-// Custom caching for assets listed in dust.json
+// Custom caching for assets listed in artist.json
 self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
-      const cache = await caches.open('dust-assets');
-      const response = await fetch('dust.json');
+      const cache = await caches.open('artist-assets');
+      const response = await fetch('artist.json');
       const fileList = await response.json();
-      const urlsToCache = fileList.map(file => file.path); // Adapt this line based on the structure of dust.json
+      const urlsToCache = fileList.map(file => file.path); // Adapt this line based on the structure of artist.json
       await cache.addAll(urlsToCache);
     })()
   );

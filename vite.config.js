@@ -18,9 +18,9 @@ export default defineConfig({
       //   injectManifest: true,
       // },
       manifest: {
-        name: 'DUST App',
-        short_name: 'DUST',
-        description: 'DUST Albumn player',
+        name: 'Bitcoin Audio Player App',
+        short_name: 'BA Player',
+        description: 'Bitcoin Audio Albumn player',
         theme_color: '#ffffff',
         background_color: '#ffffff',
         display: 'standalone',
