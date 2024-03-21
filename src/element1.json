@@ -1,0 +1,55 @@
+[
+  {
+    "ElementName": "Fire",
+    "Title": "Money B",
+    "Artist": "Money B",
+    "Image": "fire.jpg",
+    "Filename": "fire.mp3",
+    "Lyrics": "fire.txt"
+  },
+  {
+    "ElementName": "Water",
+    "Title": "RAs Kass",
+    "Artist": "RAs Kass",
+    "Album": "Ides of March",
+    "Image": "water.jpg",
+    "Filename": "water.mp3",
+    "Lyrics": "water.txt"
+  },
+  {
+    "ElementName": "Wind",
+    "Artist": "Numbskull",
+    "Title": "Numbskull",
+    "Album": "Ides of March",
+    "Image": "wind.jpg",
+    "Filename": "wind.mp3",
+    "Lyrics": "wind.txt"
+  },
+  {
+    "ElementName": "Earth",
+    "Artist": "Homeboy Sandmam",
+    "Title": "Homeboy Sandmam",
+    "Album": "Ides of March",
+    "Image": "earth.jpg",
+    "Filename": "earth.mp3",
+    "Lyrics": "earth.txt"
+  },
+  {
+    "ElementName": "Ice",
+    "Artist": "Kane Mayfield",
+    "Title": "Kane Mayfield",
+    "Album": "Ides of March",    
+    "Image": "ice.jpg",
+    "Filename": "ice.mp3",
+    "Lyrics": "ice.txt"
+  },
+  {
+    "ElementName": "Oxygen",
+    "Artist": "Bitoshi",
+    "Title": "Bitoshi",
+    "Album": "Ides of March",    
+    "Image": "oxygen.jpg",
+    "Filename": "oxygen.mp3",
+    "Lyrics": "oxygen.txt"
+  }    
+]

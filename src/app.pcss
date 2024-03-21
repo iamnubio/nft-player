@@ -1,3 +1,7 @@
+/* Write your global styles here, in PostCSS syntax */
+
+@tailwind base;
+
 :root {
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
@@ -11,7 +15,6 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-
 }
 
 :global(*) {
@@ -22,6 +25,20 @@
 :global(span),
 :global(small) {
   color: #8c8f90;
+}
+
+html {
+   height: 100%;
+
+  
+}
+body {
+  min-height: 100%;
+  display: flex;
+  margin: 0px;
+  /* background-image: url("/images/background.jpg"); */
+  background-repeat: no-repeat;
+  background-size: auto;
 }
 
 .range-slider {
@@ -41,8 +58,8 @@
   border-radius: 3px;
   background: #1f1f1f;
   box-shadow:
-      inset 3px 3px 6px #000,
-      1px 1px 1px #909090;
+    inset 3px 3px 6px #000,
+    1px 1px 1px #909090;
   cursor: pointer;
 }
 
@@ -58,14 +75,13 @@
   width: 0;
   height: 0.4em;
   border-radius: 3px;
-  background: linear-gradient(90deg, #403601, #ffff01);
+  background: linear-gradient(90deg, #000000, #ffffff);
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
   left: 0;
   pointer-events: none;
 }
-
 
 a {
   font-weight: 500;
@@ -76,68 +92,66 @@ a:hover {
   color: #535bf2;
 }
 .bg-mobile {
-
   font-family: "Material Symbols Outlined";
   height: 560px;
   width: 400px;
   display: flex;
   /* opacity: 80%; */
   border-radius: 4%;
-		-webkit-backface-visibility: hidden; /* Safari */
-		backface-visibility: hidden;
-    visibility: visible;
-  
+  -webkit-backface-visibility: hidden; /* Safari */
+  backface-visibility: hidden;
+  visibility: visible;
 }
 .bg-desktop {
   background-color: #15161800;
-  font-family: "Material Symbols Outlined";
-  height: 560px;
-  width: 400px;
-  display: flex;
+  /* height: 560px;
+  width: 400px; */
+  /* display: flex; */
   /* opacity: 80%; */
   border-radius: 4%;
-		-webkit-backface-visibility: hidden; /* Safari */
-		backface-visibility: hidden;
-    visibility: visible;
-  
+  -webkit-backface-visibility: hidden; /* Safari */
+  backface-visibility: hidden;
+  visibility: visible;
 }
 
 @media (max-width: 300px) {
   .cover {
-  display: contents;    
-  width: 60%;
-  max-width: 16em;
-}
+    display: contents;
+    width: 60%;
+    max-width: 16em;
+  }
 
-.coverimage {
-  /* max-width: 25em; */
-  border-radius: 14%;
-  position: absolute;
-  top: 0px;
-  left: 0px;
-  z-index: -1;
-  opacity: 75%;
-}
+  .coverimage {
+    /* max-width: 25em; */
+    border-radius: 14%;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    z-index: -1;
+    opacity: 75%;
+  }
 
-.bg-desktop {
-  background-color: #15161800;
-  font-family: "Material Symbols Outlined";
-  height: 560px;
-  width: 400px;
-  display: flex;
-  /* opacity: 80%; */
-  border-radius: 4%;
-		-webkit-backface-visibility: hidden; /* Safari */
-		backface-visibility: hidden;
+  .bg-desktop {
+    background-color: #15161800;
+    font-family: "Material Symbols Outlined";
+    height: 560px;
+    width: 400px;
+    display: flex;
+    /* opacity: 80%; */
+    border-radius: 4%;
+    -webkit-backface-visibility: hidden; /* Safari */
+    backface-visibility: hidden;
     visibility: visible;
-  
-}
-
+  }
 }
 
 body {
+  min-height: 100%;
   display: flex;
   margin: 0px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
 }
 
 h1 {
@@ -152,28 +166,30 @@ h1 {
 
 #app {
   display: flex;
-  width: 420px;
-  height: auto;
+  /* width: 420px;
+  height: auto; */
   margin: auto;
-  text-align: center;
-  display: inline-flex;
-  padding: 0.25em;
-  
- 
+  /* text-align: center; */
+  /* display: inline-flex; */
+  /* padding: 0.25em; */
 }
 
-
-
 button {
-  border-radius: 8px;
-  border: 1px solid transparent;
+  border-radius: 4px;
+  /* border: 1px solid ; */
   padding: 0.6em 1.2em;
   font-size: 1em;
   font-weight: 500;
   font-family: inherit;
-  background-color: #1a1a1a00;
+  background-color: #d4d4d466;
   cursor: pointer;
   transition: border-color 0.25s;
+  letter-spacing: 3px;
+  color: rgb(255, 239, 95);
+  background-color: #18181565;
+  align-self: left;
+  /* background: none; */
+  padding: 1em;
 }
 
 ::-webkit-scrollbar {
@@ -194,3 +210,5 @@ button {
 ::-webkit-scrollbar-thumb:hover {
   background: #555;
 }
+@tailwind components;
+@tailwind utilities;

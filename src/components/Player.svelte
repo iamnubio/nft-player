@@ -4,11 +4,17 @@
     import TimelineSlider from "./TimelineSlider.svelte";
     import VolumeSlider from "./VolumeSlider.svelte";
     import videoPlayer from '../components/VideoPlayer.svelte'
-    import album1 from "../album1.json";
-    import album2 from "../album2.json"
+    import album1 from "../element1.json";
+    import album2 from "../element2.json";
     import "@fontsource/material-symbols-outlined";
-    
-    let albums = [album1, album2];
+    import { Card, Button, Toggle } from 'flowbite-svelte';
+    import { ArrowRightOutline } from 'flowbite-svelte-icons';
+    import { instrumentals } from '../lib/instrumentals.js';
+
+
+    let selectedInstrumental = instrumentals[0]; 
+    let hCard = false;
+    let albums = [album2];
     let albums_index = 0;
     let selectedalbum = albums[albums_index][albums_index]
     let albumname = selectedalbum.Album;
@@ -33,11 +39,17 @@
     let lyricsURL;
     let image;
 
+    let baseAudio;
+
     $: if (selectedAlbum) {
     albumName.set(selectedalbum.Album);
    
   }
+  $:  {if (audioPlayer) {
+    audioPlayer.src = baseAudio;
+    audioPlayer.load();} // Reload the audio player to apply the new source    
 
+  }
     
     export function playPause() {
         if (trackPlaying === false) {
@@ -65,31 +77,31 @@
         loadAlbum();
         let albumName = albumname
         tracks = albums[albums_index]
-        audioSrc = "assets/" + albumName + "/tracks/" + `${tracks[trackindex].Filename}`;
+        // audioSrc = "assets/" + albumName + "/tracks/" + `${tracks[trackindex].Filename}`;
         audioPlayer.load();
         timeline = 0;
-        album = tracks[trackindex].Album;
-        title = tracks[trackindex].Title;
-        artist = tracks[trackindex].Artist;
-        duration = tracks[trackindex].Length;
-        lyrics = tracks[trackindex].Lyrics;
-        image = tracks[trackindex].Image;
-        lyricsURL = "assets/" + albumName + "/tracks/" + `${tracks[trackindex].Lyrics}`;
-        let imgURL = "assets/" + albumName + "/tracks/" +`${tracks[trackindex].Image}`;
-        image = imgURL;
+        // album = tracks[trackindex].Album;
+        // title = tracks[trackindex].Title;
+        // artist = tracks[trackindex].Artist;
+        // duration = tracks[trackindex].Length;
+        // lyrics = tracks[trackindex].Lyrics;
+        // image = tracks[trackindex].Image;
+        // lyricsURL = "assets/" + albumName + "/tracks/" + `${tracks[trackindex].Lyrics}`;
+        // let imgURL = "assets/" + albumName + "/tracks/" +`${tracks[trackindex].Image}`;
+        // image = imgURL;
 
 
-        getLyrics();
+        // getLyrics();
         switchTrack();
         handleLoadedAudio();
         if ("mediaSession" in navigator) {
             navigator.mediaSession.metadata = new MediaMetadata({
-            title: tracks[trackindex].Title,
-            artist: tracks[trackindex].Artist,
-            album: tracks[trackindex].Album,
+            title: "Title",
+            artist: "Artist",
+            album: "Album",
             artwork: [
             {
-                src: imgURL,                
+                src: "imgURL",                
                 type: "image/jpg",
             }
             ],
@@ -219,84 +231,80 @@ console.log("im in an iframe");
     
 </script>
 
-<div id="player" class="player">
-    
-    <img id="coverimage" class="coverimage" src={image} alt="cover" />
-    <select
-    class="dropdown"
-    name="albums"
-    bind:value={albums_index}
-    on:change={loadTrack}
-    >
-    {#each albums as name, albums_index}
-        <option value={albums_index}>{albums[albums_index][albums_index].Album}</option>
-    {/each}
-    </select>
-    
-    <div id="trascksDropdown">
-       <p>
-        <select
-        class="dropdown"
-        name="tracks"
-        bind:value={trackindex}
-        on:change={loadTrack}
-    >
-        {#each tracks as track, trackindex}
-            <option value={trackindex}>{track.Title}</option>
-        {/each}
-    </select>
-</p>
-    </div>
-    <p class="artist-name">{artist}</p>
 
-    <div id="timeline" class="timeline-slider">
-        <div class="timeline">
-            <small class="time">{format(timeline)}</small>
-            <small class="fulltime">{format(duration)}</small>
+
+    <div id="player" class="player">
+       
+        <!-- <img id="coverimage" class="coverimage" src={image} alt="cover" /> -->
+        <!-- <select class="dropdown" name="albums" bind:value={albums_index} on:change={loadTrack} >
+        {#each albums as name, albums_index}
+            <option value={albums_index}>{albums[albums_index][albums_index].Album}</option>
+        {/each}
+        </select> -->
+        
+           <!-- <p>
+            <select class="dropdown" name="tracks" bind:value={trackindex} on:change={loadTrack} >
+            {#each tracks as track, trackindex}
+                <option value={trackindex}>{track.Title}</option>
+            {/each}
+        </select>
+    </p> -->
+          <p class="artist-name"></p>
+          <p><strong>Instrumental:</strong> {selectedInstrumental.name} </p>
+     <div class="controls">
+        <div id="timeline" class="timeline-slider">
+            <div class="timeline">
+                <small class="time">{format(timeline)}</small>
+                <small class="fulltime">{format(duration)}</small>
+            </div>
+            <TimelineSlider
+                min={0}
+                {timeline}
+                {trackLoaded}
+                {duration}
+                {getPercentage}
+                {timeChange}
+                {sliderValue}
+            />
         </div>
-        <TimelineSlider
-            min={0}
-            {timeline}
-            {trackLoaded}
-            {duration}
-            {getPercentage}
-            {timeChange}
-            {sliderValue}
-        />
-    </div>
-    <div id="volume" class="volume-slider">
-        <!-- svelte-ignore a11y-no-static-element-interactions -->
-        <div class="volume-icon" on:click={muteUnmute} on:keydown={muteUnmute}>
-            {#if volume > 0.5}
-                <span class="material-symbols-outlined"> volume_up </span>
-            {:else if volume === 0}
-                <span class="material-symbols-outlined"> volume_off </span>
-            {:else}
-                <span class="material-symbols-outlined"> volume_down </span>
-            {/if}
+        <div id="volume" class="volume-slider">
+            <!-- svelte-ignore a11y-no-static-element-interactions -->
+            <div class="volume-icon" on:click={muteUnmute} on:keydown={muteUnmute}>
+                {#if volume > 0.5}
+                    <span class="material-symbols-outlined"> volume_up </span>
+                {:else if volume === 0}
+                    <span class="material-symbols-outlined"> volume_off </span>
+                {:else}
+                    <span class="material-symbols-outlined"> volume_down </span>
+                {/if}
+            </div>
+            <VolumeSlider
+                min={0}
+                max={maxVolume}
+                {volume}
+                {volumeSliderValue}
+                {changeVolume}
+            />
         </div>
-        <VolumeSlider
-            min={0}
-            max={maxVolume}
-            {volume}
-            {volumeSliderValue}
-            {changeVolume}
-        />
+       
+          
+                <button id="prevbtn" class="" on:click={prevTrack}>
+                    <span class="material-symbols-outlined"> fast_rewind </span>
+                </button>
+               <button id="btnmain" class="" on:click={playPause}>
+                    <span class="material-symbols-outlined">
+                        {trackPlaying ? "pause" : "play_arrow"}
+                    </span>
+                </button>
+               <button id="nextbtn" class=" " on:click={nextTrack}>
+                    <span class="material-symbols-outlined"> fast_forward </span>
+                </button>
+              
+        </div>
     </div>
-    <div class="controls">
-        <button id="prevbtn" class="btn prevbtn" on:click={prevTrack}>
-            <span class="material-symbols-outlined"> fast_rewind </span>
-        </button>
-        <button id="btnmain" class="btn btn-main" on:click={playPause}>
-            <span class="material-symbols-outlined">
-                {trackPlaying ? "pause" : "play_arrow"}
-            </span>
-        </button>
-        <button id="nextbtn" class="btn nextbtn" on:click={nextTrack}>
-            <span class="material-symbols-outlined"> fast_forward </span>
-        </button>
-    </div>
-</div>
+    
+
+
 
 <audio
     id="audio"
@@ -308,7 +316,7 @@ console.log("im in an iframe");
     bind:volume
     hidden
 >
-    <source src={audioSrc} />
+    <source src={baseAudio} />
 </audio>
 
 <style>
@@ -370,6 +378,7 @@ console.log("im in an iframe");
         text-align: center;
         /* padding: 1em; */
         color: #eee;
+        /* background-color: rgba(255, 255, 255, 0.447); */
         
     }
 
@@ -432,116 +441,13 @@ console.log("im in an iframe");
     }
 
     .controls {
+        font-family: "Material Symbols Outlined";
+
         padding: 0;
         margin: 0px;
         font-size: 0.95em;
     }
 
 
-    @media (max-width: 300px) {
-
-        .artist-name {
-        margin: 0;
-        font-size: small;
-    }
-       
-.coverimage {
-   max-width: 25em;
-   border-radius: 0%;
-   position: absolute;
-   top: 0px;
-   left: 0px;
-   z-index: -1;
-   opacity: 75%;
-}
-
-.player {
-   display: block;
-   margin-top: 50px;
-   /* margin: 0px; */
-   /* padding: 3em; */
-   color: #ebdd5d;
-   
-}
-
-.dropdown {
-   margin: 0 0.5em;
-   cursor: pointer;
-   appearance: none;
-   outline: 0;
-   background: #eeeeee00;
-   background-image: none;
-   color: #ebdd5d;
-   cursor: pointer;
-   border: none;
-   /* border: 1px solid black;
-   border-radius: 3px; */
-   width: 80%;
-   text-align: center;
-   font-size: 1.5em;
-   text-transform: uppercase;
-
-}
-
-.dropdown:hover {
-   box-shadow: 0 0 4px rgb(204, 204, 204);
-}
-.dropdown:active {
-   background-color: #00000036;
-}
-
-.btn {
-
-   margin: 0 1em;
-   background: linear-gradient(-60deg, #a7a73df2, #d8c63d);
-   border: none;
-   border: 0.2em #1c2023 solid;
-   border-radius: 50%;
-   cursor: pointer;
-   color: #eee;
-   scale: 0.7;
-   padding: 0%;
-}
-
-
-.prevbtn {
-   margin: 1em;
-   background: none;
-   border: none;
-   border: 0.2em #1c2023 solid;
-   border-radius: 50%;
-}
-.nextbtn {
-   margin: 1em;
-   background: none;
-   border: none;
-   border: 0.2em #1c2023 solid;
-   border-radius: 50%;
-}
-
-.btn:hover {
-   box-shadow: 0 0 4px rgb(204, 204, 204);
-   background: linear-gradient(60deg, #c79611, #ffff01);
-
-}
-
-.btn-main {
-   background: none;
-}
-.btn-main:hover {
-   background: linear-gradient(60deg, #c79611, #ffff01);
-}
-.btn-main span {
-   color: #fff;
-}
-
-.controls {
-        padding: 0;
-        margin: -16px 0px 0px 0px;
-        font-size: 0.95em;
-    }
-
-
-}
 
 </style>
