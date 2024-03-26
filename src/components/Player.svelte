@@ -39,7 +39,7 @@
     let lyricsURL;
     let image;
 
-    let baseAudio;
+    export let baseAudio;
 
     $: if (selectedAlbum) {
     albumName.set(selectedalbum.Album);
@@ -249,8 +249,7 @@ console.log("im in an iframe");
             {/each}
         </select>
     </p> -->
-          <p class="artist-name"></p>
-          <p><strong>Instrumental:</strong> {selectedInstrumental.name} </p>
+        
      <div class="controls">
         <div id="timeline" class="timeline-slider">
             <div class="timeline">

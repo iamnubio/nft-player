@@ -2,6 +2,7 @@
 	import Player from "./components/Player.svelte";
     import ElementSelector from "./components/ElementSelector.svelte";
 	import { Card } from 'flowbite-svelte';
+    import ElementsPlayer from "./components/ElementsPlayer.svelte";
 	let showCardBack = false;
 	let showPowBack = false;
 	let showElementsBack = false;
@@ -11,37 +12,29 @@
 </script>
 
 	<main>
-				
-				<div class="">
-					<button id="lyricsbtn" class="flip-btn" on:click={toggleShowBack} >
-						{showCardBack ? "Cover" : "Elements"}
+		<div>
+				<button id="lyricsbtn" class="flip-btn" on:click={toggleShowBack} >
+						{showCardBack ? "Cover" : "Lyrics"}
 					</button>
-		
+					</div>
+				<div class="">  
 							<div class="flip-card">		
 								<div class="flip-card-inner" class:flip-it={showCardBack}>
-									<div class="flip-card-front">
-										<div class="bg-desktop" >
-											<Player></Player>
+									<div class="flip-card-front grid grid-rows-4 grid-flow-col ">
+										<div class="" >
+												<ElementSelector></ElementSelector>	 
 										</div>
 									</div>
 		
-									<div class="flip-card-back" class:conceal-answer={showCardBack}>
-										<ElementSelector></ElementSelector>
-		
+									<div class="flip-card-back" class:conceal-answer={showCardBack}> 
 										<p id="lyrics" class="lyrics"></p>
 										<button id="powbtn" class="pow-btn" on:click={toggleShowPow}>
 											{showPowBack ? "Lyrics" : "POW"}
 										</button> 
-									</div>
-									
+									</div> 
 								</div>
-							</div>
-							
-						</div> 
-		
-				<!-- <p class="text-sm text-gray-500 dark:text-gray-400">
-				</p> -->
-				
+							</div> 
+						</div>  
 	</main>
 
 
@@ -57,7 +50,7 @@
 		height: auto;
 		width: auto;
 	}
-	.elementscard {
+	.elements {
 		display: flex;
 		height: auto;
 		width: 100%;

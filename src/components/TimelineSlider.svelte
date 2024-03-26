@@ -1,4 +1,5 @@
 <script>
+    import { selectedArtistsStore } from "../store";
     export let min;
     export let timeline;
     export let trackLoaded;
@@ -7,12 +8,15 @@
     export let timeChange;
     export let sliderValue;
     import artistLogo from "/artistLogo-thumb.svg"
+    export let thumbsliderImage ;
+
+    
 </script>
 
 <div class="range-slider">
     <input type="range" min={min} max={trackLoaded && duration} class="slider"
     bind:value={sliderValue} on:input={() => timeChange(sliderValue)}/>
-    <img src={artistLogo} alt="" class="slider-thumb"
+    <img src={thumbsliderImage} alt="" class="slider-thumb"
     style="left: calc({getPercentage(timeline)} - 0.5em);">
 
     <div class="progress"

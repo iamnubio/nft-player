@@ -46,7 +46,7 @@
 									</div>
 								</div>
 								<div class="flip-card-back" class:conceal-answer={showCardBack}>
-									<ElementsPlayer audioSrc />
+									<ElementsPlayer/>
 								</div>
 							</div>
 						</div>
