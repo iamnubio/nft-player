@@ -6,7 +6,14 @@
   import MultiTrack from "./MultiTrack.svelte";
   import "@fontsource/material-symbols-outlined";
   import Visualizer from "./Visualizer.svelte";
+  import { Card } from "flowbite-svelte";
   let trackPlaying = false;
+  let versesPath = '/audio/verses/';
+  let artistlogoPath = '/images/logos/';
+  let instrumantalsImgPath = '/images/instrumentals/';
+  let instrumantalsAudioPath = '/audio/instrumentals/';
+
+
 
   export let selectedArtists = [];
   export let songConfiguration = [];
@@ -20,41 +27,90 @@
     } else if (selectedArtists.length < 3) {
       selectedArtists = [...selectedArtists, artist];
     }
+
   }
   export function selectInstrumental(instrumental) {
+    const index = selectedArtists.findIndex((a) => a.id === instrumental.id);
     $selectedInstrumental = instrumental;
-    currentAudioSource.set(instrumental);
+    currentAudioSource.set($selectedInstrumental);
     trackPlaying = false;
-
   }
 
-  function randomizeSelection() {
-    const shuffledArtists = [...artists].sort(() => 0.5 - Math.random());
-    selectedArtists = shuffledArtists.slice(
-      0,
-      Math.floor(Math.random() * 3) + 1,
-    ); // Select 1 to 3 artists randomly
+  function selectRandomInstrumentalbaseAudio() {
+  // Select a random instrumental
+  const randomInstrumentalIndex = Math.floor(Math.random() * instrumentals.length);
+  const selectedInstrumental = instrumentals[randomInstrumentalIndex];
 
+  let selectedTrack;
+
+  // Check if there are more than one track in the baseAudio
+  if (selectedInstrumental.baseAudio.length > 1) {
+    // Select a random track from the selected instrumental's baseAudio
+    const randomTrackIndex = Math.floor(Math.random() * selectedInstrumental.baseAudio.length);
+    selectedTrack = selectedInstrumental.baseAudio[randomTrackIndex].trim();
+  } else {
+    // If there's only one track, select it
+    selectedTrack = selectedInstrumental.baseAudio[0].trim();
+  }
+  
+
+  return {
+    instrumental: selectedInstrumental,
+    track: selectedTrack
+  };
+}  
+
+  function randomizeSelection() {
+
+    const shuffledArtists = [...artists].sort(() => 0.5 - Math.random());    
+    selectedArtists = shuffledArtists.slice(0, Math.floor(Math.random() * 3) + 1);  
     selectedArtists = [...selectedArtists];
     $selectedArtistsStore = selectedArtists;
 
-    const randomInstrumentalIndex = Math.floor(
-      Math.random() * instrumentals.length,
-    );
-    selectedInstrumental.set(instrumentals[randomInstrumentalIndex]);
-    currentAudioSource.set($selectedInstrumental.baseAudio);
-    selectedInstrumantalImg.set($selectedInstrumental.baseImage);
-    trackPlaying = false;
+    const randomInstrumentalIndex = Math.floor(Math.random() * instrumentals.length);
+    const baseAudio = instrumentals[randomInstrumentalIndex].baseAudio;
+
+   
+    if (baseAudio.length > 1 ) {
+      const randombaseAudioIndex= Math.floor(Math.random() * baseAudio.length); 
+      const randombaseAudio = baseAudio[randombaseAudioIndex];
+    
+      selectedInstrumental.set(randombaseAudio);
+      currentAudioSource.set(instrumantalsAudioPath + randombaseAudio);
+
+      console.log("__________________________________")
+      console.log("baseAudio: " + baseAudio[randombaseAudioIndex])
+      console.log("there is more than one baseAudio")
+      console.log(instrumantalsAudioPath + randombaseAudio) 
+      console.log("randombaseAudioIndex: " + randombaseAudioIndex, randombaseAudio)
+      console.log("baseAudio selected")
+      console.log("__________________________________")
+
+      
+    } else {
+      selectedInstrumental.set(instrumentals[randomInstrumentalIndex]);
+      currentAudioSource.set(instrumantalsAudioPath + $selectedInstrumental.baseAudio);
+     
+      console.log("__________________________________")
+      console.log("there is only one baseAudio")
+      console.log(instrumantalsAudioPath + $selectedInstrumental.baseAudio) 
+      console.log("__________________________________")
+
+      
+    }
+
+    selectedInstrumantalImg.set(instrumantalsImgPath + $selectedInstrumental.baseImage);
+
     
   }
-
+  
   function updateSongConfiguration() {
     songConfiguration = selectedArtists.map((artist) => {
       const verses = artist.verses.slice(
         0,
         selectedArtists.length === 1 ? 2 : 1,
       );
-      return { artist: artist, verses: verses };
+      return { artist: artist, verses: versesPath + verses };
     });
   }
 
@@ -68,102 +124,124 @@
   function toggleAllTracks() {
     isPlayingStore.update((state) => !state);
     if (trackPlaying === false) {
-          trackPlaying = true; 
+          trackPlaying = true;
+          
+          console.log("trackPlaying = true; ") 
       } else { 
           trackPlaying = false; 
+          console.log("trackPlaying = false; ") 
       } 
   }
 
   onMount(async () => {
-
+    
+    trackPlaying = false;
     randomizeSelection();
   });
 
 </script>
  
-<div class="elements" >
- 
-  <div class=""> <!-- Artist Selection --> 
-    <h2>Select Artists (up to 3)</h2>
-    {#each artists as artist}
-      <button class="elementsBtn" on:click={() => toggleArtistSelection(artist)} >
-        {artist.name}
-        {selectedArtists.find((a) => a.id === artist.id) ? "✓" : ""}
-      </button>
-    {/each}
-  </div>
-
-  <div class=""><!-- Instrumental Selection --> 
-    <h2>Select an Instrumental</h2>
+<div class="elements flex grid auto-cols-max gap-8 content-center" >
+  <div class="content-center grid grid-cols-1 content-center"><!-- Instrumental Selection --> 
+    <!-- <h2>Select an Instrumental</h2> -->
     {#each instrumentals as instrumental}
+   <div>
+      
       <button
-        class="elementsBtn"
+        class="instrumental"
         on:click={() => selectInstrumental(instrumental)}
       >
         {instrumental.name}
+        <img class="prod-image" src={instrumantalsImgPath + instrumental.logo} alt="Producer Logo"/>
         {$selectedInstrumental === instrumental ? "✓" : ""}
+        
       </button>
+    </div>
     {/each}
   </div>
 
-  <div class=""><!-- Display Selection with Grid of Circular Images -->
-        <div class="grid grid-cols-4 ">
-          <div class="grid grid-cols-3 ">
+  <div class="content-center"><!-- Display Selection with Grid of Circular Images -->
+       
+          <div class="grid grid-cols-2 ">
             
-          <button id="playAllBtn" class="randomBtn" on:click={toggleAllTracks}>
+          <button id="playAllBtn" class="randomBtn elementsBtn" on:click={toggleAllTracks}>
           <span class="material-symbols-outlined">{trackPlaying ? "pause" : "play_arrow"}
           </span>
         </button>
-        <button class="randomBtn" on:click={randomizeSelection}>Randomize</button>
-      </div>
+
+        <button class="randomBtn elementsBtn" on:click={randomizeSelection}>Randomize</button>
+    
   </div>
     {#if selectedArtists.length > 0 && selectedInstrumental}
-      <div class="song-image-container" style="background-image: url({$selectedInstrumental.baseImage});" >
+      <div class="song-image-container" style="background-image: url({instrumantalsImgPath + $selectedInstrumental.baseImage});" >
         {#each selectedArtists as artist}
           <div
             class="artist-image"
-            style="background-image: url({artist.logo});"
+            style="background-image: url({artistlogoPath + artist.logo});"
           ></div>
         {/each}     
+      </div>
+      <div class="w-full content-center"> <!-- Artist Selection --> 
+        <!-- <h2>Select Artists (up to 3)</h2> -->
+        {#each artists as artist}
+          <button class="elementsBtn" on:click={() => toggleArtistSelection(artist)} >
+            {artist.name}
+            {selectedArtists.find((a) => a.id === artist.id) ? "✓" : ""}
+          </button>
+        {/each}
       </div>
     {/if}
   </div>
 
-  <div class="trackelements grid grid-cols-1"><!-- Display the song configuration -->
+  <div class="trackelements grid grid-cols-1 content-center "><!-- Display the song configuration -->
     {#if songConfiguration.length > 0 && $selectedInstrumental}
       <div>
           {#each songConfiguration as { artist, verses }}
-              <MultiTrack artistlogo={artist.logo} bind:baseAudio={verses} />
+              <MultiTrack artistlogo={ artistlogoPath + artist.logo} bind:baseAudio={verses} />
             <br />
           {/each}
       </div>
     {/if}
+    <hr> 
+     <!-- <h2>{$selectedInstrumental.baseAudio}</h2> -->
               <MultiTrack artistlogo={$selectedInstrumantalImg} baseAudio={$currentAudioSource} />
 
  
   </div>
 
 </div>
-{#if $currentAudioSource}
- <div>
-    <Visualizer audioPlayer={$currentAudioSource} />
-  </div>
-  {/if}
+
 <style>
 
   .elements {
-    width: 900px;
+    top: 0; right: 0; bottom: 0; left: 0;
     display: flex;
-    background-color: black;
     opacity: 85%;
     color: #ccc;
+    justify-content: center;
+  }
+
+  #elementsBtn {
+    padding: 10px;
+    margin: 0px;
+    font-size: 0.65em;
+    border-radius: 8px;
+    border-color: rgba(0, 0, 0, 0.53);
+    border-width: 1px;
+    box-shadow: 1px 1px 20px 12px rgba(0, 0, 0, 0.76);
+
+    
   }
  
-  .elementsBtn {
+  .elementsBtn {   
+    padding: 10px;
+    margin: 0px;      
+    border-color: rgba(0, 0, 0, 0.53);
+    border-width: 1px;
+    box-shadow: 1px 4px 10px 4px rgba(0, 0, 0, 0.76);
     width: auto;
-    border-radius: 1px;
-    border: none;
-    padding: 0.6em 1.2em;
+    border-radius: 4px;
+    border: none;    
     font-size: 0.8em;
     font-family: inherit;
     /* background-color: #d4d4d466; */
@@ -187,14 +265,34 @@
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
+    border-radius: 15px;
+    border-color: rgba(0, 0, 0, 0.53);
+    border-width: 1px;
+    box-shadow: 1px 1px 20px 20px rgba(0, 0, 0, 0.76);
+  }
+  .instrumental {
+    padding: 10px;
+    margin: 0px;
+    font-size: 0.65em;
+    border-radius: 16px;
+    border-color: rgba(0, 0, 0, 0.53);
+    border-width: 1px;
+    box-shadow: 1px 1px 20px 10px rgba(0, 0, 0, 0.76);
   }
   .artist-image {
-    width: 90px; /* Adjust size as needed */
-    height: 90px; /* Adjust size as needed */
+    width: 90px; 
+    height: 90px; 
     border-radius: 50%;
     margin: 5px;
     background-size: cover;
-    border: 2px solid white; /* Optional: adds a border around the circular images */
+    border: 2px solid white; 
+  }
+  .prod-image {
+    width: 60px; 
+    border-radius: 50%;
+    margin: 5px;
+    background-size: cover;
+    border: 2px solid white;
   }
   /* Do an horizontal flip on button click */
   .flip-it {

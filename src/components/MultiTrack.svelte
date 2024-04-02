@@ -40,10 +40,7 @@
   export let baseAudio;
   export let artistlogo;
 
-  $: if (selectedAlbum) {
-  albumName.set(selectedalbum.Album);
- 
-}
+  
 $:  {if (audioPlayer) {
   audioPlayer.src = baseAudio;
   audioPlayer.load();} // Reload the audio player to apply the new source    
@@ -75,7 +72,7 @@ isPlayingStore.subscribe(value => {
       audioPlayer.load();
       timeline = 0;
 
-      getLyrics();
+    //   getLyrics();
       switchTrack();
       // handleLoadedAudio();
 
@@ -364,15 +361,14 @@ isPlayingStore.subscribe(value => {
 
   .controls {
     border: #1c2023;
-      font-family: "Material Symbols Outlined";
-
-      padding: 10px;
-      margin: 0px;
-      font-size: 0.65em;
-      border-radius: 8px;
+    font-family: "Material Symbols Outlined";
+    padding: 10px;
+    margin: 0px;
+    font-size: 0.65em;
+    border-radius: 8px;
     border-color: rgba(0, 0, 0, 0.53);
     border-width: 1px;
-    box-shadow: inset 1px 1px 8px rgba(0, 0, 0, 0.76);
+    box-shadow: 1px 1px 20px 12px rgba(0, 0, 0, 0.76);
   }
 
 
