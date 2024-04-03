@@ -55,7 +55,7 @@ isPlayingStore.subscribe(value => {
 });
   
   export function playPause() {
-      if (trackPlaying === false) {
+      if ($isPlayingStore === false) {
           trackPlaying = true;
           audioPlayer.play();
           navigator.mediaSession.playbackState ="playing";

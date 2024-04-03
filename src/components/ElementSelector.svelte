@@ -39,24 +39,25 @@
   function selectRandomInstrumentalbaseAudio() {
   // Select a random instrumental
   const randomInstrumentalIndex = Math.floor(Math.random() * instrumentals.length);
-  const selectedInstrumental = instrumentals[randomInstrumentalIndex];
+  const randomInstrumental = instrumentals[randomInstrumentalIndex];
 
-  let selectedTrack;
+  let randombaseAudio;
 
   // Check if there are more than one track in the baseAudio
-  if (selectedInstrumental.baseAudio.length > 1) {
+  if (randomInstrumental.baseAudio.length > 1) {
     // Select a random track from the selected instrumental's baseAudio
-    const randomTrackIndex = Math.floor(Math.random() * selectedInstrumental.baseAudio.length);
-    selectedTrack = selectedInstrumental.baseAudio[randomTrackIndex].trim();
+    const randomTrackIndex = Math.floor(Math.random() * randomInstrumental.baseAudio.length);
+    randombaseAudio = randomInstrumental.baseAudio[randomTrackIndex].trim();
   } else {
     // If there's only one track, select it
-    selectedTrack = selectedInstrumental.baseAudio[0].trim();
+    randombaseAudio = randomInstrumental.baseAudio[0].trim();
   }
   
-
+  console.log(randomInstrumental, randombaseAudio)
+  selectedInstrumantalImg.set(instrumantalsImgPath + $selectedInstrumental.logo);
   return {
-    instrumental: selectedInstrumental,
-    track: selectedTrack
+    instrumental: randomInstrumental,
+    track: randombaseAudio
   };
 }  
 
@@ -70,36 +71,36 @@
     const randomInstrumentalIndex = Math.floor(Math.random() * instrumentals.length);
     const baseAudio = instrumentals[randomInstrumentalIndex].baseAudio;
 
-   
+    selectRandomInstrumentalbaseAudio()
     if (baseAudio.length > 1 ) {
       const randombaseAudioIndex= Math.floor(Math.random() * baseAudio.length); 
       const randombaseAudio = baseAudio[randombaseAudioIndex];
     
-      selectedInstrumental.set(randombaseAudio);
-      currentAudioSource.set(instrumantalsAudioPath + randombaseAudio);
+      // selectedInstrumental.set(randombaseAudio);
+      // currentAudioSource.set(instrumantalsAudioPath + randombaseAudio);
 
-      console.log("__________________________________")
-      console.log("baseAudio: " + baseAudio[randombaseAudioIndex])
-      console.log("there is more than one baseAudio")
-      console.log(instrumantalsAudioPath + randombaseAudio) 
-      console.log("randombaseAudioIndex: " + randombaseAudioIndex, randombaseAudio)
-      console.log("baseAudio selected")
-      console.log("__________________________________")
+      // console.log("__________________________________")
+      // console.log("baseAudio: " + baseAudio[randombaseAudioIndex])
+      // console.log("there is more than one baseAudio")
+      // console.log(instrumantalsAudioPath + randombaseAudio) 
+      // console.log("randombaseAudioIndex: " + randombaseAudioIndex, randombaseAudio)
+      // console.log("baseAudio selected")
+      // console.log("__________________________________")
 
       
     } else {
       selectedInstrumental.set(instrumentals[randomInstrumentalIndex]);
       currentAudioSource.set(instrumantalsAudioPath + $selectedInstrumental.baseAudio);
      
-      console.log("__________________________________")
-      console.log("there is only one baseAudio")
-      console.log(instrumantalsAudioPath + $selectedInstrumental.baseAudio) 
-      console.log("__________________________________")
+      // console.log("__________________________________")
+      // console.log("there is only one baseAudio")
+      // console.log(instrumantalsAudioPath + $selectedInstrumental.baseAudio) 
+      // console.log("__________________________________")
 
       
     }
 
-    selectedInstrumantalImg.set(instrumantalsImgPath + $selectedInstrumental.baseImage);
+    selectedInstrumantalImg.set(instrumantalsImgPath + $selectedInstrumental.logo);
 
     
   }
@@ -126,22 +127,21 @@
     if (trackPlaying === false) {
           trackPlaying = true;
           
-          console.log("trackPlaying = true; ") 
+          console.log("trackPlaying = ", trackPlaying) 
       } else { 
           trackPlaying = false; 
-          console.log("trackPlaying = false; ") 
+          console.log("trackPlaying =" , trackPlaying) 
       } 
   }
 
   onMount(async () => {
-    
     trackPlaying = false;
     randomizeSelection();
   });
 
 </script>
  
-<div class="elements flex grid auto-cols-max gap-8 content-center" >
+<div class="elements flex grid auto-cols-max gap-8 content-center md:columns-1" >
   <div class="content-center grid grid-cols-1 content-center"><!-- Instrumental Selection --> 
     <!-- <h2>Select an Instrumental</h2> -->
     {#each instrumentals as instrumental}
@@ -164,14 +164,14 @@
        
           <div class="grid grid-cols-2 ">
             
-          <button id="playAllBtn" class="randomBtn elementsBtn" on:click={toggleAllTracks}>
-          <span class="material-symbols-outlined">{trackPlaying ? "pause" : "play_arrow"}
-          </span>
-        </button>
-
-        <button class="randomBtn elementsBtn" on:click={randomizeSelection}>Randomize</button>
+            <button id="playAllBtn" class="randomBtn elementsBtn" on:click={toggleAllTracks}>
+            <span class="material-symbols-outlined">{trackPlaying ? "pause" : "play_arrow"}
+            </span>
+            </button>
+            <button class="randomBtn elementsBtn" on:click={randomizeSelection}>Randomize</button>
     
-  </div>
+           </div>
+
     {#if selectedArtists.length > 0 && selectedInstrumental}
       <div class="song-image-container" style="background-image: url({instrumantalsImgPath + $selectedInstrumental.baseImage});" >
         {#each selectedArtists as artist}

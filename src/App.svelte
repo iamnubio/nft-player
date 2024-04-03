@@ -4,7 +4,7 @@
 </script>
 
 	<main>
-		<div id="elementsplayer" class="elementsplayer" >
+		<div id="elementsplayer" class="elementsplayer md:container md:mx-auto" >
 		<ElementSelector></ElementSelector>	 
 	</div>
 
