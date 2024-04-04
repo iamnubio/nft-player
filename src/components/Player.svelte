@@ -1,26 +1,36 @@
 <script>
     import { onMount } from "svelte";
-    import { albumName } from '../store'
+    import {
+        albumName,
+        selectedInstrumantalImg,
+        selectedInstrumental,
+    } from "../store";
     import TimelineSlider from "./TimelineSlider.svelte";
     import VolumeSlider from "./VolumeSlider.svelte";
-    import videoPlayer from '../components/VideoPlayer.svelte'
-    import album1 from "../element1.json";
-    import album2 from "../element2.json";
+    import videoPlayer from "../components/VideoPlayer.svelte";
+    import album1 from "../lib/Dragon Intro_Money_Ras_Kane.json";
+    import album2 from "../lib/Kane_Ras_Sand.json";
+    import album3 from "../lib/Money_Numb_Kane.json";
+    import album4 from "../lib/Money_Ras_Numb.json";
+    import album5 from "../lib/Sand_Bitoshi_Numb.json";
+    import album6 from "../lib/Sand_Bitoshi_Ras.json";
     import "@fontsource/material-symbols-outlined";
-    import { Card, Button, Toggle } from 'flowbite-svelte';
-    import { ArrowRightOutline } from 'flowbite-svelte-icons';
-    import { instrumentals } from '../lib/instrumentals.js';
+    import { Card, Button, Toggle } from "flowbite-svelte";
+    import { ArrowRightOutline } from "flowbite-svelte-icons";
+    import { instrumentals } from "../lib/instrumentals.js";
+    import MultiTrack from "./MultiTrack.svelte";
 
-
-    let selectedInstrumental = instrumentals[0]; 
+    // let selectedInstrumental = instrumentals[0];
     let hCard = false;
-    let albums = [album2];
-    let albums_index = 0;
-    let selectedalbum = albums[albums_index][albums_index]
-    let albumname = selectedalbum.Album;
+    let albums = [album1, album2, album3, album4, album5, album6];
+    let albums_index;
+    const randomIndex = Math.floor(Math.random() * albums.length);
+    albums_index = randomIndex;
+    let selectedalbum = albums[albums_index];
+    let albumname = selectedalbum;
     let selectedAlbum = albumname;
-    let tracks = albums[albums_index] ;
-    let trackPlaying = false;    
+    let tracks = selectedAlbum;
+    let trackPlaying = false;
     let volumemuted = false;
     let volume = 0.5;
     let volumeSliderValue = 0;
@@ -33,107 +43,116 @@
     let audioSrc;
     let trackindex;
     let title = "";
-    let artist = "";
+    let artists = [];
+    let artistIndex = 0;
     let album = "";
     let lyrics;
     let lyricsURL;
     let image;
+    let instumentalImage;
+    let artistImagePath = './images/logos/';
 
-    export let baseAudio;
+    let baseAudio;
 
     $: if (selectedAlbum) {
-    albumName.set(selectedalbum.Album);
-   
-  }
-  $:  {if (audioPlayer) {
-    audioPlayer.src = baseAudio;
-    audioPlayer.load();} // Reload the audio player to apply the new source    
+        albumName.set(selectedalbum[albums_index].Title);
+    }
+    $: {
+        if (audioPlayer) {
+            // audioPlayer.src = baseAudio;
+            audioPlayer.load();
+        } // Reload the audio player to apply the new source
+    }
 
-  }
-    
     export function playPause() {
         if (trackPlaying === false) {
             trackPlaying = true;
             audioPlayer.play();
-            navigator.mediaSession.playbackState ="playing";
-
+            navigator.mediaSession.playbackState = "playing";
         } else {
             audioPlayer.pause();
             trackPlaying = false;
             navigator.mediaSession.playbackState = "paused";
-
         }
     }
     function loadAlbum() {
-       
-        albums_index = albums_index
-        albumname = albums[albums_index][albums_index].Album
-        $albumName = albumname;
-        console.log(albums_index, albumname, $albumName )
-        
+        // albumname = albums[albums_index][albums_index].Title
+        // $albumName = albumname;
+        // console.log(albums_index, albums.length, selectedAlbum[trackindex].Filename )
     }
 
     function loadTrack() {
-        loadAlbum();
-        let albumName = albumname
-        tracks = albums[albums_index]
-        // audioSrc = "assets/" + albumName + "/tracks/" + `${tracks[trackindex].Filename}`;
+        
+        // loadAlbum();
+        let albumName;
+        tracks = albums[albums_index];
+        audioSrc =
+            "assets/" +
+            albumname[trackindex].Album +
+            "/" +
+            albumname[trackindex].Filename;
+        baseAudio =
+            "assets/" +
+            albumname[trackindex].Album +
+            "/" +
+            albumname[trackindex].Filename;
         audioPlayer.load();
         timeline = 0;
-        // album = tracks[trackindex].Album;
-        // title = tracks[trackindex].Title;
-        // artist = tracks[trackindex].Artist;
-        // duration = tracks[trackindex].Length;
-        // lyrics = tracks[trackindex].Lyrics;
-        // image = tracks[trackindex].Image;
-        // lyricsURL = "assets/" + albumName + "/tracks/" + `${tracks[trackindex].Lyrics}`;
-        // let imgURL = "assets/" + albumName + "/tracks/" +`${tracks[trackindex].Image}`;
-        // image = imgURL;
-
+        album = tracks[trackindex].Album;
+        title = tracks[trackindex].Title;
+        artists = tracks[trackindex].Artist;
+        duration = tracks[trackindex].Length;
+        lyrics = tracks[trackindex].Lyrics;
+        image = tracks[trackindex].Image;
+        lyricsURL = "assets/" + albumName + `${tracks[trackindex].Lyrics}`;
+        let imgURL =
+            "assets/" +
+            albumname[trackindex].Album +
+            "/" +
+            `${tracks[trackindex].Image}`;
+        image = imgURL;
+        instumentalImage = "assets/"  + `${tracks[trackindex].Image}`;
+        console.log(artists);
 
         // getLyrics();
         switchTrack();
         handleLoadedAudio();
         if ("mediaSession" in navigator) {
             navigator.mediaSession.metadata = new MediaMetadata({
-            title: "Title",
-            artist: "Artist",
-            album: "Album",
-            artwork: [
-            {
-                src: "imgURL",                
-                type: "image/jpg",
-            }
-            ],
-          });
-          navigator.mediaSession.setActionHandler("play", () => {
-    playPause();
-  });
-  navigator.mediaSession.setActionHandler("pause", () => {
-    playPause();
-  });
-  navigator.mediaSession.setActionHandler("previoustrack", () => {
-   prevTrack();
-  });
-  navigator.mediaSession.setActionHandler("nexttrack", () => {
-    nextTrack();
-  });
-  navigator.mediaSession.setActionHandler("seekbackward", () => {
-    timeChange(audioPlayer.currentTime - 5);
-  });
-  navigator.mediaSession.setActionHandler("seekforward", () => {
-    timeChange(audioPlayer.currentTime + 5);
-  });
-        }    
-}
-
+                title: "Title",
+                artist: "Artist",
+                album: "Album",
+                artwork: [
+                    {
+                        src: "imgURL",
+                        type: "image/jpg",
+                    },
+                ],
+            });
+            navigator.mediaSession.setActionHandler("play", () => {
+                playPause();
+            });
+            navigator.mediaSession.setActionHandler("pause", () => {
+                playPause();
+            });
+            navigator.mediaSession.setActionHandler("previoustrack", () => {
+                prevTrack();
+            });
+            navigator.mediaSession.setActionHandler("nexttrack", () => {
+                nextTrack();
+            });
+            navigator.mediaSession.setActionHandler("seekbackward", () => {
+                timeChange(audioPlayer.currentTime - 5);
+            });
+            navigator.mediaSession.setActionHandler("seekforward", () => {
+                timeChange(audioPlayer.currentTime + 5);
+            });
+        }
+    }
 
     onMount(() => {
         loadTrack();
-        applyStylesForIframe();
-        window.addEventListener('resize', applyStylesForIframe);
-
-
+        console.log(artists[0])
     });
 
     function handleLoadedAudio() {
@@ -160,20 +179,28 @@
         }
     }
     export function prevTrack() {
+       
         if (trackindex > 0) {
             trackindex--;
+
+           
         } else {
             trackindex = tracks.length - 1;
         }
-        loadTrack();
+        trackPlaying = true;
+         loadTrack();
         switchTrack();
     }
     export function nextTrack() {
-        if (trackindex < tracks.length - 1) {
+       
+        if (trackindex < tracks.length + 1) {
             trackindex++;
+            
+           
         } else {
             trackindex = 0;
         }
+        trackPlaying = true;
         loadTrack();
         switchTrack();
     }
@@ -194,116 +221,118 @@
             volume = 0;
         }
     }
-    async function getLyrics() {
-        const l = document.getElementById("lyrics");
-        const response = await fetch(lyricsURL);
-        const text = await response.text();
-        l.innerHTML = text;
-    }
-
-    function isInIframe() {
-  return window.self !== window.top;
-}
-
-function applyStylesForIframe() {
-  if (isInIframe() && window.innerWidth <= 300) {
-   
-  const player = document.getElementById('player');
-  const cover = document.getElementById('coverimage');
-  const timeline = document.getElementById('timeline');
-  const volume = document.getElementById('volume');
-  const lyricsbtn = document.getElementById('lyricsbtn');
-
-
-  player.style.marginTop = "10px";
-  player.style.marginLeft = "2px";
-  cover.style.maxWidth = "18em";
-  timeline.style.maxWidth = "14em";
-  volume.style.maxWidth = "14em";
-  lyricsbtn.style.fontSize = "x-small";
-  
-
-console.log("im in an iframe");
-    
-  }
-}
-
-    
 </script>
 
-
-
-    <div id="player" class="player">
-       
-        <!-- <img id="coverimage" class="coverimage" src={image} alt="cover" /> -->
-        <!-- <select class="dropdown" name="albums" bind:value={albums_index} on:change={loadTrack} >
+<div id="player" class="player grid grid-cols-1 content-center">
+    <div class=" content-center">
+        <img
+            id="coverimage"
+            class="coverimage"
+            src="images/background.jpg"
+            alt="cover"
+        />
+    </div>
+    <select
+        class="dropdown"
+        name="albums"
+        bind:value={albums_index}
+        on:change={loadTrack}
+    >
         {#each albums as name, albums_index}
-            <option value={albums_index}>{albums[albums_index][albums_index].Album}</option>
+            <option class="dropdown-content" value={albums_index}
+                >{albums[albums_index][albums_index].Album}</option
+            >
         {/each}
-        </select> -->
-        
-           <!-- <p>
-            <select class="dropdown" name="tracks" bind:value={trackindex} on:change={loadTrack} >
+    </select>
+
+    <p>
+        <select
+            class="dropdown"
+            name="tracks"
+            bind:value={trackindex}
+            on:change={loadTrack}
+        >
             {#each tracks as track, trackindex}
-                <option value={trackindex}>{track.Title}</option>
+                <option class="dropdown-content" value={trackindex}
+                    >{track.Title}</option
+                >
             {/each}
         </select>
-    </p> -->
+    </p>
+
+    <div class="controls grid grid-cols-1 content-center">
+        <div class="flex justify-center content-center" >
+            {#each artists as artist, artistIndex}
+            <img id="artistimage" 
+            class="artistimage"
+            src={artistImagePath + artist + ".jpg"}
+            alt="artistimage"
+        />
+        {/each}
+        </div>
+        <div>
+            <div id="timeline" class="timeline-slider">
+                <div class="timeline">
+                    <small class="time">{format(timeline)}</small>
+                    <small class="fulltime">{format(duration)}</small>
+                </div>
+                <TimelineSlider
+                    min={0}
+                    {timeline}
+                    {trackLoaded}
+                    {duration}
+                    {getPercentage}
+                    {timeChange}
+                    {sliderValue}
+                    thumbsliderImage={instumentalImage}
+                />
+            </div>
+            <div id="volume" class="volume-slider">
+                <!-- svelte-ignore a11y-no-static-element-interactions -->
+                <div
+                    class="volume-icon"
+                    on:click={muteUnmute}
+                    on:keydown={muteUnmute}
+                >
+                    {#if volume > 0.5}
+                        <span class="material-symbols-outlined">
+                            volume_up
+                        </span>
+                    {:else if volume === 0}
+                        <span class="material-symbols-outlined">
+                            volume_off
+                        </span>
+                    {:else}
+                        <span class="material-symbols-outlined">
+                            volume_down
+                        </span>
+                    {/if}
+                </div>
+                <VolumeSlider
+                    min={0}
+                    max={maxVolume}
+                    {volume}
+                    {volumeSliderValue}
+                    {changeVolume}
+                />
+            </div>
+
+            <button id="prevbtn" class="btn" on:click={prevTrack}>
+                <span class="material-symbols-outlined"> fast_rewind </span>
+            </button>
+            <button id="btnmain" class="btn" on:click={playPause}>
+                <span class="material-symbols-outlined">
+                    {trackPlaying ? "pause" : "play_arrow"}
+                </span>
+            </button>
+            <button id="nextbtn" class="btn" on:click={nextTrack}>
+                <span class="material-symbols-outlined"> fast_forward </span>
+            </button>
+        </div>
+
         
-     <div class="controls">
-        <div id="timeline" class="timeline-slider">
-            <div class="timeline">
-                <small class="time">{format(timeline)}</small>
-                <small class="fulltime">{format(duration)}</small>
-            </div>
-            <TimelineSlider
-                min={0}
-                {timeline}
-                {trackLoaded}
-                {duration}
-                {getPercentage}
-                {timeChange}
-                {sliderValue}
-            />
-        </div>
-        <div id="volume" class="volume-slider">
-            <!-- svelte-ignore a11y-no-static-element-interactions -->
-            <div class="volume-icon" on:click={muteUnmute} on:keydown={muteUnmute}>
-                {#if volume > 0.5}
-                    <span class="material-symbols-outlined"> volume_up </span>
-                {:else if volume === 0}
-                    <span class="material-symbols-outlined"> volume_off </span>
-                {:else}
-                    <span class="material-symbols-outlined"> volume_down </span>
-                {/if}
-            </div>
-            <VolumeSlider
-                min={0}
-                max={maxVolume}
-                {volume}
-                {volumeSliderValue}
-                {changeVolume}
-            />
-        </div>
-       
-          
-                <button id="prevbtn" class="" on:click={prevTrack}>
-                    <span class="material-symbols-outlined"> fast_rewind </span>
-                </button>
-               <button id="btnmain" class="" on:click={playPause}>
-                    <span class="material-symbols-outlined">
-                        {trackPlaying ? "pause" : "play_arrow"}
-                    </span>
-                </button>
-               <button id="nextbtn" class=" " on:click={nextTrack}>
-                    <span class="material-symbols-outlined"> fast_forward </span>
-                </button>
-              
-        </div>
     </div>
-    
-
-
+</div>
 
 <audio
     id="audio"
@@ -319,19 +348,15 @@ console.log("im in an iframe");
 </audio>
 
 <style>
-    
-    .artist-name {
-        margin: 0;
-    }
-        .btn {
+    .btn {
         margin: 1em;
-        background: linear-gradient(-60deg, #a7a73df2, #d8c63d);
+        /* background: linear-gradient(-60deg, #a7a73df2, #d8c63d); */
         border: none;
-        box-shadow: 1px 3px 20px 6px rgb(0, 0, 0);
-        width: 4em;
-        height: 4em;
+        box-shadow: 1px 3px 20px 0px rgb(0, 0, 0);
+        width: 2em;
+        height: 2em;
         border: 0.2em #1c2023 solid;
-        border-radius: 50%;
+        border-radius: 10%;
         cursor: pointer;
         color: #eee;
     }
@@ -358,49 +383,53 @@ console.log("im in an iframe");
 
     .btn:hover {
         box-shadow: 0 0 4px rgb(204, 204, 204);
-        background: linear-gradient(60deg, #c79611, #ffff01);
-
+        /* background: linear-gradient(60deg, #c79611, #ffff0196); */
     }
 
     .btn-main {
         background: none;
     }
     .btn-main:hover {
-        background: linear-gradient(60deg, #c79611, #ffff01);
+        /* background: linear-gradient(60deg, #c79611, #ffff019e); */
     }
     .btn-main span {
         color: #fff;
     }
 
     .player {
-        margin: auto;
         text-align: center;
-        /* padding: 1em; */
         color: #eee;
-        /* background-color: rgba(255, 255, 255, 0.447); */
-        
     }
 
     .coverimage {
-        max-width: 13em;
-        border-radius: 50%;
-        box-shadow: 10px 5px 5px rgb(0, 0, 0);
-        
+        max-width: 25em;
+        /* border-radius: 50%; */
+        box-shadow: 1px 1px 20px 8px rgb(0, 0, 0);
     }
-    
+    .artistimage {
+    width: 48px; 
+    height: 48px; 
+    border-radius: 15%;
+    margin: 5px;
+    background-size: cover;
+    border: 2px solid white; 
+  }
+
     .timeline-slider {
         margin: 0em auto;
         max-width: 20em;
     }
 
     .timeline {
+        font-size: 0.75em;
         display: flex;
         justify-content: space-between;
         align-items: center;
     }
 
     .volume-slider {
-        margin: 0 1.5em;
+        max-width: 20em;
+        margin: 0em auto;
         cursor: pointer;
     }
 
@@ -426,27 +455,38 @@ console.log("im in an iframe");
         border: none;
         /* border: 1px solid black;
         border-radius: 3px; */
-        width: 80%;
+        /* width: 80%; */
         text-align: center;
-        font-size: 1.6em;
+        /* font-size: 1.6em; */
         text-transform: uppercase;
     }
+    .dropdown-content {
+        position: absolute;
+        background-color: #000000cf;
+        min-width: 160px;
+        box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+        padding: 12px 16px;
+        font-size: 1em;
 
-    .dropdown:hover {
+        z-index: 1;
+    }
+
+    /* .dropdown:hover {
         box-shadow: 0 0 4px rgb(204, 204, 204);
     }
     .dropdown:active {
         background-color: #00000036;
-    }
+    } */
 
     .controls {
         font-family: "Material Symbols Outlined";
 
-        padding: 0;
-        margin: 0px;
+        padding: 15px;
+        margin: 20px;
         font-size: 0.95em;
+        border-radius: 8px;
+        border-color: rgba(0, 0, 0, 0.53);
+        border-width: 1px;
+        box-shadow: 1px 1px 20px 12px rgba(0, 0, 0, 0.76);
     }
-
-
-
 </style>

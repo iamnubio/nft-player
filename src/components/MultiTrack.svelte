@@ -3,7 +3,6 @@
   import { albumName, selectedArtistsStore, currentAudioTime, isPlayingStore,selectedInstrumental } from '../store'
   import TimelineSlider from "./TimelineSlider.svelte";
   import VolumeSlider from "./VolumeSlider.svelte";
-  import album2 from "../element2.json";
   import "@fontsource/material-symbols-outlined";
   import { Card, Button, Toggle } from 'flowbite-svelte';
   import { instrumentals } from '../lib/instrumentals.js';
@@ -11,12 +10,7 @@
 
    $selectedInstrumental = instrumentals[0]; 
   let hCard = false;
-  let albums = [album2];
   let albums_index = 0;
-  let selectedalbum = albums[albums_index][albums_index]
-  let albumname = selectedalbum.Album;
-  let selectedAlbum = albumname;
-  let tracks = albums[albums_index] ;
   let trackPlaying = false;    
   let volumemuted = false;
   let volume = 0.5;
@@ -144,17 +138,17 @@ isPlayingStore.subscribe(value => {
       if (trackindex > 0) {
           trackindex--;
       } else {
-          trackindex = tracks.length - 1;
+          //trackindex = tracks.length - 1;
       }
       loadTrack();
       switchTrack();
   }
    function nextTrack() {
-      if (trackindex < tracks.length - 1) {
-          trackindex++;
-      } else {
-          trackindex = 0;
-      }
+    //   if (trackindex < tracks.length - 1) {
+    //       trackindex++;
+    //   } else {
+    //       trackindex = 0;
+    //   }
       loadTrack();
       switchTrack();
   }
@@ -174,12 +168,6 @@ isPlayingStore.subscribe(value => {
           volumemuted = true;
           volume = 0;
       }
-  }
-  async function getLyrics() {
-      const l = document.getElementById("lyrics");
-      const response = await fetch(lyricsURL);
-      const text = await response.text();
-      l.innerHTML = text;
   }
   
 </script>

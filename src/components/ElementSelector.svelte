@@ -5,8 +5,6 @@
   import { instrumentals } from "../lib/instrumentals";
   import MultiTrack from "./MultiTrack.svelte";
   import "@fontsource/material-symbols-outlined";
-  import Visualizer from "./Visualizer.svelte";
-  import { Card } from "flowbite-svelte";
   let trackPlaying = false;
   let versesPath = '/audio/verses/';
   let artistlogoPath = '/images/logos/';
@@ -37,19 +35,15 @@
   }
 
   function selectRandomInstrumentalbaseAudio() {
-  // Select a random instrumental
   const randomInstrumentalIndex = Math.floor(Math.random() * instrumentals.length);
   const randomInstrumental = instrumentals[randomInstrumentalIndex];
 
   let randombaseAudio;
 
-  // Check if there are more than one track in the baseAudio
   if (randomInstrumental.baseAudio.length > 1) {
-    // Select a random track from the selected instrumental's baseAudio
     const randomTrackIndex = Math.floor(Math.random() * randomInstrumental.baseAudio.length);
     randombaseAudio = randomInstrumental.baseAudio[randomTrackIndex].trim();
   } else {
-    // If there's only one track, select it
     randombaseAudio = randomInstrumental.baseAudio[0].trim();
   }
   
@@ -75,29 +69,12 @@
     if (baseAudio.length > 1 ) {
       const randombaseAudioIndex= Math.floor(Math.random() * baseAudio.length); 
       const randombaseAudio = baseAudio[randombaseAudioIndex];
-    
-      // selectedInstrumental.set(randombaseAudio);
-      // currentAudioSource.set(instrumantalsAudioPath + randombaseAudio);
-
-      // console.log("__________________________________")
-      // console.log("baseAudio: " + baseAudio[randombaseAudioIndex])
-      // console.log("there is more than one baseAudio")
-      // console.log(instrumantalsAudioPath + randombaseAudio) 
-      // console.log("randombaseAudioIndex: " + randombaseAudioIndex, randombaseAudio)
-      // console.log("baseAudio selected")
-      // console.log("__________________________________")
-
-      
+        
     } else {
       selectedInstrumental.set(instrumentals[randomInstrumentalIndex]);
       currentAudioSource.set(instrumantalsAudioPath + $selectedInstrumental.baseAudio);
      
-      // console.log("__________________________________")
-      // console.log("there is only one baseAudio")
-      // console.log(instrumantalsAudioPath + $selectedInstrumental.baseAudio) 
-      // console.log("__________________________________")
-
-      
+           
     }
 
     selectedInstrumantalImg.set(instrumantalsImgPath + $selectedInstrumental.logo);

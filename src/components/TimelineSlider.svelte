@@ -1,5 +1,4 @@
 <script>
-    import { selectedArtistsStore } from "../store";
     export let min;
     export let timeline;
     export let trackLoaded;
@@ -7,7 +6,6 @@
     export let getPercentage;
     export let timeChange;
     export let sliderValue;
-    import artistLogo from "/artistLogo-thumb.svg"
     export let thumbsliderImage ;
 
     

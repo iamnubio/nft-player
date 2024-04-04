@@ -1,10 +1,8 @@
 <script>
     import { onMount } from "svelte";
-    import { currentAudioSource, selectedArtistsStore, selectedInstrumantalImg } from '../store'
+    import { currentAudioSource, selectedInstrumantalImg } from '../store'
     import MultiTrack from "./MultiTrack.svelte";
     import "@fontsource/material-symbols-outlined";
-    import { artists } from "../lib/artists";
-    import { instrumentals } from "../lib/instrumentals";
     export let audioSrc = '';
 
 
