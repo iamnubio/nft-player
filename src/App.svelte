@@ -5,10 +5,18 @@
 </script>
 
 	<main>
-		<div id="elementsplayer" class="elementsplayer md:container md:mx-auto content-center" >
-		<!-- <ElementSelector></ElementSelector>	  -->
-		<Player />
-	</div>
+		<div id="elementselector" class="elementsplayer md:container md:mx-auto content-center" >
+			
+		<ElementSelector></ElementSelector>	 
+		
+		</div>
+
+			<!-- <Player /> -->
+		
+		
+
+
+
 
 	</main>
 

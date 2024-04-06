@@ -281,6 +281,7 @@ isPlayingStore.subscribe(value => {
   }
 
   .player {
+    position: fixed;
       margin: auto;
       text-align: center;
       /* padding: 1em; */
@@ -348,10 +349,11 @@ isPlayingStore.subscribe(value => {
   }
 
   .controls {
+    background-color: #1c2023;
     border: #1c2023;
     font-family: "Material Symbols Outlined";
     padding: 10px;
-    margin: 0px;
+    margin-top: 5%;
     font-size: 0.65em;
     border-radius: 8px;
     border-color: rgba(0, 0, 0, 0.53);

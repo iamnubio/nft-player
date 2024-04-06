@@ -1,12 +1,12 @@
 <script>
     import { onMount } from "svelte";
-    import { currentAudioSource, selectedInstrumantalImg } from '../store'
+    import { currentInstrumental, selectedInstrumantalImg } from '../store'
     import MultiTrack from "./MultiTrack.svelte";
     import "@fontsource/material-symbols-outlined";
     export let audioSrc = '';
 
 
-  currentAudioSource.subscribe(value => {
+  currentInstrumental.subscribe(value => {
     audioSrc = value;
     
   });
@@ -17,7 +17,7 @@
 </script>
 
 <div id="player" class="player">
-    <MultiTrack artistlogo={$selectedInstrumantalImg} baseAudio={audioSrc} />
+   
 
 </div>
 

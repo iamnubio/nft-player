@@ -1,17 +1,18 @@
 <script>
   import { onMount } from "svelte";
-  import { currentAudioSource, selectedArtistsStore, selectedInstrumantalImg, isPlayingStore, selectedInstrumental } from "../store";
+  import { currentInstrumental, selectedArtistsStore, selectedInstrumantalImg, isPlayingStore, selectedInstrumental } from "../store";
   import { artists } from "../lib/artists";
   import { instrumentals } from "../lib/instrumentals";
   import MultiTrack from "./MultiTrack.svelte";
+  import Instrumental from "./Instrumental.svelte";
   import "@fontsource/material-symbols-outlined";
+    import ElementsPlayer from "./ElementsPlayer.svelte";
+
   let trackPlaying = false;
   let versesPath = '/audio/verses/';
   let artistlogoPath = '/images/logos/';
   let instrumantalsImgPath = '/images/instrumentals/';
   let instrumantalsAudioPath = '/audio/instrumentals/';
-
-
 
   export let selectedArtists = [];
   export let songConfiguration = [];
@@ -30,11 +31,13 @@
   export function selectInstrumental(instrumental) {
     const index = selectedArtists.findIndex((a) => a.id === instrumental.id);
     $selectedInstrumental = instrumental;
-    currentAudioSource.set($selectedInstrumental);
+    currentInstrumental.set(instrumental);
     trackPlaying = false;
+    $selectedInstrumantalImg = instrumantalsImgPath + instrumental.logo;
+    console.log(instrumental)
   }
 
-  function selectRandomInstrumentalbaseAudio() {
+  export function selectRandomInstrumentalbaseAudio() {
   const randomInstrumentalIndex = Math.floor(Math.random() * instrumentals.length);
   const randomInstrumental = instrumentals[randomInstrumentalIndex];
 
@@ -47,7 +50,7 @@
     randombaseAudio = randomInstrumental.baseAudio[0].trim();
   }
   
-  console.log(randomInstrumental, randombaseAudio)
+  // console.log(randomInstrumental, randombaseAudio)
   selectedInstrumantalImg.set(instrumantalsImgPath + $selectedInstrumental.logo);
   return {
     instrumental: randomInstrumental,
@@ -72,14 +75,10 @@
         
     } else {
       selectedInstrumental.set(instrumentals[randomInstrumentalIndex]);
-      currentAudioSource.set(instrumantalsAudioPath + $selectedInstrumental.baseAudio);
-     
-           
+      currentInstrumental.set(instrumantalsAudioPath + $selectedInstrumental.baseAudio);      
     }
-
     selectedInstrumantalImg.set(instrumantalsImgPath + $selectedInstrumental.logo);
 
-    
   }
   
   function updateSongConfiguration() {
@@ -118,23 +117,28 @@
 
 </script>
  
-<div class="elements flex grid auto-cols-max gap-8 content-center md:columns-1" >
-  <div class="content-center grid grid-cols-1 content-center"><!-- Instrumental Selection --> 
+<div class="elements flex grid auto-cols-max gap-8  " >
+  <div class=" grid grid-cols-1 "><!-- Instrumental Selection --> 
     <!-- <h2>Select an Instrumental</h2> -->
     {#each instrumentals as instrumental}
    <div>
-      
-      <button
-        class="instrumental"
+    {#if instrumental === instrumental}
+    <button class="instrumental"  style="background-image: {instrumantalsImgPath + instrumental.logo};"
         on:click={() => selectInstrumental(instrumental)}
       >
-        {instrumental.name}
-        <img class="prod-image" src={instrumantalsImgPath + instrumental.logo} alt="Producer Logo"/>
+      <MultiTrack artistlogo={instrumantalsImgPath + instrumental.logo} baseAudio={$currentInstrumental}></MultiTrack>
+
+       
+        <img class="prod-logo" src={instrumantalsImgPath + instrumental.logo} alt="Producer Logo"/>
         {$selectedInstrumental === instrumental ? "✓" : ""}
         
       </button>
+   
+    {/if}
+      
     </div>
     {/each}
+    
   </div>
 
   <div class="content-center"><!-- Display Selection with Grid of Circular Images -->
@@ -181,7 +185,7 @@
     {/if}
     <hr> 
      <!-- <h2>{$selectedInstrumental.baseAudio}</h2> -->
-              <MultiTrack artistlogo={$selectedInstrumantalImg} baseAudio={$currentAudioSource} />
+              <!-- <MultiTrack artistlogo={$selectedInstrumantalImg} baseAudio={$currentInstrumental} /> -->
 
  
   </div>
@@ -249,8 +253,8 @@
   }
   .instrumental {
     padding: 10px;
-    margin: 0px;
-    font-size: 0.65em;
+    margin: 4px;
+    font-size: 1em;
     border-radius: 16px;
     border-color: rgba(0, 0, 0, 0.53);
     border-width: 1px;
@@ -270,6 +274,13 @@
     margin: 5px;
     background-size: cover;
     border: 2px solid white;
+  }
+  .prod-logo {
+    width: 60px; 
+    margin: 5px;
+    background-size: fill;
+    border: 2px solid white;
+
   }
   /* Do an horizontal flip on button click */
   .flip-it {
