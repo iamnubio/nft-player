@@ -222,17 +222,19 @@
         }
     }
 </script>
-
-<div id="player" class="player grid grid-cols-1 content-center">
-    <div class=" content-center">
+<div class="max-w-md mx-auto overflow-hidden md:max-w-6xl">
+    <div class="md:flex">
+      <div class="md:shrink-0">
         <img
-            id="coverimage"
-            class="coverimage"
-            src="images/background.jpg"
-            alt="cover"
-        />
-    </div>
-    <select
+        id="coverimage"
+        class="coverimage w-full object-cover  "
+        src="images/background.jpg"
+        alt="cover"
+    />
+      </div>
+    
+      <div class="player p-8">
+        <select
         class="dropdown"
         name="albums"
         bind:value={albums_index}
@@ -245,22 +247,19 @@
         {/each}
     </select>
 
-    <p>
-        <select
-            class="dropdown"
-            name="tracks"
-            bind:value={trackindex}
-            on:change={loadTrack}
-        >
-            {#each tracks as track, trackindex}
-                <option class="dropdown-content" value={trackindex}
-                    >{track.Title}</option
-                >
-            {/each}
-        </select>
-    </p>
+    <select
+        class="dropdown"
+        name="tracks"
+        bind:value={trackindex}
+        on:change={loadTrack}
+    >
+        {#each tracks as track, trackindex}
+            <option class="dropdown-content" value={trackindex}
+                >{track.Title}</option
+            >
+        {/each}
+    </select>
 
-    <div class="controls grid grid-cols-1 content-center">
         <div class="flex justify-center content-center" >
             {#each artists as artist, artistIndex}
             <img id="artistimage" 
@@ -270,6 +269,7 @@
         />
         {/each}
         </div>
+
         <div>
             <div id="timeline" class="timeline-slider">
                 <div class="timeline">
@@ -287,35 +287,6 @@
                     thumbsliderImage={instumentalImage}
                 />
             </div>
-            <div id="volume" class="volume-slider">
-                <!-- svelte-ignore a11y-no-static-element-interactions -->
-                <div
-                    class="volume-icon"
-                    on:click={muteUnmute}
-                    on:keydown={muteUnmute}
-                >
-                    {#if volume > 0.5}
-                        <span class="material-symbols-outlined">
-                            volume_up
-                        </span>
-                    {:else if volume === 0}
-                        <span class="material-symbols-outlined">
-                            volume_off
-                        </span>
-                    {:else}
-                        <span class="material-symbols-outlined">
-                            volume_down
-                        </span>
-                    {/if}
-                </div>
-                <VolumeSlider
-                    min={0}
-                    max={maxVolume}
-                    {volume}
-                    {volumeSliderValue}
-                    {changeVolume}
-                />
-            </div>
 
             <button id="prevbtn" class="btn" on:click={prevTrack}>
                 <span class="material-symbols-outlined"> fast_rewind </span>
@@ -331,8 +302,11 @@
         </div>
 
         
+      </div>
+
+
     </div>
-</div>
+  </div>
 
 <audio
     id="audio"
@@ -396,15 +370,12 @@
         color: #fff;
     }
 
-    .player {
-        text-align: center;
-        color: #eee;
-    }
+ 
 
-    .coverimage {
-        max-width: 25em;
-        /* border-radius: 50%; */
-        box-shadow: 1px 1px 20px 8px rgb(0, 0, 0);
+    .coverimage{
+        display: inline-block;
+        max-width: 26em;
+        /* box-shadow: 1px 1px 20px 8px rgb(0, 0, 0); */
     }
     .artistimage {
     width: 48px; 
@@ -444,6 +415,7 @@
     }
 
     .dropdown {
+        font-family:Arial, Helvetica, sans-serif;
         margin: 0 0.5em;
         cursor: pointer;
         appearance: none;
@@ -478,15 +450,16 @@
         background-color: #00000036;
     } */
 
-    .controls {
+    .player {
         font-family: "Material Symbols Outlined";
-
+        text-align: center;
+        color: #eee;
         padding: 15px;
         margin: 20px;
         font-size: 0.95em;
         border-radius: 8px;
         border-color: rgba(0, 0, 0, 0.53);
         border-width: 1px;
-        box-shadow: 1px 1px 20px 12px rgba(0, 0, 0, 0.76);
+        box-shadow: 1px 1px 10px 6px rgba(0, 0, 0, 0.511);
     }
 </style>
