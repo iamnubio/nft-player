@@ -3,19 +3,16 @@
 @tailwind base;
 
 :root {
-  height: 100%;
   width: auto;
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
-
   color-scheme: light dark;
   color: rgba(0, 0, 0, 0.87);
   /* background-color: #312f2fed; */
   background: linear-gradient(3deg, rgba(26, 25, 25, 0.958), rgba(9, 9, 9, 0.782) 70.71%),           
   linear-gradient(336deg, rgba(0, 0, 29, 0.8), rgba(0,0,255,0) 70.71%);
   background-repeat: no-repeat;
-
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -23,7 +20,7 @@
  
 }
 
-:global(*) {
+/* :global(*) {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -31,7 +28,7 @@
 :global(span),
 :global(small) {
   color: #8c8f90;
-}
+} */
 
 html {
    height: 100%; 
@@ -45,6 +42,10 @@ body {
   font-size: 120%;
 }
 #app {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
   overflow: hidden;
 }
 
