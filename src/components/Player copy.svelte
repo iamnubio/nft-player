@@ -253,9 +253,7 @@
         on:change={loadTrack}
     >
         {#each tracks as track, trackindex}
-            <option class="dropdown-content" value={trackindex}
-                >{track.Title}</option
-            >
+            <option class="dropdown-content" value={trackindex}>{track.Title}</option>
         {/each}
     </select>
 
