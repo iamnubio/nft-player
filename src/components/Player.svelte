@@ -1,27 +1,26 @@
 <script>
     import { onMount } from "svelte";
-    import { albumName, selectedTracks, trackIndex  } from "../store";
-    import TimelineSlider from "./TimelineSlider.svelte";
+    import { albumName, albumsIndex, currentAlbum, randomAlbum, randomTrack,randomAlbumIndex, randomTrackIndex, selectedTracks, currentAudioSource  } from "../store";
     import album1 from "../lib/Dragon Intro_Money_Ras_Kane.json";
     import album2 from "../lib/Kane_Ras_Sand.json";
     import album3 from "../lib/Money_Numb_Kane.json";
     import album4 from "../lib/Money_Ras_Numb.json";
     import album5 from "../lib/Sand_Bitoshi_Numb.json";
     import album6 from "../lib/Sand_Bitoshi_Ras.json";
+    import TimelineSlider from "./TimelineSlider.svelte";
     import "@fontsource/material-symbols-outlined";
 
-    let albums = [album1, album2, album3, album4, album5, album6];
-    let albums_index;
-    const randomIndex = Math.floor(Math.random() * albums.length);
-    albums_index = randomIndex;
-    let selectedalbum = albums[albums_index];
-    let albumname = selectedalbum;
-    let selectedAlbum = albumname;
+    let albums = [album1, album2, album3, album4, album5, album6];    
+    randomAlbumIndex.set(Math.floor(Math.random() * albums.length));
 
-    let tracks = selectedAlbum;
+    let selectedalbum = albums[$randomAlbumIndex];
+    let albumname = selectedalbum;
+
+    let tracks = selectedalbum;
     let trackindex;
-    const randomTrackIndex = Math.floor(Math.random() * tracks.length);
-    trackindex = randomTrackIndex; 
+    randomTrackIndex.set(Math.floor(Math.random() * tracks.length));
+
+    trackindex = $randomTrackIndex; 
 
     let trackPlaying = false;
     let volumemuted = false;
@@ -42,16 +41,18 @@
     let image;
     let instumentalImage;
     let artistImagePath = './images/logos/';
+    let albums_index 
 
 
-    $: if (selectedAlbum == selectedAlbum) {
-        albumName.set(selectedalbum[albums_index].Title);
-        trackIndex.set(randomTrackIndex);
-        selectedTracks.set(tracks);
-        console.log("albumName", $albumName, "tracks", tracks[randomTrackIndex])
+    $: if (selectedalbum) {
+        tracks = albums[$randomAlbumIndex]   
+
+        albumName.set(selectedalbum);
+        albumsIndex.set($randomAlbumIndex);
+        randomAlbum.set(albums[$randomAlbumIndex]);
+        currentAlbum.set(tracks[$randomTrackIndex].Album);
     }
     
-
     export function playPause() {
         if (trackPlaying === false) {
             trackPlaying = true;
@@ -63,17 +64,15 @@
             navigator.mediaSession.playbackState = "paused";
         }
     }
-    function loadAlbum() {
-        loadTrack();
-        trackindex = trackindex
-        // console.log("$albumName", $albumName, "selectedTracks", $selectedTracks)
 
+    function loadAlbum() {  
+        loadTrack();
+        console.log(tracks)
     }
 
-    function loadTrack() { 
-        tracks = $selectedTracks;
-        audioSrc = "assets/" + albumname[trackindex].Album + "/" + albumname[trackindex].Filename;
-        audioPlayer.load();
+    function loadTrack() {  
+        // console.log("loadTrack: ", $albumName[$randomTrackIndex].Title, tracks);     
+        currentAudioSource.set( $albumName[$randomTrackIndex].Filename);    
         timeline = 0;
         album = tracks[trackindex].Album;
         title = tracks[trackindex].Title;
@@ -83,7 +82,9 @@
         let imgURL = "assets/" + albumname[trackindex].Album + "/" + `${tracks[trackindex].Image}`;
         image = imgURL;
         instumentalImage = "assets/"  + `${tracks[trackindex].Image}`;
-        // console.log(albumname[trackindex], artists, title, tracks);
+        audioSrc = "assets/" + albumname[trackindex].Album + "/" + albumname[trackindex].Filename;
+        audioPlayer.load();
+        console.log("AUDIOSRC: ", audioSrc, $currentAudioSource)
 
         switchTrack();
         handleLoadedAudio();
@@ -196,18 +197,19 @@
     
       <div class="player p-8">
 
-    <!-- <select class="dropdown" name="albums" bind:value={albums_index} on:change={loadAlbum}>
+    <select class="dropdown" name="albums" bind:value={$randomAlbumIndex} on:change={loadAlbum}>
         {#each albums as name, albums_index}
-            <option class="dropdown-content" value={albums_index}>{albums[albums_index][albums_index].Album}-{albums_index}</option
+            <option class="dropdown-content" value={albums_index}
+                >{albums[albums_index][albums_index].Album}</option
             >
         {/each}
     </select>
 
     <select class="dropdown" name="tracks" bind:value={trackindex} on:change={loadTrack}>
-        {#each tracks as track}
-            <option class="dropdown-content" value={trackindex}>{tracks[trackindex].Title}-{trackindex}</option>
+        {#each tracks as track, index}
+            <option class="dropdown-content" value={index}>{tracks[index].Title}</option>
         {/each}
-    </select> -->
+    </select>
 
         <div class="flex justify-center content-center" >
             {#each artists as artist, artistIndex}
