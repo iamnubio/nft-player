@@ -20,55 +20,14 @@ export default defineConfig({
       manifest: {
         name: 'Bitcoin Audio Player App',
         short_name: 'BA Player',
-        description: 'Bitcoin Audio Albumn player',
+        description: 'Bitcoin Audio Player App',
         theme_color: '#ffffff',
         background_color: '#ffffff',
         display: 'standalone',
         scope: '/',
         start_url: '/',
         icons: [
-          {
-            "src": "images/touch/icon48.png",
-            "sizes": "48x48",
-            "type": "image/png",
-            "purpose": "any maskable"
-          },
-          {
-            "src": "images/touch/icon72.png",
-            "sizes": "72x72",
-            "type": "image/png",
-            "purpose": "any maskable"
-          },
-          {
-            "src": "images/touch/icon96.png",
-            "sizes": "96x96",
-            "type": "image/png",
-            "purpose": "any maskable"
-          },
-          {
-            "src": "images/touch/icon144.png",
-            "sizes": "144x144",
-            "type": "image/png",
-            "purpose": "any maskable"
-          },
-          {
-            "src": "images/touch/icon144.png",
-            "sizes": "512x512",
-            "type": "image/png",
-            "purpose": "any maskable"
-          },
-          {
-            "src": "images/touch/icon168.png",
-            "sizes": "168x168",
-            "type": "image/png",
-            "purpose": "any maskable"
-          },
-          {
-            "src": "images/touch/icon192.png",
-            "sizes": "192x192",
-            "type": "image/png",
-            "purpose": "any maskable"
-          }
+         
         ],
       }
       
