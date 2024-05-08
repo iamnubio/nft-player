@@ -67,11 +67,9 @@
 
     function loadAlbum() {  
         loadTrack();
-        console.log(tracks)
     }
 
     function loadTrack() {  
-        // console.log("loadTrack: ", $albumName[$randomTrackIndex].Title, tracks);     
         currentAudioSource.set( $albumName[$randomTrackIndex].Filename);    
         timeline = 0;
         album = tracks[trackindex].Album;
@@ -84,7 +82,6 @@
         instumentalImage = "assets/"  + `${tracks[trackindex].Image}`;
         audioSrc = "assets/" + albumname[trackindex].Album + "/" + albumname[trackindex].Filename;
         audioPlayer.load();
-        console.log("AUDIOSRC: ", audioSrc, $currentAudioSource)
 
         switchTrack();
         handleLoadedAudio();
@@ -199,9 +196,7 @@
 
     <select class="dropdown" name="albums" bind:value={$randomAlbumIndex} on:change={loadAlbum}>
         {#each albums as name, albums_index}
-            <option class="dropdown-content" value={albums_index}
-                >{albums[albums_index][albums_index].Album}</option
-            >
+            <option class="dropdown-content" value={albums_index}>{albums[albums_index][albums_index].Album}</option>
         {/each}
     </select>
 
