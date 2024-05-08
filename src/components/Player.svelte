@@ -45,8 +45,7 @@
 
 
     $: if (selectedalbum) {
-        tracks = albums[$randomAlbumIndex]   
-
+        tracks = albums[$randomAlbumIndex];  
         albumName.set(selectedalbum);
         albumsIndex.set($randomAlbumIndex);
         randomAlbum.set(albums[$randomAlbumIndex]);
@@ -181,6 +180,7 @@
         loadAlbum();
      });
 </script>
+
 <div class="max-w-md mx-auto overflow-hidden md:max-w-6xl">
     <div class="md:flex">
       <div class="md:shrink-0">
@@ -190,6 +190,12 @@
         src="images/background.jpg"
         alt="cover"
     />
+    <!-- <img
+    id=""
+    class="h-24  md:w24"
+    src="images/Advisory.jpg"
+    alt="cover"
+/> -->
       </div>
     
       <div class="player p-8">
