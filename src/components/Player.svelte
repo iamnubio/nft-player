@@ -1,47 +1,37 @@
 <script>
     import { onMount } from "svelte";
-    import {
-        albumName,
-        selectedInstrumantalImg,
-        selectedInstrumental,
-    } from "../store";
-    import TimelineSlider from "./TimelineSlider.svelte";
-    import VolumeSlider from "./VolumeSlider.svelte";
-    import videoPlayer from "../components/VideoPlayer.svelte";
+    import { albumName, albumsIndex, currentAlbum, randomAlbum, randomTrack,randomAlbumIndex, randomTrackIndex, selectedTracks, currentAudioSource  } from "../store";
     import album1 from "../lib/Dragon Intro_Money_Ras_Kane.json";
     import album2 from "../lib/Kane_Ras_Sand.json";
     import album3 from "../lib/Money_Numb_Kane.json";
     import album4 from "../lib/Money_Ras_Numb.json";
     import album5 from "../lib/Sand_Bitoshi_Numb.json";
     import album6 from "../lib/Sand_Bitoshi_Ras.json";
+    import TimelineSlider from "./TimelineSlider.svelte";
     import "@fontsource/material-symbols-outlined";
-    import { Card, Button, Toggle } from "flowbite-svelte";
-    import { ArrowRightOutline } from "flowbite-svelte-icons";
-    import { instrumentals } from "../lib/instrumentals.js";
-    import MultiTrack from "./MultiTrack.svelte";
 
-    // let selectedInstrumental = instrumentals[0];
-    let hCard = false;
-    let albums = [album1, album2, album3, album4, album5, album6];
-    let albums_index;
-    const randomIndex = Math.floor(Math.random() * albums.length);
-    albums_index = randomIndex;
-    let selectedalbum = albums[albums_index];
+    let albums = [album1, album2, album3, album4, album5, album6];    
+    randomAlbumIndex.set(Math.floor(Math.random() * albums.length));
+
+    let selectedalbum = albums[$randomAlbumIndex];
     let albumname = selectedalbum;
-    let selectedAlbum = albumname;
-    let tracks = selectedAlbum;
+
+    let tracks = selectedalbum;
+    let trackindex;
+    randomTrackIndex.set(Math.floor(Math.random() * tracks.length));
+
+    trackindex = $randomTrackIndex; 
+
     let trackPlaying = false;
     let volumemuted = false;
     let volume = 0.5;
-    let volumeSliderValue = 0;
-    let maxVolume = 100;
     let audioPlayer;
     let timeline = 0;
     let sliderValue = 0;
     let duration;
     let trackLoaded = false;
     let audioSrc;
-    let trackindex;
+   
     let title = "";
     let artists = [];
     let artistIndex = 0;
@@ -51,19 +41,18 @@
     let image;
     let instumentalImage;
     let artistImagePath = './images/logos/';
+    let albums_index 
 
-    let baseAudio;
 
-    $: if (selectedAlbum) {
-        albumName.set(selectedalbum[albums_index].Title);
+    $: if (selectedalbum) {
+        tracks = albums[$randomAlbumIndex]   
+
+        albumName.set(selectedalbum);
+        albumsIndex.set($randomAlbumIndex);
+        randomAlbum.set(albums[$randomAlbumIndex]);
+        currentAlbum.set(tracks[$randomTrackIndex].Album);
     }
-    $: {
-        if (audioPlayer) {
-            // audioPlayer.src = baseAudio;
-            audioPlayer.load();
-        } // Reload the audio player to apply the new source
-    }
-
+    
     export function playPause() {
         if (trackPlaying === false) {
             trackPlaying = true;
@@ -75,56 +64,35 @@
             navigator.mediaSession.playbackState = "paused";
         }
     }
-    function loadAlbum() {
-        // albumname = albums[albums_index][albums_index].Title
-        // $albumName = albumname;
-        // console.log(albums_index, albums.length, selectedAlbum[trackindex].Filename )
+
+    function loadAlbum() {  
+        loadTrack();
     }
 
-    function loadTrack() {
-        
-        // loadAlbum();
-        let albumName;
-        tracks = albums[albums_index];
-        audioSrc =
-            "assets/" +
-            albumname[trackindex].Album +
-            "/" +
-            albumname[trackindex].Filename;
-        baseAudio =
-            "assets/" +
-            albumname[trackindex].Album +
-            "/" +
-            albumname[trackindex].Filename;
-        audioPlayer.load();
+    function loadTrack() {  
+        currentAudioSource.set( $albumName[$randomTrackIndex].Filename);    
         timeline = 0;
         album = tracks[trackindex].Album;
         title = tracks[trackindex].Title;
         artists = tracks[trackindex].Artist;
         duration = tracks[trackindex].Length;
-        lyrics = tracks[trackindex].Lyrics;
         image = tracks[trackindex].Image;
-        lyricsURL = "assets/" + albumName + `${tracks[trackindex].Lyrics}`;
-        let imgURL =
-            "assets/" +
-            albumname[trackindex].Album +
-            "/" +
-            `${tracks[trackindex].Image}`;
+        let imgURL = "assets/" + albumname[trackindex].Album + "/" + `${tracks[trackindex].Image}`;
         image = imgURL;
         instumentalImage = "assets/"  + `${tracks[trackindex].Image}`;
-        console.log(artists);
+        audioSrc = "assets/" + albumname[trackindex].Album + "/" + albumname[trackindex].Filename;
+        audioPlayer.load();
 
-        // getLyrics();
         switchTrack();
         handleLoadedAudio();
         if ("mediaSession" in navigator) {
             navigator.mediaSession.metadata = new MediaMetadata({
-                title: "Title",
-                artist: "Artist",
+                title: "Ides of March",
+                artist: artists.toString(),
                 album: "Album",
                 artwork: [
                     {
-                        src: "imgURL",
+                        src: "images/background.jpg",
                         type: "image/jpg",
                     },
                 ],
@@ -149,11 +117,6 @@
             });
         }
     }
-
-    onMount(() => {
-        loadTrack();
-        console.log(artists[0])
-    });
 
     function handleLoadedAudio() {
         trackLoaded = true;
@@ -204,14 +167,6 @@
         loadTrack();
         switchTrack();
     }
-    function changeVolume(volumeSliderValue) {
-        volume = volumeSliderValue / 100;
-        if (volume === 0) {
-            volumemuted = true;
-        } else {
-            volumemuted = false;
-        }
-    }
     function muteUnmute() {
         if (volumemuted === true) {
             volumemuted = false;
@@ -221,6 +176,10 @@
             volume = 0;
         }
     }
+
+    onMount(() => {
+        loadAlbum();
+     });
 </script>
 <div class="max-w-md mx-auto overflow-hidden md:max-w-6xl">
     <div class="md:flex">
@@ -234,29 +193,16 @@
       </div>
     
       <div class="player p-8">
-        <select
-        class="dropdown"
-        name="albums"
-        bind:value={albums_index}
-        on:change={loadTrack}
-    >
+
+    <select class="dropdown" name="albums" bind:value={$randomAlbumIndex} on:change={loadAlbum}>
         {#each albums as name, albums_index}
-            <option class="dropdown-content" value={albums_index}
-                >{albums[albums_index][albums_index].Album}</option
-            >
+            <option class="dropdown-content" value={albums_index}>{albums[albums_index][albums_index].Album}</option>
         {/each}
     </select>
 
-    <select
-        class="dropdown"
-        name="tracks"
-        bind:value={trackindex}
-        on:change={loadTrack}
-    >
-        {#each tracks as track, trackindex}
-            <option class="dropdown-content" value={trackindex}
-                >{track.Title}</option
-            >
+    <select class="dropdown" name="tracks" bind:value={trackindex} on:change={loadTrack}>
+        {#each tracks as track, index}
+            <option class="dropdown-content" value={index}>{tracks[index].Title}</option>
         {/each}
     </select>
 
@@ -318,7 +264,7 @@
     bind:volume
     hidden
 >
-    <source src={baseAudio} />
+    <source src={audioSrc} />
 </audio>
 
 <style>
@@ -378,12 +324,12 @@
         /* box-shadow: 1px 1px 20px 8px rgb(0, 0, 0); */
     }
     .artistimage {
-    width: 48px; 
-    height: 48px; 
+    width: 60px; 
+    height: 60px; 
     border-radius: 15%;
     margin: 5px;
     background-size: cover;
-    border: 2px solid white; 
+    /* border: 2px solid white;  */
   }
 
     .timeline-slider {
@@ -462,4 +408,16 @@
         border-width: 1px;
         box-shadow: 1px 1px 10px 6px rgba(0, 0, 0, 0.511);
     }
+
+    .controls {
+    background-color: #77766f;
+    border: #1c2023;
+    padding: 10px;
+    font-size: 0.65em;
+    border-radius: 8px;
+    border-color: rgba(0, 0, 0, 0.53);
+    border-width: 1px;
+    box-shadow: inset 1px 1px 20px 10px rgba(0, 0, 0, 0.76);
+  }
+
 </style>

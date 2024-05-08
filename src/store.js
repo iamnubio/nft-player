@@ -1,12 +1,22 @@
 // store.js
 import { writable } from 'svelte/store';
 
-export const albumName = writable('');
-export const elementName = writable('');
-export const currentInstrumental = writable('');
+export const albumName = writable();
+export const albumsIndex = writable();
+export const currentAlbum = writable();
+
+export const randomAlbum = writable();
+export const randomTrack = writable();
+export const randomAlbumIndex = writable();
+export const randomTrackIndex = writable();
+
+export const trackIndex = writable();
+
+
+export const currentAudioSource = writable();
 export const selectedArtistsStore = writable();
 export const currentAudioTime = writable();
 export const selectedInstrumental = writable();
-export const selectedInstrumentalsStore = writable();
+export const selectedTracks = writable();
 export const selectedInstrumantalImg = writable();
 export const isPlayingStore = writable(false);
