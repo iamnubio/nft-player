@@ -213,12 +213,12 @@
     </select>
 
         <div class="flex justify-center content-center" >
-            {#each artists as artist, artistIndex}
+            {#each artists as artist, index}
             <img id="artistimage" 
             class="artistimage"
             src={artistImagePath + artist + ".jpg"}
-            alt="artistimage"
-        />
+            alt="artistimage" />
+
         {/each}
         </div>
 
