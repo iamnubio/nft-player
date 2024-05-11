@@ -184,16 +184,16 @@
 
 <div class="max-w-md mx-auto overflow-hidden md:max-w-6xl">
     <div class="md:flex">
-      <div class="md:shrink-0">
+      <div class="md:shrink-0 static">
         <img
         id="coverimage"
-        class="coverimage w-full object-cover static "
+        class="coverimage w-full object-cover  "
         src="images/background.jpg"
         alt="cover"
     />
     <img
     id=""
-    class="h-24  md:w24 absolute bottom-0 left-0"
+    class="h-24  md:w24 absolute bottom-0 left-0 -z-1 p-5"
     src="images/Advisory.jpg"
     alt="cover"
 />
@@ -409,7 +409,6 @@
         font-family: "Material Symbols Outlined";
         text-align: center;
         color: #eee;
-        padding: 15px;
         margin: 20px;
         font-size: 0.95em;
         border-radius: 8px;
