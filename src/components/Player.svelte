@@ -182,7 +182,7 @@
      });
 </script>
 
-<div class="max-w-md mx-auto overflow-hidden md:max-w-6xl">
+<div class="max-w-md mx-auto overflow-hidden md:max-w-6xl pt-10 pl-10">
     <div class="md:flex">
       <div class="md:shrink-0 static">
         <img
