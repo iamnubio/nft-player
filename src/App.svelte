@@ -7,7 +7,7 @@ const toggleShowBack = () => (showCardBack = !showCardBack);
 </script>
 
 	<main>
-		<div class="card">
+		<div class="card ">
 			<div class="flip-card">		
 				<div class="flip-card-inner" class:flip-it={showCardBack}>
 					<div class="flip-card-front">
