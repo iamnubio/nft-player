@@ -187,19 +187,29 @@
       <div class="md:shrink-0">
         <img
         id="coverimage"
-        class="coverimage w-full object-cover  "
+        class="coverimage w-full object-cover static "
         src="images/background.jpg"
         alt="cover"
     />
-    <!-- <img
+    <img
     id=""
-    class="h-24  md:w24"
+    class="h-24  md:w24 absolute bottom-0 left-0"
     src="images/Advisory.jpg"
     alt="cover"
-/> -->
+/>
       </div>
     
       <div class="player p-8">
+        <div class="text-center">
+        <div class="flex justify-center content-center" >
+            {#each artists as artist, index}
+            <img id="artistimage" 
+            class="artistimage"
+            src={artistImagePath + artist + ".jpg"}
+            alt="artistimage" />
+
+        {/each}
+        </div>
 
     <select class="dropdown" name="albums" bind:value={$randomAlbumIndex} on:change={loadAlbum}>
         {#each albums as name, albums_index}
@@ -212,16 +222,8 @@
             <option class="dropdown-content" value={index}>{tracks[index].Title}</option>
         {/each}
     </select>
-
-        <div class="flex justify-center content-center" >
-            {#each artists as artist, index}
-            <img id="artistimage" 
-            class="artistimage"
-            src={artistImagePath + artist + ".jpg"}
-            alt="artistimage" />
-
-        {/each}
-        </div>
+</div>
+        
 
         <div>
             <div id="timeline" class="timeline-slider">
@@ -392,7 +394,7 @@
         box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
         padding: 12px 16px;
         font-size: 1em;
-
+        text-align: center;
         z-index: 1;
     }
 
