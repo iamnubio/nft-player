@@ -1,6 +1,6 @@
 <script>
     import { onMount } from "svelte";
-    import { albumName,  currentAlbum, currentTrack, randomAlbumIndex, randomTrackIndex } from "../store";
+    import { currentAlbum, currentTrack, randomAlbumIndex, randomTrackIndex } from "../store";
     import album1 from "../lib/Dragon Intro_Money_Ras_Kane.json";
     import album2 from "../lib/Kane_Ras_Sand.json";
     import album3 from "../lib/Money_Numb_Kane.json";
@@ -13,12 +13,14 @@
     let albums = [album1, album2, album3, album4, album5, album6];    
     randomAlbumIndex.set(Math.floor(Math.random() * albums.length));
 
-    let selectedalbum = albums[$randomAlbumIndex]; 
+    let selectedalbum = albums[$randomAlbumIndex];
+    let selectedTrack = selectedalbum[$randomTrackIndex] 
     let albumname = selectedalbum; 
     let tracks = selectedalbum;
     let trackindex;
     randomTrackIndex.set(Math.floor(Math.random() * tracks.length)); 
-    trackindex = $randomTrackIndex -1 ;  
+    let randomtrackindex = $randomTrackIndex
+    trackindex = randomtrackindex -1 ;  
 
     let trackPlaying = false;
     let volumemuted = false;
@@ -34,13 +36,12 @@
     let instumentalImage;
     let artistImagePath = './images/logos/'; 
 
-    $: if (tracks) {
+    $: if (trackLoaded) {
         tracks = albums[$randomAlbumIndex];  
-        albumName.set(selectedalbum);
 
         currentAlbum.set(tracks[$randomTrackIndex].Album);
         currentTrack.set(tracks[$randomTrackIndex].Filename);
-       
+        trackindex = $randomTrackIndex
         // console.log("tracks.length", tracks.length )
 
         
@@ -49,7 +50,7 @@
     $: if(trackindex) {
         randomTrackIndex.set(trackindex);
         console.log("randomTrackIndex.set", $randomTrackIndex)
-        trackindex = $randomTrackIndex
+        trackindex = $randomTrackIndex 
     }
     
     export function playPause() {
@@ -69,17 +70,16 @@
     }
 
     function loadTrack() { 
-        // trackindex = $randomTrackIndex 
-
+        
         timeline = 0;
         artists = tracks[trackindex].Artist;
         duration = tracks[trackindex].Length;
         let imgURL = "assets/" + albumname[trackindex].Album + "/" + `${tracks[trackindex].Image}`;
         image = imgURL;
-        instumentalImage = "assets/"  + `${tracks[trackindex].Image}`;
-        audioSrc = "assets/" + $currentAlbum + "/" + $currentTrack;
+        instumentalImage = "assets/"  + tracks[$randomTrackIndex].Image;
+        audioSrc = "assets/" + $currentAlbum + "/" + tracks[$randomTrackIndex].Filename;
         audioPlayer.load();
- 
+        // console.log("loadTrack()" + "trackindex", trackindex) 
         switchTrack();
         handleLoadedAudio();
         if ("mediaSession" in navigator) {
@@ -139,12 +139,12 @@
         }
     }
     export function prevTrack() { 
-       if (trackindex > 0) {
-
-           trackindex--;
-           console.log("$randomTrackIndex", $randomTrackIndex, "trackindex", trackindex) 
+       if (trackindex > 0) { 
+           trackindex--; 
+           console.log("prevTrack()" + "trackindex", trackindex) 
        } else {
-           trackindex = tracks.length - 1;
+        console.log("else)" + "trackindex", trackindex) 
+        trackindex = tracks.length - 1;
        }
        trackPlaying = true;
 
@@ -153,17 +153,17 @@
    }
    export function nextTrack() { 
  
-       if (trackindex < tracks.length) {
+    //    if (trackindex < tracks.length) {
         
-           trackindex++; 
-           console.log("$randomTrackIndex", $randomTrackIndex, "trackindex", trackindex) 
-       } else {
-           trackindex = 0;
-       }
-       trackPlaying = true;
+    //        trackindex++; 
+    //        console.log("$randomTrackIndex", $randomTrackIndex, "trackindex", trackindex) 
+    //    } else {
+    //        trackindex = 0;
+    //    }
+    //    trackPlaying = true;
 
-       loadTrack();
-       switchTrack();
+    //    loadTrack();
+    //    switchTrack();
    }
    function muteUnmute() {
         if (volumemuted === true) {
@@ -178,7 +178,7 @@
     onMount(() => {
         // console.log("$randomTrackIndex", $randomTrackIndex, "trackindex", trackindex, tracks) 
 
-        loadAlbum();
+        loadTrack();
      });
 </script>
 
