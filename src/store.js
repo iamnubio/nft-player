@@ -2,7 +2,6 @@
 import { writable } from 'svelte/store';
 
 export const albumName = writable();
-export const albumsIndex = writable();
 export const currentAlbum = writable();
 export const currentTrack = writable();
 
