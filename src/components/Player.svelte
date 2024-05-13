@@ -1,6 +1,6 @@
 <script>
     import { onMount } from "svelte";
-    import { currentAlbum, currentTrack, randomAlbumIndex, randomTrackIndex } from "../store";
+    import { currentAlbum, currentTrack, randomAlbumIndex, randomTrackIndex, samplerrImage } from "../store";
     import album1 from "../lib/Dragon Intro_Money_Ras_Kane.json";
     import album2 from "../lib/Kane_Ras_Sand.json";
     import album3 from "../lib/Money_Numb_Kane.json";
@@ -40,7 +40,7 @@
         tracks = albums[$randomAlbumIndex];  
 
         currentAlbum.set(tracks[$randomTrackIndex].Album);
-        currentTrack.set(tracks[$randomTrackIndex].Filename);
+        // currentTrack.set(tracks[$randomTrackIndex].Filename);
         trackindex = $randomTrackIndex
         // console.log("tracks.length", tracks.length )
 
@@ -49,7 +49,8 @@
 
     $: if(trackindex) {
         randomTrackIndex.set(trackindex);
-        console.log("randomTrackIndex.set", $randomTrackIndex)
+        samplerrImage.set("assets/"  + tracks[$randomTrackIndex].Image)
+        // console.log("randomTrackIndex.set", $randomTrackIndex)
         trackindex = $randomTrackIndex 
     }
     
@@ -78,6 +79,7 @@
         image = imgURL;
         instumentalImage = "assets/"  + tracks[$randomTrackIndex].Image;
         audioSrc = "assets/" + $currentAlbum + "/" + tracks[$randomTrackIndex].Filename;
+        currentTrack.set(audioSrc)
         audioPlayer.load();
         // console.log("loadTrack()" + "trackindex", trackindex) 
         switchTrack();

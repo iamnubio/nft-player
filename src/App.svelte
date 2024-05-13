@@ -1,5 +1,6 @@
 <script>
     import Player from "./components/Player.svelte";
+    import Samplerr from "./components/Samplerr.svelte";
 	let showCardBack = false;
 
 const toggleShowBack = () => (showCardBack = !showCardBack);
@@ -17,7 +18,7 @@ const toggleShowBack = () => (showCardBack = !showCardBack);
 						
 					</div>
 					<div class="flip-card-back" class:conceal-answer={showCardBack}>
-						<p id="lyrics" class="lyrics"></p>
+						<Samplerr />
 					</div>
 				</div>
 			</div>
@@ -48,6 +49,7 @@ const toggleShowBack = () => (showCardBack = !showCardBack);
 		/* Position the front and back side */
 		.flip-card-front,
 		.flip-card-back {
+			
 			position: absolute;
 			-webkit-backface-visibility: hidden; /* Safari */
 			backface-visibility: hidden;

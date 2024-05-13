@@ -9,7 +9,7 @@ export const randomAlbum = writable();
 export const randomTrack = writable();
 export const randomAlbumIndex = writable();
 export const randomTrackIndex = writable();
-
+export const samplerrImage = writable();
 export const trackIndex = writable();
 
 

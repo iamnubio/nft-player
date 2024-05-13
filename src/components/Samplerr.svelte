@@ -1,0 +1,272 @@
+<script>
+import { onMount } from "svelte";
+
+import { samplerrImage, currentTrack , randomAlbumIndex, randomTrackIndex} from "../store";
+import * as Tone from "tone";
+import VolumeSlider from './VolumeSlider.svelte';
+
+let sampleGrid;
+let durationSlider ;
+let durationDisplay;
+let loopToggle;
+let bpmSlider;
+let bpmDisplay;
+let loopLengthSlider;
+let loopLengthLabel;
+const numSamples = 16;
+let trackUrl = $currentTrack;
+let imageUrl = $samplerrImage; 
+
+let player;
+let selectedSampleIndex = -1;
+let baseSampleDuration;
+let defaultBPM = 120;
+let loopLengths = new Array(numSamples).fill(1.0); 
+let volumemuted = false;
+let volume = 0.5;
+let volumeSliderValue = 0;
+let maxVolume = 100;
+let clearCanvas;
+
+
+$: if($currentTrack) {
+        //currentTrack.set(trackUrl);
+        // samplerrImage.set(imageUrl);
+
+        // Clear Canvas here
+
+
+        loadSoundAndImage($currentTrack, $samplerrImage);
+        console.log("from:Samplerrr ", $currentTrack, $samplerrImage)
+        
+    }
+    // $: $samplerrImage = $samplerrImage;
+
+function loadSoundAndImage(url, imageUrl) {
+      player = new Tone.Player({
+        url: url,
+        loop: false
+    }).toDestination();
+    loadAndDrawImage(imageUrl);
+    // console.log("loadSoundAndImage", url);
+    Tone.loaded().then(() => {
+        const duration = player.buffer.duration;
+        baseSampleDuration = duration / numSamples;
+
+    });
+}
+function loadAndDrawImage(imageUrl) {
+    const img = new Image();
+    img.src = imageUrl;    
+    img.onload = function() {
+        fillGridWithImage(img);
+    };
+}
+
+function fillGridWithImage(img) {
+    document.getElementById("sampleGrid").innerHTML = "";
+
+    const numCols = 4;
+    const numRows = 4;
+    const canvasWidth = 100; // Match the CSS size
+    const canvasHeight = 100; // Match the CSS size
+    const imageAspectRatio = img.width / img.height;
+    const gridAspectRatio = numCols * canvasWidth / (numRows * canvasHeight);
+    let sx, sy, sWidth, sHeight;
+
+    if (imageAspectRatio > gridAspectRatio) {
+        // Image is wider than the grid
+        sHeight = img.height;
+        sWidth = img.height * gridAspectRatio;
+        sx = (img.width - sWidth) / 2;
+        sy = 0;
+    } else {
+        // Image is taller than the grid
+        sWidth = img.width;
+        sHeight = img.width / gridAspectRatio;
+        sx = 0;
+        sy = (img.height - sHeight) / 2;
+    }
+
+    for (let i = 0; i < numCols * numRows; i++) {
+        const canvas = document.createElement('canvas');
+        canvas.width = canvasWidth;
+        canvas.height = canvasHeight;
+        canvas.id = i.toString();
+        canvas.className = "pad";
+        const ctx = canvas.getContext('2d');
+        const col = i % numCols;
+        const row = Math.floor(i / numCols);
+        const dx = col * canvasWidth;
+        const dy = row * canvasHeight;
+
+        ctx.drawImage(img, sx + (col * sWidth / numCols), sy + (row * sHeight / numRows), sWidth / numCols, sHeight / numRows, 0, 0, canvasWidth, canvasHeight);
+        sampleGrid.appendChild(canvas);
+        canvas.addEventListener('click', () => selectSample(i));
+
+    }
+}
+
+function selectSample(index) {
+    if (selectedSampleIndex !== -1) {
+        sampleGrid.children[selectedSampleIndex].classList.remove('selected');
+    }
+    selectedSampleIndex = index;
+    loopLengthSlider = loopLengths[index];
+    updateLoopLengthDisplay(loopLengths[index]);
+    sampleGrid.children[index].classList.add('selected');
+    durationSlider = baseSampleDuration;
+    updateDurationDisplay(baseSampleDuration);
+    player.loop = false; // Reset looping whenever a new sample is selected
+    loopToggle = false;
+    console.log("selectSample", )
+}
+function adjustLoopLength(value) {
+    if (selectedSampleIndex !== -1) {
+        loopLengths[selectedSampleIndex] = parseFloat(value);
+        updateLoopLengthDisplay(value);
+    }
+}
+function updateLoopLengthDisplay(value) {
+    loopLengthLabel = value;
+    sessionStorage.setItem('loopLengths', JSON.stringify(loopLengths));
+}
+
+function loadSessionData() {
+    const storedLengths = JSON.parse(sessionStorage.getItem('loopLengths'));
+    if (storedLengths) {
+        loopLengths = storedLengths;
+    }
+}
+
+function toggleLoop(shouldLoop) {
+    if (selectedSampleIndex !== -1) {
+        player.loop = shouldLoop;
+    }
+}
+
+function updateDurationDisplay(value) {
+    durationDisplay = value;
+    if (selectedSampleIndex !== -1) {
+        playSample(selectedSampleIndex, parseFloat(value));
+        
+    }
+
+}
+
+function playSample(index, sampleDuration) {
+    const startTime = index * baseSampleDuration;
+    if (!player.loop) {
+        player.stop();
+    }
+    player.loopStart = startTime;
+    player.loopEnd = startTime + sampleDuration;
+    player.playbackRate = bpmSlider / defaultBPM;
+    player.start(Tone.now(), startTime, sampleDuration);
+}
+function updateBPM(value) {
+    volumeSliderValue = value;
+    console.log("updateBPM", value)
+    if (selectedSampleIndex !== -1) {
+        playSample(selectedSampleIndex, parseFloat(durationSlider));
+    }
+}
+ function changeVolume() {
+    console.log("changeVolume")
+ }
+
+ function changeBPM() {
+    
+    console.log("changeVolume")
+ }
+ onMount(() => {
+    updateBPM();
+    loadSoundAndImage($currentTrack, $samplerrImage);
+        // if (imageUrl = $samplerrImage) {
+        //     loadSoundAndImage(trackUrl, imageUrl);
+        //     console.log(trackUrl, "MOUNTED")
+        // } else {
+        //     console.log("Samplerr", "not mounted")
+
+        // } 
+        
+     });
+
+</script>
+
+<div id="sampleGrid"  bind:this={sampleGrid} class="grid"></div>
+<!-- <select class="dropdown" name="albums" bind:value={$randomAlbumIndex} on:change={loadAlbum}>
+    {#each albums as name, albums_index}
+        <option class="dropdown-content" value={albums_index}>{albums[albums_index][albums_index].Album}</option>
+    {/each}
+</select>
+
+<select class="dropdown" name="tracks" bind:value={$randomTrackIndex} on:change={loadTrack}>
+    {#each tracks as track, index}
+        <option class="dropdown-content" value={index}>{tracks[index].Title}</option>
+    {/each}
+</select> -->
+
+ <br>
+<label for="bpmSlider">Adjust BPM: {bpmDisplay} BPM</label>
+<VolumeSlider
+min={0}
+max={baseSampleDuration}
+{volume}
+{volumeSliderValue}
+{changeVolume}
+
+/>
+<br>
+<label for="durationSlider">Adjust Sample Duration: <span id="durationDisplay">0</span> sec</label>
+<VolumeSlider
+min={0}
+max={durationDisplay}
+{volume}
+{volumeSliderValue}
+{changeVolume}
+/><br>
+<label for="loop" id="loopLengthLabel"></label>
+<VolumeSlider
+min={0}
+max={maxVolume}
+{volume}
+{volumeSliderValue}
+{changeVolume}
+/>
+<br>
+<label for="loopToggle">Loop Sample:</label>
+<input type="checkbox" id="loopToggle" >
+
+<style>
+   
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(4, 100px);
+        grid-gap: 4px;
+    }
+    
+    .pad {
+        width: 100px;
+        height: 100px;
+        background-color: #4CAF50;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+    .pad.selected {
+        border: 2px solid #FFD700; /* Highlight in gold */
+    }
+    .pad:active {
+        background-color: #087f23;
+    }
+    .urlInput {
+        width:400px;
+    }
+    /* canvas {
+        width: 50px;
+        height: 50px;
+        background-color: #4CAF50;
+    } */
+</style>
