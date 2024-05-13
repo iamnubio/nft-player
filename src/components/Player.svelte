@@ -1,6 +1,6 @@
 <script>
     import { onMount } from "svelte";
-    import { currentAlbum, currentTrack, randomAlbumIndex, randomTrackIndex, samplerrImage } from "../store";
+    import { currentAlbum, currentTrack, randomAlbumIndex, randomTrackIndex, samplerrImage, samplerrTrack } from "../store";
     import album1 from "../lib/Dragon Intro_Money_Ras_Kane.json";
     import album2 from "../lib/Kane_Ras_Sand.json";
     import album3 from "../lib/Money_Numb_Kane.json";
@@ -39,8 +39,10 @@
     $: if (trackLoaded) {
         tracks = albums[$randomAlbumIndex];  
 
-        currentAlbum.set(tracks[$randomTrackIndex].Album);
-        // currentTrack.set(tracks[$randomTrackIndex].Filename);
+        currentAlbum.set(tracks[$randomAlbumIndex].Album);
+        currentTrack.set(tracks[$randomTrackIndex].Filename);
+        samplerrTrack.set("assets/" + tracks[$randomTrackIndex].Filename);
+
         trackindex = $randomTrackIndex
         // console.log("tracks.length", tracks.length )
 

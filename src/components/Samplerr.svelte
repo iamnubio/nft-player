@@ -1,9 +1,10 @@
 <script>
 import { onMount } from "svelte";
 
-import { samplerrImage, currentTrack , randomAlbumIndex, randomTrackIndex} from "../store";
+import { samplerrImage, samplerrTrack } from "../store";
 import * as Tone from "tone";
 import VolumeSlider from './VolumeSlider.svelte';
+    import TimelineSlider from "./TimelineSlider.svelte";
 
 let sampleGrid;
 let durationSlider ;
@@ -14,7 +15,7 @@ let bpmDisplay;
 let loopLengthSlider;
 let loopLengthLabel;
 const numSamples = 16;
-let trackUrl = $currentTrack;
+let trackUrl = $samplerrTrack;
 let imageUrl = $samplerrImage; 
 
 let player;
@@ -28,16 +29,23 @@ let volumeSliderValue = 0;
 let maxVolume = 100;
 let clearCanvas;
 
+let timeline;
+let duration;
+let trackLoaded = false;
+let sliderValue = 0;
 
-$: if($currentTrack) {
-        //currentTrack.set(trackUrl);
+
+
+
+$: if($samplerrTrack) {
+        //samplerrTrack.set(trackUrl);
         // samplerrImage.set(imageUrl);
 
         // Clear Canvas here
 
 
-        loadSoundAndImage($currentTrack, $samplerrImage);
-        console.log("from:Samplerrr ", $currentTrack, $samplerrImage)
+        loadSoundAndImage($samplerrTrack, $samplerrImage);
+        console.log("from:Samplerrr ", $samplerrTrack, $samplerrImage)
         
     }
     // $: $samplerrImage = $samplerrImage;
@@ -50,7 +58,7 @@ function loadSoundAndImage(url, imageUrl) {
     loadAndDrawImage(imageUrl);
     // console.log("loadSoundAndImage", url);
     Tone.loaded().then(() => {
-        const duration = player.buffer.duration;
+        duration = player.buffer.duration;
         baseSampleDuration = duration / numSamples;
 
     });
@@ -179,9 +187,28 @@ function updateBPM(value) {
     
     console.log("changeVolume")
  }
+
+ function format(seconds) {
+      const minutes = Math.floor(seconds / 60);
+      seconds = Math.floor(seconds % 60);
+      if (seconds < 10) {
+          seconds = "0" + seconds;
+      }
+      return `${minutes}:${seconds}`;
+  }
+  function getPercentage(currentTime) {
+      const percentage = (Math.floor(currentTime) / duration) * 100 + "%";
+      return percentage;
+  }
+  function timeChange(sliderValue) {
+      timeline = sliderValue;
+    //   $currentAudioTime = timeline
+
+  }
+
  onMount(() => {
     updateBPM();
-    loadSoundAndImage($currentTrack, $samplerrImage);
+    loadSoundAndImage($samplerrTrack, $samplerrImage);
         // if (imageUrl = $samplerrImage) {
         //     loadSoundAndImage(trackUrl, imageUrl);
         //     console.log(trackUrl, "MOUNTED")
@@ -209,30 +236,21 @@ function updateBPM(value) {
 
  <br>
 <label for="bpmSlider">Adjust BPM: {bpmDisplay} BPM</label>
-<VolumeSlider
-min={0}
-max={baseSampleDuration}
-{volume}
-{volumeSliderValue}
-{changeVolume}
 
-/>
 <br>
 <label for="durationSlider">Adjust Sample Duration: <span id="durationDisplay">0</span> sec</label>
-<VolumeSlider
-min={0}
-max={durationDisplay}
-{volume}
-{volumeSliderValue}
-{changeVolume}
-/><br>
+ 
+<br>
 <label for="loop" id="loopLengthLabel"></label>
-<VolumeSlider
+<TimelineSlider
 min={0}
-max={maxVolume}
-{volume}
-{volumeSliderValue}
-{changeVolume}
+{timeline}
+{trackLoaded}
+{duration}
+{getPercentage}
+{timeChange}
+{sliderValue}
+thumbsliderImage = {$samplerrImage}
 />
 <br>
 <label for="loopToggle">Loop Sample:</label>
