@@ -1,6 +1,7 @@
 <script>
     import { onMount } from "svelte";
     import { currentAlbum, currentTrack, randomAlbumIndex, randomTrackIndex, samplerrImage, samplerrTrack } from "../store";
+    import { Skeleton, ImagePlaceholder } from "flowbite-svelte";
     import album1 from "../lib/Dragon Intro_Money_Ras_Kane.json";
     import album2 from "../lib/Kane_Ras_Sand.json";
     import album3 from "../lib/Money_Numb_Kane.json";
@@ -181,12 +182,11 @@
 
     onMount(() => {
         // console.log("$randomTrackIndex", $randomTrackIndex, "trackindex", trackindex, tracks) 
-
         loadTrack();
      });
 </script>
 
-<div class="max-w-md mx-auto overflow-hidden md:max-w-6xl pt-10 pl-10">
+<div class="max-w-md mx-auto overflow-hidden md:max-w-6xl pt-10 ">
     <div class="md:flex">
       <div class="md:shrink-0 static">
         <img
@@ -201,9 +201,11 @@
     src="images/Advisory.jpg"
     alt="cover"
 />
+       
       </div>
-    
-      <div class="player p-8">
+      
+
+      <div class="player">
         <div class="text-center">
         <div class="flex justify-center content-center" >
             {#each artists as artist, index}
@@ -262,7 +264,7 @@
 
         
       </div>
-
+     
 
     </div>
   </div>
@@ -410,10 +412,11 @@
     } */
 
     .player {
+        background-color: #000000a4;
         font-family: "Material Symbols Outlined";
         text-align: center;
         color: #eee;
-        margin: 20px;
+        margin: 2px;
         font-size: 0.95em;
         border-radius: 8px;
         border-color: rgba(0, 0, 0, 0.53);

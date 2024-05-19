@@ -1,118 +1,103 @@
 <script>
-    import Player from "./components/Player.svelte";
-    import Samplerr from "./components/Samplerr.svelte";
-	let showCardBack = false;
-
-const toggleShowBack = () => (showCardBack = !showCardBack);
-
-</script>
-
-	<main>
-		<div class="card ">
-			<div class="flip-card">		
-				<div class="flip-card-inner" class:flip-it={showCardBack}>
-					<div class="flip-card-front">
-						
-			 
-							<Player />
-						
-					</div>
-					<div class="flip-card-back" class:conceal-answer={showCardBack}>
-						<Samplerr />
-					</div>
-				</div>
-			</div>
-			<button id="lyricsbtn" class="flip-btn" on:click={toggleShowBack}>
-				{showCardBack ? "Player" : "Samplerr"}
-			</button>
-		</div>
+	import Player from "./components/Player.svelte";
+	import Samplerr from "./components/Samplerr.svelte";
+	import BottomNav from "./components/BottomNav.svelte";
+	import BottomNavItem from './components/BottomNavItem.svelte'
+	import { WalletSolid, UserCircleSolid, GridOutline, ListMusicSolid } from 'flowbite-svelte-icons';
+	import { showPlayer, showSamplerr, currentPage, samplerrTrack, samplerrImage } from "./store";
+	import { onMount } from "svelte";
+	
+	let pages = [
+	  {index: 0, name: "Player", href: './components/Player.svelte'},
+	  {index: 1, name: "Samplerr", href: './components/Samplerr.svelte'}] 
+	
+	let pagesIndex = 0 ; 
+	let selectedPage;
+	
+	currentPage.subscribe((value) => { 
+	currentPage.set(value);
+	selectedPage = $currentPage;
+	
+	});
+	
+	$: {
+	  pages.forEach((page) => {
+		
+		if ($currentPage === "Player") {
+			$showPlayer = true;
+		  	$showSamplerr = false;
+		  
+		} else if ($currentPage === "Samplerr") {
+			$showPlayer = false;
+		  	$showSamplerr = true;
+		}
+	  });
+	  pages = pages;
+	}
+	
+	onMount(async () => {
+	  currentPage.set(pages[pagesIndex].name)
+	  // console.log("$selectedArtistsStore", $selectedArtistsStore)
+	});
+	
+	function getComponenet() {
+	currentPage.set(this.id); 
+	}
+	
+	</script>
+	
+	<main> 
+	   <div class="appContent " > 
+		{#if $showPlayer} 
+		<div class="grid grid-cols-1 "> 			
+		<Player/> 
+	  </div>
+		{:else if $showSamplerr}	
+		<div class="samplerr" >			
+		<Samplerr />
+	  </div>  
+		{/if} 
+	  </div> 
 	</main>
-
-
+	<div> 
+	  <BottomNav position="absolute" classInner="grid-cols-4" >
+	  <BottomNavItem id="Player" btnName="Player" on:click={getComponenet}  >
+		<ListMusicSolid class="w-5 h-5 mb-1 text-white-500 dark:text-white-400 group-hover:text-primary-600 dark:group-hover:text-primary-500" />
+	  </BottomNavItem> 
+	  <BottomNavItem id="Samplerr" btnName="Samplerr" on:click={getComponenet} >
+		<GridOutline class="w-5 h-5 mb-1 text-white-500 dark:text-white-400 group-hover:text-primary-600 dark:group-hover:text-primary-500" />
+	  </BottomNavItem>
+	  <BottomNavItem id="Profile" btnName="Profile">
+		<UserCircleSolid class="w-5 h-5 mb-1 text-white-500 dark:text-white-400 group-hover:text-primary-600 dark:group-hover:text-primary-500" />
+	  </BottomNavItem>
+	  <BottomNavItem id="Wallet" btnName="Wallet">
+		<WalletSolid class="w-5 h-5 mb-1 text-white-500 dark:text-white-400 group-hover:text-primary-600 dark:group-hover:text-primary-500" />
+	  </BottomNavItem>
+	  </BottomNav>
+	  </div>
+	  
+	
+	
 	<style>
 	
-		.card {
-			display: flex;
+	.appContent {
+	  display: flex;
+	  justify-content: center;
+	  width: auto;
+	}
 	
-		}
-		
-		.flip-btn {
-			letter-spacing: 3px;
-			color:  rgb(255, 239, 95);
-			/* background-color: #18181565; */
-			position: fixed;
-			/* background: none; */
-			padding: 1em;
-			
-			
-		}
-		/* Position the front and back side */
-		.flip-card-front,
-		.flip-card-back {
-			
-			position: absolute;
-			-webkit-backface-visibility: hidden; /* Safari */
-			backface-visibility: hidden;
-		}
-	
-		/* Style the front side */
-		.flip-card-front {
-			color: black;
-			display: flex;
-			justify-content: center;
-		}
-	
-		@keyframes revealTextSlowly {
-			to {
-				color: white;
-			}
-		}
-	
-		.conceal-answer {
-			animation: revealTextSlowly 0.3s forwards;
-		}
-	
-		/* Style the back side */
-		.flip-card-back {
-			color: white;
-			transform: rotateY(180deg);
-			height: 560px;
-			overflow: visible;
-		}
-	
-		/* The flip card container - set the width and height to whatever you want. We have added the border property to demonstrate that the flip itself goes out of the card on hover (remove perspective if you don't want the 3D effect */
-		.flip-card {
-			background-color: transparent;
-			width: 100em;
-			height: 560px;
-			/*perspective: 1000px;  Remove this if you don't want the 3D effect */
-			/* padding-top: 35px; */
-		}
-	
-		/* This container is needed to position the front and back side */
-		.flip-card-inner {
-			position: relative;
-			width: 100%;
-			text-align: center;
-			transition: transform 0.4s;
-			transform-style: preserve-3d;
-		}
-	
-		/* Do an horizontal flip on button click */
-		.flip-it {
-			transform: rotateY(180deg);
-		}
-		
-		.lyrics {
-			width: 100em;
-			height: 560px;
-			text-align: center;
-			background-color: #151618;
-			opacity: 80%;
-			white-space-collapse: preserve;
-			word-wrap: break-word;
-			overflow-y: auto;    /* Enables vertical scrolling */
-			overflow-x: hidden; 
-			
-		}
+	.samplerr {
+	background-size: 4%;
+	padding: 16px;
+	/* background-color:rgba(34, 33, 33, 0.848) ; */
+	/* border: 0.2em #1c2023 solid; */
+	border-radius:4px;
+	border-radius: 8px;
+    border-color: rgba(0, 0, 0, 0.53);
+    border-width: 1px;
+    box-shadow: 1px 1px 20px 10px rgba(0, 0, 0, 0.76);
+
+
+	}
 	</style>
+	

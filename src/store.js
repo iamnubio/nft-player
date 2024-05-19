@@ -21,3 +21,7 @@ export const selectedInstrumental = writable();
 export const selectedTrack = writable();
 export const selectedInstrumantalImg = writable();
 export const isPlayingStore = writable(false);
+export const showPlayer = writable(false);
+export const showSamplerr = writable();
+export const currentPage = writable("");
+

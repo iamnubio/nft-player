@@ -17,24 +17,17 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
- 
 }
 
-/* :global(*) {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-:global(span),
-:global(small) {
-  color: #8c8f90;
-} */
 
 html {
    height: 100%; 
 }
 
 body {
+  background-image: url(images/background.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
   display: flex;
   flex-wrap: wrap;
   align-content: center;
@@ -44,10 +37,12 @@ body {
   font-family: sans-serif, system-ui;
   font-size: 120%;
 }
+
 #app {
   /* display: flex; */
   /* align-items: center;
   justify-content: center; */
+  color: white;
   width: 100%;
   height: 100%;
   overflow: hidden;
@@ -104,23 +99,18 @@ a:hover {
   color: #f2da53;
 }
 
-
-
 h1 {
   font-size: 3.2em;
   line-height: 1.1;
 }
 
-.audio {
-  padding: 2em;
-  z-index: 0;
+button {
+  color: rgb(170, 170, 170);
+  /* padding: 1em; */
 }
 
-
-
-button {
-  color: rgb(255, 239, 95);
-  /* padding: 1em; */
+button:hover {
+  color: #f2da53ae;
 }
 
 ::-webkit-scrollbar {

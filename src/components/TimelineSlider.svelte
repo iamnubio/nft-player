@@ -14,6 +14,7 @@
 <div class="range-slider">
     <input type="range" min={min} max={trackLoaded && duration} class="slider"
     bind:value={sliderValue} on:input={() => timeChange(sliderValue)}/>
+    
     <img src={thumbsliderImage} alt="" class="slider-thumb"
     style="left: calc({getPercentage(timeline)} - 0.5em);">
 

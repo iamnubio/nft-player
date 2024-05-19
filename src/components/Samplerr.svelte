@@ -1,10 +1,9 @@
 <script>
 import { onMount } from "svelte";
-
 import { samplerrImage, samplerrTrack } from "../store";
 import * as Tone from "tone";
 import VolumeSlider from './VolumeSlider.svelte';
-    import TimelineSlider from "./TimelineSlider.svelte";
+import TimelineSlider from "./TimelineSlider.svelte";
 
 let sampleGrid;
 let durationSlider ;
@@ -25,41 +24,30 @@ let defaultBPM = 120;
 let loopLengths = new Array(numSamples).fill(1.0); 
 let volumemuted = false;
 let volume = 0.5;
-let volumeSliderValue = 0;
+let bpmSliderValue = defaultBPM;
 let maxVolume = 100;
 let clearCanvas;
 
 let timeline;
-let duration;
+let sampleDuration;
 let trackLoaded = false;
 let sliderValue = 0;
 
-
-
-
 $: if($samplerrTrack) {
-        //samplerrTrack.set(trackUrl);
-        // samplerrImage.set(imageUrl);
-
-        // Clear Canvas here
-
-
         loadSoundAndImage($samplerrTrack, $samplerrImage);
         console.log("from:Samplerrr ", $samplerrTrack, $samplerrImage)
-        
     }
-    // $: $samplerrImage = $samplerrImage;
 
 function loadSoundAndImage(url, imageUrl) {
       player = new Tone.Player({
-        url: url,
+        url: $samplerrTrack,
         loop: false
     }).toDestination();
     loadAndDrawImage(imageUrl);
-    // console.log("loadSoundAndImage", url);
+    console.log("loadSoundAndImage", url);
     Tone.loaded().then(() => {
-        duration = player.buffer.duration;
-        baseSampleDuration = duration / numSamples;
+        sampleDuration = player.buffer.sampleDuration;
+        baseSampleDuration = sampleDuration / numSamples;
 
     });
 }
@@ -116,6 +104,7 @@ function fillGridWithImage(img) {
 }
 
 function selectSample(index) {
+    console.log()
     if (selectedSampleIndex !== -1) {
         sampleGrid.children[selectedSampleIndex].classList.remove('selected');
     }
@@ -157,23 +146,24 @@ function updateDurationDisplay(value) {
     durationDisplay = value;
     if (selectedSampleIndex !== -1) {
         playSample(selectedSampleIndex, parseFloat(value));
-        
     }
-
 }
 
 function playSample(index, sampleDuration) {
     const startTime = index * baseSampleDuration;
+    console.log(player)
     if (!player.loop) {
         player.stop();
     }
     player.loopStart = startTime;
     player.loopEnd = startTime + sampleDuration;
     player.playbackRate = bpmSlider / defaultBPM;
+    player.playbackRate = bpmSliderValue;
     player.start(Tone.now(), startTime, sampleDuration);
+    
 }
 function updateBPM(value) {
-    volumeSliderValue = value;
+    bpmSliderValue = value;
     console.log("updateBPM", value)
     if (selectedSampleIndex !== -1) {
         playSample(selectedSampleIndex, parseFloat(durationSlider));
@@ -185,7 +175,7 @@ function updateBPM(value) {
 
  function changeBPM() {
     
-    console.log("changeVolume")
+    console.log("changeBPM")
  }
 
  function format(seconds) {
@@ -197,7 +187,7 @@ function updateBPM(value) {
       return `${minutes}:${seconds}`;
   }
   function getPercentage(currentTime) {
-      const percentage = (Math.floor(currentTime) / duration) * 100 + "%";
+      const percentage = (Math.floor(currentTime) / sampleDuration) * 100 + "%";
       return percentage;
   }
   function timeChange(sliderValue) {
@@ -207,21 +197,16 @@ function updateBPM(value) {
   }
 
  onMount(() => {
-    updateBPM();
+    // updateBPM(defaultBPM);
     loadSoundAndImage($samplerrTrack, $samplerrImage);
-        // if (imageUrl = $samplerrImage) {
-        //     loadSoundAndImage(trackUrl, imageUrl);
-        //     console.log(trackUrl, "MOUNTED")
-        // } else {
-        //     console.log("Samplerr", "not mounted")
-
-        // } 
-        
+    console.log("MOUNTED: " + $samplerrTrack, $samplerrImage)
+       
      });
 
 </script>
+<div class="container max-w-md mx-auto overflow-hidden md:max-w-6xl " >
 
-<div id="sampleGrid"  bind:this={sampleGrid} class="grid"></div>
+<div id="sampleGrid"  bind:this={sampleGrid} class="grid" style="background-image: {$samplerrImage};"></div>
 <!-- <select class="dropdown" name="albums" bind:value={$randomAlbumIndex} on:change={loadAlbum}>
     {#each albums as name, albums_index}
         <option class="dropdown-content" value={albums_index}>{albums[albums_index][albums_index].Album}</option>
@@ -233,20 +218,36 @@ function updateBPM(value) {
         <option class="dropdown-content" value={index}>{tracks[index].Title}</option>
     {/each}
 </select> -->
-
  <br>
-<label for="bpmSlider">Adjust BPM: {bpmDisplay} BPM</label>
+
+
+ <div class="controls">
+<label for="bpmSlider">Adjust BPM: {bpmSliderValue} BPM</label>
+<TimelineSlider
+min={0}
+timeline = {bpmSliderValue}
+trackLoaded = {true}
+duration = {sampleDuration}         
+getPercentage = {getPercentage}
+timeChange = {updateBPM}
+sliderValue = {bpmSliderValue}
+thumbsliderImage = {$samplerrImage}
+/>
 
 <br>
-<label for="durationSlider">Adjust Sample Duration: <span id="durationDisplay">0</span> sec</label>
+<label for="durationSlider">Adjust Sample Duration: {baseSampleDuration} <span id="durationDisplay">0</span> sec</label>
  
 <br>
 <label for="loop" id="loopLengthLabel"></label>
+<div class="timeline">
+    <small class="time">{format(timeline)}</small>
+    <small class="fulltime">{format(durationDisplay)}</small>
+</div>
 <TimelineSlider
 min={0}
-{timeline}
+timeline = {durationDisplay}
 {trackLoaded}
-{duration}
+duration = {sampleDuration}
 {getPercentage}
 {timeChange}
 {sliderValue}
@@ -255,14 +256,35 @@ thumbsliderImage = {$samplerrImage}
 <br>
 <label for="loopToggle">Loop Sample:</label>
 <input type="checkbox" id="loopToggle" >
+</div>
+
+</div>
 
 <style>
+    .container {
+        /* color: black;
+    background-size: 1%; */
+    font-size: 1em;
+    }
    
     .grid {
         display: grid;
         grid-template-columns: repeat(4, 100px);
         grid-gap: 4px;
+        box-shadow:1px 1px 20px 6px rgb(27 27 27);
+
     }
+
+    .controls {
+    background-color: #111111e3;
+    border: #1c2023;
+    padding: 10px;
+    font-size: 0.65em;
+    border-radius: 8px;
+    border-color: rgba(0, 0, 0, 0.53);
+    border-width: 1px;
+    box-shadow: 1px 1px 20px 5px rgb(27 27 27);
+  }
     
     .pad {
         width: 100px;
