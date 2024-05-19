@@ -11,6 +11,7 @@ export const randomAlbumIndex = writable();
 export const randomTrackIndex = writable();
 export const samplerrImage = writable();
 export const samplerrTrack = writable();
+export const samplerrTrackURL  = writable();
 export const trackIndex = writable();
 
 

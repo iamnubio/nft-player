@@ -1,6 +1,6 @@
 <script>
 import { onMount } from "svelte";
-import { samplerrImage, samplerrTrack } from "../store";
+import { samplerrImage, samplerrTrack, samplerrTrackURL } from "../store";
 import * as Tone from "tone";
 import VolumeSlider from './VolumeSlider.svelte';
 import TimelineSlider from "./TimelineSlider.svelte";
@@ -19,7 +19,7 @@ let imageUrl = $samplerrImage;
 
 let player;
 let selectedSampleIndex = -1;
-let baseSampleDuration;
+let baseSampleDuration = 0;
 let defaultBPM = 120;
 let loopLengths = new Array(numSamples).fill(1.0); 
 let volumemuted = false;
@@ -35,19 +35,20 @@ let sliderValue = 0;
 
 $: if($samplerrTrack) {
         loadSoundAndImage($samplerrTrack, $samplerrImage);
-        console.log("from:Samplerrr ", $samplerrTrack, $samplerrImage)
+        console.log("from:Samplerrr ", $samplerrTrackURL, $samplerrImage)
     }
 
 function loadSoundAndImage(url, imageUrl) {
       player = new Tone.Player({
-        url: $samplerrTrack,
+        url: $samplerrTrackURL,
         loop: false
     }).toDestination();
     loadAndDrawImage(imageUrl);
     console.log("loadSoundAndImage", url);
     Tone.loaded().then(() => {
-        sampleDuration = player.buffer.sampleDuration;
-        baseSampleDuration = sampleDuration / numSamples;
+        const duration = player.buffer.duration;
+        console.log("Duration", duration)
+        baseSampleDuration = duration / numSamples;
 
     });
 }
@@ -104,9 +105,10 @@ function fillGridWithImage(img) {
 }
 
 function selectSample(index) {
-    console.log()
+   
     if (selectedSampleIndex !== -1) {
         sampleGrid.children[selectedSampleIndex].classList.remove('selected');
+        console.log("sampleGrid ", sampleGrid)
     }
     selectedSampleIndex = index;
     loopLengthSlider = loopLengths[index];
@@ -114,9 +116,9 @@ function selectSample(index) {
     sampleGrid.children[index].classList.add('selected');
     durationSlider = baseSampleDuration;
     updateDurationDisplay(baseSampleDuration);
-    player.loop = false; // Reset looping whenever a new sample is selected
+    player.loop = true; // Reset looping whenever a new sample is selected
     loopToggle = false;
-    console.log("selectSample", )
+    console.log("selectSample", selectedSampleIndex )
 }
 function adjustLoopLength(value) {
     if (selectedSampleIndex !== -1) {
@@ -151,16 +153,13 @@ function updateDurationDisplay(value) {
 
 function playSample(index, sampleDuration) {
     const startTime = index * baseSampleDuration;
-    console.log(player)
     if (!player.loop) {
         player.stop();
     }
     player.loopStart = startTime;
     player.loopEnd = startTime + sampleDuration;
-    player.playbackRate = bpmSlider / defaultBPM;
-    player.playbackRate = bpmSliderValue;
+    player.playbackRate = bpmSliderValue / defaultBPM;
     player.start(Tone.now(), startTime, sampleDuration);
-    
 }
 function updateBPM(value) {
     bpmSliderValue = value;
@@ -219,7 +218,7 @@ function updateBPM(value) {
     {/each}
 </select> -->
  <br>
-
+<p>{$samplerrTrack}</p>
 
  <div class="controls">
 <label for="bpmSlider">Adjust BPM: {bpmSliderValue} BPM</label>
@@ -235,8 +234,7 @@ thumbsliderImage = {$samplerrImage}
 />
 
 <br>
-<label for="durationSlider">Adjust Sample Duration: {baseSampleDuration} <span id="durationDisplay">0</span> sec</label>
- 
+<label for="durationSlider">Adjust Sample Duration: {durationDisplay} <span id="durationDisplay">0</span> sec</label> 
 <br>
 <label for="loop" id="loopLengthLabel"></label>
 <div class="timeline">
