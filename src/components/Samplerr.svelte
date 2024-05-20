@@ -14,7 +14,7 @@ let bpmDisplay;
 let loopLengthSlider;
 let loopLengthLabel;
 const numSamples = 16;
-let trackUrl = $samplerrTrack;
+let trackUrl = $samplerrTrackURL;
 let imageUrl = $samplerrImage; 
 
 let player;
@@ -34,21 +34,21 @@ let trackLoaded = false;
 let sliderValue = 0;
 
 $: if($samplerrTrack) {
-        loadSoundAndImage($samplerrTrack, $samplerrImage);
+        // loadSoundAndImage($samplerrTrack, $samplerrImage);
         console.log("from:Samplerrr ", $samplerrTrackURL, $samplerrImage)
     }
 
 function loadSoundAndImage(url, imageUrl) {
       player = new Tone.Player({
-        url: $samplerrTrackURL,
+        url: url,
         loop: false
     }).toDestination();
     loadAndDrawImage(imageUrl);
-    console.log("loadSoundAndImage", url);
+    console.log("loadSoundAndImage", trackUrl, "Tone.loaded: ", player.loaded);
     Tone.loaded().then(() => {
-        const duration = player.buffer.duration;
-        console.log("Duration", duration)
-        baseSampleDuration = duration / numSamples;
+         console.log("LOADED");
+        let sampleDuration = player.buffer.duration;
+        baseSampleDuration = sampleDuration / numSamples;
 
     });
 }
@@ -61,8 +61,6 @@ function loadAndDrawImage(imageUrl) {
 }
 
 function fillGridWithImage(img) {
-    document.getElementById("sampleGrid").innerHTML = "";
-
     const numCols = 4;
     const numRows = 4;
     const canvasWidth = 100; // Match the CSS size
@@ -100,6 +98,7 @@ function fillGridWithImage(img) {
         ctx.drawImage(img, sx + (col * sWidth / numCols), sy + (row * sHeight / numRows), sWidth / numCols, sHeight / numRows, 0, 0, canvasWidth, canvasHeight);
         sampleGrid.appendChild(canvas);
         canvas.addEventListener('click', () => selectSample(i));
+        
 
     }
 }
@@ -108,17 +107,20 @@ function selectSample(index) {
    
     if (selectedSampleIndex !== -1) {
         sampleGrid.children[selectedSampleIndex].classList.remove('selected');
-        console.log("sampleGrid ", sampleGrid)
+        console.log("sampleGrid ", sampleGrid )
     }
+    console.log("player ", player )
+ 
     selectedSampleIndex = index;
     loopLengthSlider = loopLengths[index];
     updateLoopLengthDisplay(loopLengths[index]);
     sampleGrid.children[index].classList.add('selected');
     durationSlider = baseSampleDuration;
+    console.log("im'here", "durationSlider: ", durationSlider)
+    console.log("im'here", "baseSampleDuration: ", baseSampleDuration)
     updateDurationDisplay(baseSampleDuration);
     player.loop = true; // Reset looping whenever a new sample is selected
     loopToggle = false;
-    console.log("selectSample", selectedSampleIndex )
 }
 function adjustLoopLength(value) {
     if (selectedSampleIndex !== -1) {
@@ -148,6 +150,7 @@ function updateDurationDisplay(value) {
     durationDisplay = value;
     if (selectedSampleIndex !== -1) {
         playSample(selectedSampleIndex, parseFloat(value));
+        console.log("updateDurationDisplay" ,durationDisplay)
     }
 }
 
@@ -172,9 +175,9 @@ function updateBPM(value) {
     console.log("changeVolume")
  }
 
- function changeBPM() {
-    
-    console.log("changeBPM")
+ function changeBPM(value) {
+    bpmSliderValue = value;
+    console.log("bpmSliderValue: ", bpmSliderValue)
  }
 
  function format(seconds) {
@@ -196,9 +199,8 @@ function updateBPM(value) {
   }
 
  onMount(() => {
-    // updateBPM(defaultBPM);
-    loadSoundAndImage($samplerrTrack, $samplerrImage);
-    console.log("MOUNTED: " + $samplerrTrack, $samplerrImage)
+    
+    loadSoundAndImage(trackUrl, $samplerrImage);
        
      });
 
@@ -206,18 +208,7 @@ function updateBPM(value) {
 <div class="container max-w-md mx-auto overflow-hidden md:max-w-6xl " >
 
 <div id="sampleGrid"  bind:this={sampleGrid} class="grid" style="background-image: {$samplerrImage};"></div>
-<!-- <select class="dropdown" name="albums" bind:value={$randomAlbumIndex} on:change={loadAlbum}>
-    {#each albums as name, albums_index}
-        <option class="dropdown-content" value={albums_index}>{albums[albums_index][albums_index].Album}</option>
-    {/each}
-</select>
-
-<select class="dropdown" name="tracks" bind:value={$randomTrackIndex} on:change={loadTrack}>
-    {#each tracks as track, index}
-        <option class="dropdown-content" value={index}>{tracks[index].Title}</option>
-    {/each}
-</select> -->
- <br>
+<br>
 <p>{$samplerrTrack}</p>
 
  <div class="controls">
@@ -227,7 +218,7 @@ min={0}
 timeline = {bpmSliderValue}
 trackLoaded = {true}
 duration = {sampleDuration}         
-getPercentage = {getPercentage}
+getPercentage = {changeBPM}
 timeChange = {updateBPM}
 sliderValue = {bpmSliderValue}
 thumbsliderImage = {$samplerrImage}
@@ -243,8 +234,8 @@ thumbsliderImage = {$samplerrImage}
 </div>
 <TimelineSlider
 min={0}
-timeline = {durationDisplay}
-{trackLoaded}
+timeline = {sampleDuration}
+trackLoaded = {true}
 duration = {sampleDuration}
 {getPercentage}
 {timeChange}
@@ -299,9 +290,7 @@ thumbsliderImage = {$samplerrImage}
     .pad:active {
         background-color: #087f23;
     }
-    .urlInput {
-        width:400px;
-    }
+    
     /* canvas {
         width: 50px;
         height: 50px;

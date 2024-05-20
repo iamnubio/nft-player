@@ -6,6 +6,7 @@
 	import { WalletSolid, UserCircleSolid, GridOutline, ListMusicSolid } from 'flowbite-svelte-icons';
 	import { showPlayer, showSamplerr, currentPage, samplerrTrack, samplerrImage } from "./store";
 	import { onMount } from "svelte";
+    import TonePlayer from "./components/TonePlayer.svelte";
 	
 	let pages = [
 	  {index: 0, name: "Player", href: './components/Player.svelte'},
@@ -49,7 +50,8 @@
 	<main> 
 	   <div class="appContent " > 
 		{#if $showPlayer} 
-		<div class="grid grid-cols-1 "> 			
+		<div class="grid grid-cols-1 "> 
+			<TonePlayer />			
 		<Player/> 
 	  </div>
 		{:else if $showSamplerr}	
