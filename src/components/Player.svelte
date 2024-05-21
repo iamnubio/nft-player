@@ -42,7 +42,7 @@
 
         currentAlbum.set(tracks[$randomAlbumIndex].Album);
         currentTrack.set(tracks[$randomTrackIndex].Filename);
-        samplerrTrack.set(tracks[$randomTrackIndex].Filename);
+        samplerrTrack.set(tracks[$randomTrackIndex].Title);
 
         trackindex = $randomTrackIndex
         // console.log("tracks.length", tracks.length )
@@ -75,7 +75,7 @@
 
     function loadTrack() { 
         
-        timeline = 0;
+        // timeline = 0;
         artists = tracks[trackindex].Artist;
         duration = tracks[trackindex].Length;
         let imgURL = "assets/" + albumname[trackindex].Album + "/" + `${tracks[trackindex].Image}`;
@@ -159,17 +159,17 @@
    }
    export function nextTrack() { 
  
-    //    if (trackindex < tracks.length) {
+       if (trackindex < tracks.length) {
         
-    //        trackindex++; 
-    //        console.log("$randomTrackIndex", $randomTrackIndex, "trackindex", trackindex) 
-    //    } else {
-    //        trackindex = 0;
-    //    }
-    //    trackPlaying = true;
+           trackindex++; 
+           console.log("$randomTrackIndex", $randomTrackIndex, "trackindex", trackindex) 
+       } else {
+           trackindex = 0;
+       }
+       trackPlaying = true;
 
-    //    loadTrack();
-    //    switchTrack();
+       loadTrack();
+       switchTrack();
    }
    function muteUnmute() {
         if (volumemuted === true) {
@@ -218,7 +218,7 @@
         {/each}
         </div>
 
-    <select class="dropdown" name="albums" bind:value={$randomAlbumIndex} on:change={loadAlbum}>
+    <select class="dropdown" name="albums" bind:value={$randomAlbumIndex} on:change={loadTrack}>
         {#each albums as name, albums_index}
             <option class="dropdown-content" value={albums_index}>{albums[albums_index][albums_index].Album}</option>
         {/each}

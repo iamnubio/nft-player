@@ -51,8 +51,7 @@
 	   <div class="appContent " > 
 		{#if $showPlayer} 
 		<div class="grid grid-cols-1 "> 
-			<TonePlayer />			
-		<Player/> 
+ 		<Player/> 
 	  </div>
 		{:else if $showSamplerr}	
 		<div class="samplerr" >			
