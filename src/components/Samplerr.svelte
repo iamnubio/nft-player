@@ -8,11 +8,11 @@ import TimelineSlider from "./TimelineSlider.svelte";
 let sampleGrid;
 let durationSlider ;
 let durationDisplay;
-let loopToggle;
+let loopToggle = false;
 let bpmSlider;
 let bpmDisplay;
 let loopLengthSlider;
-let loopLengthLabel;
+let loopLengthValue;
 const numSamples = 16;
 let trackUrl = $samplerrTrackURL;
 let imageUrl = $samplerrImage; 
@@ -29,7 +29,7 @@ let maxVolume = 100;
 let clearCanvas;
 
 let timeline;
-let startTime;
+let startTime = 0;
 let sampleDuration;
 let trackLoaded = false;
 let sliderValue = 0;
@@ -38,7 +38,7 @@ let sliderValue = 0;
 
 $: if($samplerrTrack) {
         // loadSoundAndImage($samplerrTrack, $samplerrImage);
-        console.log("from:Samplerrr ", $samplerrTrackURL, $samplerrImage)
+        console.log("from:Samplerrr ", trackUrl, imageUrl)
     }
 
 function loadSoundAndImage(url, imageUrl) {
@@ -113,6 +113,7 @@ function selectSample(index) {
    
     if (selectedSampleIndex !== -1) {
         sampleGrid.children[selectedSampleIndex].classList.remove('selected');
+      
     }
      selectedSampleIndex = index;
     loopLengthSlider = loopLengths[index];
@@ -120,8 +121,9 @@ function selectSample(index) {
     sampleGrid.children[index].classList.add('selected');
     durationSlider = baseSampleDuration;
     updateDurationDisplay(baseSampleDuration);
-    player.loop = true; // Reset looping whenever a new sample is selected
+    player.loop = false; // Reset looping whenever a new sample is selected
     loopToggle = false;
+    console.log("player.loop", player.loop,"loopToggle", loopToggle)
 }
 function adjustLoopLength(value) {
     if (selectedSampleIndex !== -1) {
@@ -131,7 +133,7 @@ function adjustLoopLength(value) {
     }
 }
 function updateLoopLengthDisplay(value) {
-    loopLengthLabel = value;
+    loopLengthValue = value;
     sessionStorage.setItem('loopLengths', JSON.stringify(loopLengths));
 }
 
@@ -202,63 +204,66 @@ function updateBPM(value) {
 
  onMount(() => {
     
-    loadSoundAndImage(trackUrl, $samplerrImage);
+    loadSoundAndImage(trackUrl, imageUrl);
        
      });
 
 </script>
 <div class="container max-w-md mx-auto overflow-hidden md:max-w-6xl " >
 
-<div id="sampleGrid"  bind:this={sampleGrid} class="grid" style="background-image: {$samplerrImage};"></div>
+<div id="sampleGrid"  bind:this={sampleGrid} class="grid" style="background-image: {imageUrl};"></div>
 
 <p class="text-sm font-bold text-center font-mono p-2">{$samplerrTrack}</p>
 
+{#if trackLoaded}
+<div class="controls">
+    <label for="bpmSlider">Adjust BPM: {bpmSliderValue} BPM</label>
+    <TimelineSlider
+    min={60}
+    duration = {180}
+    timeline = {bpmSliderValue}
+    {trackLoaded}
+    getPercentage = {changeBPM}
+    timeChange = {updateBPM}
+    sliderValue = {bpmSliderValue}
+    thumbsliderImage = {imageUrl}
+    />
+    
+    <label for="durationSlider">Adjust Sample Duration: {durationDisplay} <span id="durationDisplay"></span> sec</label> 
+    <TimelineSlider
+    min={0}
+    duration = {sampleDuration}
+    timeline = {durationDisplay}
+    {trackLoaded}
+    getPercentage = {getPercentage}
+    timeChange =  {updateDurationDisplay}
+    sliderValue =  {durationSlider}
+    thumbsliderImage = {imageUrl}
+    />
+    <label for="loop" id="loopLengthValue"></label>
+    <div class="loop">
+        <small class="time">{format(startTime)}</small>
+        <small class="fulltime">{format(loopLengthSlider)}</small>
+    </div>
+    <TimelineSlider
+    min={0}
+    duration = {loopLengthSlider}
+    timeline = {durationDisplay}
+    {trackLoaded}
+    getPercentage = {adjustLoopLength}
+    timeChange =  {adjustLoopLength}
+    sliderValue =  {loopLengthSlider}
+    thumbsliderImage = {imageUrl}
+    />
+    <br>
+    <label for="loopToggle">Loop Sample:</label>
+    <input type="checkbox" id="loopToggle"  bind:checked={loopToggle} >
+    </div>
 
+    {:else}
+    <p class="text-sm font-bold text-center font-mono p-2">...Loading</p>
+{/if}
 
- <div class="controls">
-<label for="bpmSlider">Adjust BPM: {bpmSliderValue} BPM</label>
-<TimelineSlider
-min={60}
-duration = {180}
-timeline = {bpmSliderValue}
-trackLoaded = {true}
-getPercentage = {changeBPM}
-timeChange = {updateBPM}
-sliderValue = {bpmSliderValue}
-thumbsliderImage = {$samplerrImage}
-/>
-
-<br>
-<label for="durationSlider">Adjust Sample Duration: {durationDisplay} <span id="durationDisplay">0</span> sec</label> 
-<TimelineSlider
-min={0}
-duration = {sampleDuration}
-timeline = {durationDisplay}
-trackLoaded = {true}
-getPercentage = {adjustLoopLength}
-timeChange =  {updateDurationDisplay}
-sliderValue =  {durationSlider}
-thumbsliderImage = {$samplerrImage}
-/>
-<label for="loop" id="loopLengthLabel"></label>
-<div class="loop">
-    <small class="time">{format(startTime)}</small>
-    <small class="fulltime">{format(durationDisplay)}</small>
-</div>
-<TimelineSlider
-min={0}
-duration = {sampleDuration}
-timeline = {durationDisplay}
-trackLoaded = {true}
-getPercentage = {adjustLoopLength}
-timeChange =  {adjustLoopLength}
-sliderValue =  {loopLengthSlider}
-thumbsliderImage = {$samplerrImage}
-/>
-<br>
-<label for="loopToggle">Loop Sample:</label>
-<input type="checkbox" id="loopToggle"  on:change={toggleLoop} >
-</div>
 
 </div>
 
