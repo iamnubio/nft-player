@@ -8,11 +8,11 @@
     import TimelineSlider from "./TimelineSlider.svelte";
     import VolumeSlider from "./VolumeSlider.svelte";
     import videoPlayer from "../components/VideoPlayer.svelte";
-    import album1 from "../lib/Dragon Intro Money Ras Kane.json";
-    import album2 from "../lib/Kane Ras Sand.json";
-    import album3 from "../lib/Money Numb Kane.json";
-    import album4 from "../lib/Money Ras Numb.json";
-    import album5 from "../lib/Sand Bitoshi Numb.json";
+    import album1 from "../lib/Dragon_Intro_Money_Ras_Kane.json";
+    import album2 from "../lib/Kane_Ras_Sand.json";
+    import album3 from "../lib/Money_Numb_Kane.json";
+    import album4 from "../lib/Money_Ras_Numb.json";
+    import album5 from "../lib/Sand_Bitoshi_Numb.json";
     import album6 from "../lib/Sand Bitoshi Ras.json";
     import "@fontsource/material-symbols-outlined";
     import { Card, Button, Toggle } from "flowbite-svelte";
