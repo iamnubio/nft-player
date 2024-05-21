@@ -34,6 +34,8 @@ let sampleDuration;
 let trackLoaded = false;
 let sliderValue = 0;
 
+
+
 $: if($samplerrTrack) {
         // loadSoundAndImage($samplerrTrack, $samplerrImage);
         console.log("from:Samplerrr ", $samplerrTrackURL, $samplerrImage)
@@ -45,13 +47,16 @@ function loadSoundAndImage(url, imageUrl) {
         loop: false
     }).toDestination();
     loadAndDrawImage(imageUrl);
-    console.log("loadSoundAndImage", trackUrl, "Tone.loaded: ", player.loaded);
+    
     Tone.loaded().then(() => {
          console.log("LOADED");
         let sampleDuration = player.buffer.duration;
         baseSampleDuration = sampleDuration / numSamples;
+        trackLoaded =  player.loaded;
+        console.log("loadSoundAndImage", trackUrl, "Tone.loaded: ", trackLoaded);
 
     });
+    
 }
 function loadAndDrawImage(imageUrl) {
     const img = new Image();
@@ -207,6 +212,8 @@ function updateBPM(value) {
 <div id="sampleGrid"  bind:this={sampleGrid} class="grid" style="background-image: {$samplerrImage};"></div>
 
 <p class="text-sm font-bold text-center font-mono p-2">{$samplerrTrack}</p>
+
+
 
  <div class="controls">
 <label for="bpmSlider">Adjust BPM: {bpmSliderValue} BPM</label>
