@@ -13,7 +13,7 @@
     import album3 from "../lib/Money_Numb_Kane.json";
     import album4 from "../lib/Money_Ras_Numb.json";
     import album5 from "../lib/Sand_Bitoshi_Numb.json";
-    import album6 from "../lib/Sand Bitoshi Ras.json";
+    import album6 from "../lib/Sand_Bitoshi_Ras.json";
     import "@fontsource/material-symbols-outlined";
     import { Card, Button, Toggle } from "flowbite-svelte";
     import { ArrowRightOutline } from "flowbite-svelte-icons";
