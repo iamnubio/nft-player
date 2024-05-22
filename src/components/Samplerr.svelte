@@ -1,317 +1,296 @@
 <script>
-import { onMount } from "svelte";
-import { samplerrImage, samplerrTrack, samplerrTrackURL } from "../store";
-import * as Tone from "tone";
-import VolumeSlider from './VolumeSlider.svelte';
-import TimelineSlider from "./TimelineSlider.svelte";
-
-let sampleGrid;
-let durationSlider ;
-let durationDisplay;
-let loopToggle = false;
-let bpmSlider;
-let bpmDisplay;
-let loopLengthSlider;
-let loopLengthValue;
-const numSamples = 16;
-let trackUrl = $samplerrTrackURL;
-let imageUrl = $samplerrImage; 
-
-let player;
-let selectedSampleIndex = -1;
-let baseSampleDuration = 0;
-let defaultBPM = 120;
-let loopLengths = new Array(numSamples).fill(1.0); 
-let volumemuted = false;
-let volume = 0.5;
-let bpmSliderValue = defaultBPM;
-let maxVolume = 100;
-let clearCanvas;
-
-let timeline;
-let startTime = 0;
-let sampleDuration;
-let trackLoaded = false;
-let sliderValue = 0;
-
-
-
-$: if($samplerrTrack) {
-        // loadSoundAndImage($samplerrTrack, $samplerrImage);
-        console.log("from:Samplerrr ", trackUrl, imageUrl)
-    }
-
-function loadSoundAndImage(url, imageUrl) {
-      player = new Tone.Player({
-        url: url,
-        loop: false
-    }).toDestination();
-    loadAndDrawImage(imageUrl);
+    import { onMount } from "svelte";
+    import { samplerrImage, samplerrTrack, samplerrTrackURL } from "../store";
+    import * as Tone from "tone";
+    import VolumeSlider from './VolumeSlider.svelte';
+    import TimelineSlider from "./TimelineSlider.svelte";
+    import BpmSlider from "./BpmSlider.svelte";
     
-    Tone.loaded().then(() => {
-         console.log("LOADED");
-        let sampleDuration = player.buffer.duration;
-        baseSampleDuration = sampleDuration / numSamples;
-        trackLoaded =  player.loaded;
-        console.log("loadSoundAndImage", trackUrl, "Tone.loaded: ", trackLoaded);
-
-    });
+    let sampleGrid;
+    let durationSlider ;
+    let durationDisplay;
+    let bpmSlider;
+    let bpmDisplay;
+    let loopLengthSlider;
+    let loopLengthValue;
+    const numSamples = 16;
+    let trackUrl = $samplerrTrackURL;
+    let imageUrl = $samplerrImage; 
     
-}
-function loadAndDrawImage(imageUrl) {
-    const img = new Image();
-    img.src = imageUrl;    
-    img.onload = function() {
-        fillGridWithImage(img);
-    };
-}
+    let player;
+    let selectedSampleIndex = -1;
+    let baseSampleDuration = 0;
+    let defaultBPM = 120;
+    let loopStart;
+    let loopEnd;
+    let loopLengths = new Array(numSamples).fill(1.0); 
+    let volumemuted = false;
+    let volume = 0.5;
+    let bpmSliderValue = defaultBPM;
+    let maxVolume = 100;
+    let clearCanvas;
+    
+    let timeline;
+    let startTime = 0;
+    let sampleDuration;
+    let trackLoaded = false;
+    let sliderValue = 0;
+    
+    
+    
+    $: if($samplerrTrack) {
+            console.log("from:Samplerrr ", trackUrl, imageUrl)
+        }
+    
+    function loadSoundAndImage(url, imageUrl) {
+          player = new Tone.Player({
+            url: url,
+            loop: true
+        }).toDestination();
+        player.autostart = false;
+        loadAndDrawImage(imageUrl);
+        Tone.loaded().then(() => {
+            sampleDuration = player.buffer.duration;
+            baseSampleDuration = sampleDuration / numSamples;
+            trackLoaded =  player.loaded;
+            console.log("LOADED");
 
-function fillGridWithImage(img) {
-    const numCols = 4;
-    const numRows = 4;
-    const canvasWidth = 100; // Match the CSS size
-    const canvasHeight = 100; // Match the CSS size
-    const imageAspectRatio = img.width / img.height;
-    const gridAspectRatio = numCols * canvasWidth / (numRows * canvasHeight);
-    let sx, sy, sWidth, sHeight;
-
-    if (imageAspectRatio > gridAspectRatio) {
-        // Image is wider than the grid
-        sHeight = img.height;
-        sWidth = img.height * gridAspectRatio;
-        sx = (img.width - sWidth) / 2;
-        sy = 0;
-    } else {
-        // Image is taller than the grid
-        sWidth = img.width;
-        sHeight = img.width / gridAspectRatio;
-        sx = 0;
-        sy = (img.height - sHeight) / 2;
-    }
-
-    for (let i = 0; i < numCols * numRows; i++) {
-        const canvas = document.createElement('canvas');
-        canvas.width = canvasWidth;
-        canvas.height = canvasHeight;
-        canvas.id = i.toString();
-        canvas.className = "pad";
-        const ctx = canvas.getContext('2d');
-        const col = i % numCols;
-        const row = Math.floor(i / numCols);
-        const dx = col * canvasWidth;
-        const dy = row * canvasHeight;
-
-        ctx.drawImage(img, sx + (col * sWidth / numCols), sy + (row * sHeight / numRows), sWidth / numCols, sHeight / numRows, 0, 0, canvasWidth, canvasHeight);
-        sampleGrid.appendChild(canvas);
-        canvas.addEventListener('click', () => selectSample(i));
+        });
         
-
     }
-}
-
-function selectSample(index) {
-   
-    if (selectedSampleIndex !== -1) {
-        sampleGrid.children[selectedSampleIndex].classList.remove('selected');
-      
+    function loadAndDrawImage(imageUrl) {
+        const img = new Image();
+        img.src = imageUrl;    
+        img.onload = function() {
+            fillGridWithImage(img);
+        };
     }
-     selectedSampleIndex = index;
-    loopLengthSlider = loopLengths[index];
-    updateLoopLengthDisplay(loopLengths[index]);
-    sampleGrid.children[index].classList.add('selected');
-    durationSlider = baseSampleDuration;
-    updateDurationDisplay(baseSampleDuration);
-    player.loop = false; // Reset looping whenever a new sample is selected
-    loopToggle = false;
-    console.log("player.loop", player.loop,"loopToggle", loopToggle)
-}
-function adjustLoopLength(value) {
-    if (selectedSampleIndex !== -1) {
-        loopLengths[selectedSampleIndex] = parseFloat(value);
-        updateLoopLengthDisplay(value);
-        console.log("adjustLoopLength", value)
-    }
-}
-function updateLoopLengthDisplay(value) {
-    loopLengthValue = value;
-    sessionStorage.setItem('loopLengths', JSON.stringify(loopLengths));
-}
-
-function loadSessionData() {
-    const storedLengths = JSON.parse(sessionStorage.getItem('loopLengths'));
-    if (storedLengths) {
-        loopLengths = storedLengths;
-    }
-}
-
-function toggleLoop(shouldLoop) {
-    if (selectedSampleIndex !== -1) {
-        player.loop = shouldLoop;
-    }
-}
-
-function updateDurationDisplay(value) {
-    durationDisplay = value;
-    if (selectedSampleIndex !== -1) {
-        playSample(selectedSampleIndex, parseFloat(value));
-        console.log("updateDurationDisplay" ,durationDisplay)
-    }
-}
-
-function playSample(index, sampleDuration) {
-    startTime = index * baseSampleDuration;
-    if (!player.loop) {
-        player.stop();
-    }
-    player.loopStart = startTime;
-    player.loopEnd = startTime + sampleDuration;
-    player.playbackRate = bpmSliderValue / defaultBPM;
-    player.start(Tone.now(), startTime, sampleDuration);
-}
-function updateBPM(value) {
-    bpmSliderValue = value;
-    console.log("updateBPM", value)
-    if (selectedSampleIndex !== -1) {
-        playSample(selectedSampleIndex, parseFloat(durationSlider));
-    }
-}
- function changeVolume() {
-    console.log("changeVolume")
- }
-
- function changeBPM(value) {
-    bpmSliderValue = value;
-    console.log("bpmSliderValue: ", bpmSliderValue)
- }
-
- function format(seconds) {
-      const minutes = Math.floor(seconds / 60);
-      seconds = Math.floor(seconds % 60);
-      if (seconds < 10) {
-          seconds = "0" + seconds;
-      }
-      return `${minutes}:${seconds}`;
-  }
-  function getPercentage(currentTime) {
-      const percentage = (Math.floor(currentTime) / sampleDuration) * 100 + "%";
-      return percentage;
-  }
-  function timeChange(sliderValue) {
-      timeline = sliderValue;
-    //   $currentAudioTime = timeline
-
-  }
-
- onMount(() => {
+    function fillGridWithImage(img) {
+        const numCols = 4;
+        const numRows = 4;
+        const canvasWidth = 100; // Match the CSS size
+        const canvasHeight = 100; // Match the CSS size
+        const imageAspectRatio = img.width / img.height;
+        const gridAspectRatio = numCols * canvasWidth / (numRows * canvasHeight);
+        let sx, sy, sWidth, sHeight;
     
-    loadSoundAndImage(trackUrl, imageUrl);
+        if (imageAspectRatio > gridAspectRatio) {
+            // Image is wider than the grid
+            sHeight = img.height;
+            sWidth = img.height * gridAspectRatio;
+            sx = (img.width - sWidth) / 2;
+            sy = 0;
+        } else {
+            // Image is taller than the grid
+            sWidth = img.width;
+            sHeight = img.width / gridAspectRatio;
+            sx = 0;
+            sy = (img.height - sHeight) / 2;
+        }
+    
+        for (let i = 0; i < numCols * numRows; i++) {
+            const canvas = document.createElement('canvas');
+            canvas.width = canvasWidth;
+            canvas.height = canvasHeight;
+            canvas.id = i.toString();
+            canvas.className = "pad";
+            const ctx = canvas.getContext('2d');
+            const col = i % numCols;
+            const row = Math.floor(i / numCols);
+            const dx = col * canvasWidth;
+            const dy = row * canvasHeight;
+    
+            ctx.drawImage(img, sx + (col * sWidth / numCols), sy + (row * sHeight / numRows), sWidth / numCols, sHeight / numRows, 0, 0, canvasWidth, canvasHeight);
+            sampleGrid.appendChild(canvas);
+            canvas.addEventListener('click', () => selectSample(i));
+            
+        }
+    }
+    function selectSample(index) {
        
-     });
-
-</script>
-<div class="container max-w-md mx-auto overflow-hidden md:max-w-6xl " >
-
-<div id="sampleGrid"  bind:this={sampleGrid} class="grid" style="background-image: {imageUrl};"></div>
-
-<p class="text-sm font-bold text-center font-mono p-2">{$samplerrTrack}</p>
-
-{#if trackLoaded}
-<div class="controls">
-    <label for="bpmSlider">Adjust BPM: {bpmSliderValue} BPM</label>
-    <TimelineSlider
-    min={60}
-    duration = {180}
-    timeline = {bpmSliderValue}
-    {trackLoaded}
-    getPercentage = {changeBPM}
-    timeChange = {updateBPM}
-    sliderValue = {bpmSliderValue}
-    thumbsliderImage = {imageUrl}
-    />
+        if (selectedSampleIndex !== -1) {
+            sampleGrid.children[selectedSampleIndex].classList.remove('selected');
+          
+        }
+        selectedSampleIndex = index;
+        loopLengthSlider = loopLengths[index];
+        updateLoopLengthDisplay(loopLengths[index]);
+        sampleGrid.children[index].classList.add('selected');
+        durationSlider = baseSampleDuration;
+        updateDurationDisplay(baseSampleDuration);
+        player.loop = true; // Reset looping whenever a new sample is selected
+        console.log("player.loop", player.loop)
+    }
+    function adjustLoopLength(value) {
+        loopLengthValue = value;
+        if (selectedSampleIndex !== -1) {
+            loopLengths[selectedSampleIndex] = parseFloat(value);
+            updateLoopLengthDisplay(value);
+            console.log("adjustLoopLength", value)
+        }
+    }
+    function updateLoopLengthDisplay(value) {
+        loopLengthValue = value;
+         sessionStorage.setItem('loopLengths', JSON.stringify(loopLengths));
+    }
+    function loadSessionData() {
+        const storedLengths = JSON.parse(sessionStorage.getItem('loopLengths'));
+        if (storedLengths) {
+            loopLengths = storedLengths;
+        }
+    }
+    function toggleLoop() {
+        if (selectedSampleIndex !== -1) {
+            player.loop = true;
+        }
+    }
+    function updateDurationDisplay(value) {
+        durationDisplay = value;
+        if (selectedSampleIndex !== -1) {
+            playSample(selectedSampleIndex, parseFloat(value));
+            console.log("updateDurationDisplay" ,durationDisplay)
+        }
+    }
+    function playSample(index, sampleDuration) {
+        startTime = index * baseSampleDuration;
+        if (!player.loop) {
+            player.stop();
+        }
+        player.loopStart = startTime;
+        player.loopEnd = startTime + sampleDuration;
+        player.playbackRate = bpmSliderValue / defaultBPM;
+        player.start(Tone.now(), startTime, sampleDuration);
+     }
+    function updateBPM(value) {
+        bpmSliderValue = value;
+        console.log("updateBPM", value)
+        if (selectedSampleIndex !== -1) {
+            playSample(selectedSampleIndex, parseFloat(durationSlider));
+        }
+    }
+     function changeVolume() {
+        console.log("changeVolume")
+    }
+     function format(seconds) {
+          const minutes = Math.floor(seconds / 60);
+          seconds = Math.floor(seconds % 60);
+          if (seconds < 10) {
+              seconds = "0" + seconds;
+          }
+          return `${minutes}:${seconds}`;
+    }
+      function getPercentage(currentTime) {
+          const percentage = (Math.floor(currentTime) / sampleDuration) * 100 + "%";
+          return percentage;
+    }
+      function timeChange(sliderValue) {
+          timeline = sliderValue;
     
-    <label for="durationSlider">Adjust Sample Duration: {durationDisplay} <span id="durationDisplay"></span> sec</label> 
-    <TimelineSlider
-    min={0}
-    duration = {sampleDuration}
-    timeline = {durationDisplay}
-    {trackLoaded}
-    getPercentage = {getPercentage}
-    timeChange =  {updateDurationDisplay}
-    sliderValue =  {durationSlider}
-    thumbsliderImage = {imageUrl}
-    />
-    <label for="loop" id="loopLengthValue"></label>
-    <div class="loop">
-        <small class="time">{format(startTime)}</small>
-        <small class="fulltime">{format(loopLengthSlider)}</small>
+    }
+    
+     onMount(() => {
+        loadSessionData();
+        loadSoundAndImage(trackUrl, imageUrl);
+           
+         });
+    
+    </script>
+    <div class="container max-w-md mx-auto overflow-hidden md:max-w-6xl " >
+    <div id="sampleGrid"  bind:this={sampleGrid} class="grid" style="background-image: {imageUrl};"></div>
+    <p class="text-sm font-bold text-center font-mono p-2">{$samplerrTrack}</p>
+    
+    {#if trackLoaded}
+    <div class="controls">
+        <label for="bpmSlider">Adjust BPM: {bpmSliderValue} BPM</label>
+        <div class="bpmSlider">
+            <!-- <small class="time">{defaultBPM}</small>
+            <small class="fulltime">{bpmSliderValue}</small> -->
+        </div>
+        <TimelineSlider
+        min={60}
+        duration = {180}
+        timeline = {bpmSliderValue}
+        {trackLoaded}
+        {getPercentage} 
+        timeChange = {updateBPM}
+        sliderValue = {bpmSliderValue}
+        thumbsliderImage = {imageUrl}
+        />
+        <br>
+        <label for="durationSlider">Adjust Sample Duration: {durationDisplay} <span id="durationDisplay"></span> sec</label> 
+        <div class="durationSlider">
+            <!-- <small class="time">{format(startTime)}</small>
+            <small class="fulltime">{format(durationDisplay)}</small> -->
+        </div>
+        <br>
+        <TimelineSlider
+        min={0}
+        duration = {sampleDuration}
+        timeline = {durationDisplay}
+        {trackLoaded}
+        {getPercentage}
+        timeChange =  {updateDurationDisplay}
+        sliderValue =  {baseSampleDuration}
+        thumbsliderImage = {imageUrl}
+        />
+        <br>
+        <!-- <label for="loop" id="loopLengthValue">loopLengthValue: {loopLengthValue}</label>
+        <div class="loop">
+            <small class="time">{format(startTime)}</small>
+            <small class="fulltime">{format(loopLengthValue)}</small>
+        </div> -->
+        <!-- <TimelineSlider
+        min={0}
+        duration = {200}
+        timeline = {loopLengthValue}
+        {trackLoaded}
+        getPercentage = {updateLoopLengthDisplay}
+        timeChange =  {adjustLoopLength}
+        sliderValue =  {loopLengthValue}
+        thumbsliderImage = {imageUrl}
+        /> -->
+        <br>
+        </div>
+    
+        {:else}
+        <p class="text-sm font-bold text-center font-mono p-2">...Loading</p>
+    {/if}
+    
+    
     </div>
-    <TimelineSlider
-    min={0}
-    duration = {loopLengthSlider}
-    timeline = {durationDisplay}
-    {trackLoaded}
-    getPercentage = {adjustLoopLength}
-    timeChange =  {adjustLoopLength}
-    sliderValue =  {loopLengthSlider}
-    thumbsliderImage = {imageUrl}
-    />
-    <br>
-    <label for="loopToggle">Loop Sample:</label>
-    <input type="checkbox" id="loopToggle"  bind:checked={loopToggle} >
-    </div>
-
-    {:else}
-    <p class="text-sm font-bold text-center font-mono p-2">...Loading</p>
-{/if}
-
-
-</div>
-
-<style>
-    .container {
-        /* color: black;
-    background-size: 1%; */
-    font-size: 1em;
-    }
-   
-    .grid {
-        display: grid;
-        grid-template-columns: repeat(4, 100px);
-        grid-gap: 4px;
-        box-shadow:1px 1px 20px 6px rgb(27 27 27);
-
-    }
-
-    .controls {
-    background-color: #111111e3;
-    border: #1c2023;
-    padding: 10px;
-    font-size: 0.65em;
-    border-radius: 8px;
-    border-color: rgba(0, 0, 0, 0.53);
-    border-width: 1px;
-    box-shadow: 1px 1px 20px 5px rgb(27 27 27);
-  }
     
-    .pad {
-        width: 100px;
-        height: 100px;
-        background-color: #4CAF50;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-    }
-    .pad.selected {
-        border: 2px solid #FFD700; /* Highlight in gold */
-    }
-    .pad:active {
-        background-color: #087f23;
-    }
+    <style>
+        .container {
+            /* color: black;
+        background-size: 1%; */
+        font-size: 1em;
+        }
+       
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 100px);
+            grid-gap: 4px;
+            box-shadow:1px 1px 20px 6px rgb(27 27 27);
     
-    /* canvas {
-        width: 50px;
-        height: 50px;
-        background-color: #4CAF50;
-    } */
-</style>
+        }
+    
+        .controls {
+        background-color: #111111e3;
+        border: #1c2023;
+        padding: 10px;
+        font-size: 0.65em;
+        border-radius: 8px;
+        border-color: rgba(0, 0, 0, 0.53);
+        border-width: 1px;
+        box-shadow: 1px 1px 20px 5px rgb(27 27 27);
+      }
+        
+       
+        
+        /* canvas {
+            width: 50px;
+            height: 50px;
+            background-color: #4CAF50;
+        } */
+    </style>
+    
