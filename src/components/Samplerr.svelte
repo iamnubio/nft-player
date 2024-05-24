@@ -4,14 +4,14 @@
     import * as Tone from "tone";
     import VolumeSlider from './VolumeSlider.svelte';
     import TimelineSlider from "./TimelineSlider.svelte";
-    import BpmSlider from "./BpmSlider.svelte";
+    import TimelineSliderDouble from "./TimelineSliderDouble.svelte";
     
     let sampleGrid;
     let durationSlider ;
     let durationDisplay;
     let bpmSlider;
     let bpmDisplay;
-    let loopLengthSlider;
+    let loopLength;
     let loopLengthValue;
     const numSamples = 16;
     let trackUrl = $samplerrTrackURL;
@@ -21,12 +21,13 @@
     let selectedSampleIndex = -1;
     let baseSampleDuration = 0;
     let defaultBPM = 120;
+    let bpmSliderValue = defaultBPM;
+
     let loopStart;
     let loopEnd;
     let loopLengths = new Array(numSamples).fill(1.0); 
     let volumemuted = false;
     let volume = 0.5;
-    let bpmSliderValue = defaultBPM;
     let maxVolume = 100;
     let clearCanvas;
     
@@ -54,6 +55,7 @@
             baseSampleDuration = sampleDuration / numSamples;
             trackLoaded =  player.loaded;
             console.log("LOADED");
+
 
         });
         
@@ -107,26 +109,24 @@
         }
     }
     function selectSample(index) {
-       
         if (selectedSampleIndex !== -1) {
             sampleGrid.children[selectedSampleIndex].classList.remove('selected');
-          
         }
         selectedSampleIndex = index;
-        loopLengthSlider = loopLengths[index];
         updateLoopLengthDisplay(loopLengths[index]);
         sampleGrid.children[index].classList.add('selected');
         durationSlider = baseSampleDuration;
         updateDurationDisplay(baseSampleDuration);
-        player.loop = true; // Reset looping whenever a new sample is selected
+        // player.loop = true; // Reset looping whenever a new sample is selected
         console.log("player.loop", player.loop)
     }
     function adjustLoopLength(value) {
         loopLengthValue = value;
+        loopLength = sampleDuration - loopLengthValue;
         if (selectedSampleIndex !== -1) {
             loopLengths[selectedSampleIndex] = parseFloat(value);
             updateLoopLengthDisplay(value);
-            console.log("adjustLoopLength", value)
+            console.log("adjustLoopLength", value, "loopLength", loopLength)
         }
     }
     function updateLoopLengthDisplay(value) {
@@ -147,7 +147,7 @@
     function updateDurationDisplay(value) {
         durationDisplay = value;
         if (selectedSampleIndex !== -1) {
-            playSample(selectedSampleIndex, parseFloat(value));
+            playSample(selectedSampleIndex, parseFloat(loopLengthValue));
             console.log("updateDurationDisplay" ,durationDisplay)
         }
     }
@@ -165,7 +165,7 @@
         bpmSliderValue = value;
         console.log("updateBPM", value)
         if (selectedSampleIndex !== -1) {
-            playSample(selectedSampleIndex, parseFloat(durationSlider));
+            playSample(selectedSampleIndex, parseFloat(loopLengthValue));
         }
     }
      function changeVolume() {
@@ -201,11 +201,12 @@
     
     {#if trackLoaded}
     <div class="controls">
-        <label for="bpmSlider">Adjust BPM: {bpmSliderValue} BPM</label>
+        <label for="bpmSlider">BPM: {bpmSliderValue} BPM</label>
         <div class="bpmSlider">
             <!-- <small class="time">{defaultBPM}</small>
             <small class="fulltime">{bpmSliderValue}</small> -->
         </div>
+        <br>
         <TimelineSlider
         min={60}
         duration = {180}
@@ -217,10 +218,10 @@
         thumbsliderImage = {imageUrl}
         />
         <br>
-        <label for="durationSlider">Adjust Sample Duration: {durationDisplay} <span id="durationDisplay"></span> sec</label> 
+        <!-- <label for="durationSlider">Sample Duration: {format(durationDisplay)} <span id="durationDisplay"></span> sec</label>  -->
         <div class="durationSlider">
-            <!-- <small class="time">{format(startTime)}</small>
-            <small class="fulltime">{format(durationDisplay)}</small> -->
+            <small class="time">startTime: {format(startTime)}</small>
+            <small class="fulltime">Sample Length: {format(durationDisplay)}</small>
         </div>
         <br>
         <TimelineSlider
@@ -234,22 +235,35 @@
         thumbsliderImage = {imageUrl}
         />
         <br>
-        <!-- <label for="loop" id="loopLengthValue">loopLengthValue: {loopLengthValue}</label>
+        <label for="loop" id="loopLengthValue">loopLengthValue: {loopLengthValue}</label>
         <div class="loop">
-            <small class="time">{format(startTime)}</small>
-            <small class="fulltime">{format(loopLengthValue)}</small>
-        </div> -->
-        <!-- <TimelineSlider
-        min={0}
-        duration = {200}
+            <!-- <small class="time">startTime: {format(startTime)}</small> -->
+            <!-- <small class="fulltime">{format(loopLengthValue)}</small> -->
+        </div>
+        <br>
+        <TimelineSlider
+        min={0} 
+        duration = {sampleDuration}
         timeline = {loopLengthValue}
         {trackLoaded}
-        getPercentage = {updateLoopLengthDisplay}
+        {getPercentage}
         timeChange =  {adjustLoopLength}
         sliderValue =  {loopLengthValue}
         thumbsliderImage = {imageUrl}
-        /> -->
+        />
         <br>
+        <!-- <TimelineSliderDouble
+        start={loopStart}
+        end = {loopEnd} 
+        duration = {sampleDuration}
+        timelineLeft = {loopLengthValue}
+        timelineRight = {loopLength}
+        {trackLoaded}
+        {getPercentage}
+        timeChange =  {adjustLoopLength}
+        sliderValueLeft =  {loopLengthValue}
+        sliderValueRight =  {loopLengthValue}
+        thumbsliderImage = {imageUrl} /> -->
         </div>
     
         {:else}
