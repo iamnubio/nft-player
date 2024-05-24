@@ -126,6 +126,7 @@
         if (selectedSampleIndex !== -1) {
             loopLengths[selectedSampleIndex] = parseFloat(value);
             updateLoopLengthDisplay(value);
+            playSample(selectedSampleIndex, parseFloat(loopLengthValue));
             console.log("adjustLoopLength", value, "loopLength", loopLength)
         }
     }
