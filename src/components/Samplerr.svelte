@@ -13,17 +13,21 @@
     let bpmDisplay;
     let loopLength;
     let loopLengthValue;
+    let loopStartValue;
     const numSamples = 16;
     let trackUrl = $samplerrTrackURL;
     let imageUrl = $samplerrImage; 
     
     let player;
+    let selected = false;
+	
+	$: selected_class = selected ? 'selected bg-cyan hover:bg-rebeccapurple' : '';
     let selectedSampleIndex = -1;
     let baseSampleDuration = 0;
     let defaultBPM = 120;
     let bpmSliderValue = defaultBPM;
 
-    let loopStart;
+    let loopStarts = new Array(numSamples).fill(1.0); ;
     let loopEnd;
     let loopLengths = new Array(numSamples).fill(1.0); 
     let volumemuted = false;
@@ -37,8 +41,7 @@
     let trackLoaded = false;
     let sliderValue = 0;
     
-    
-    
+
     $: if($samplerrTrack) {
             console.log("from:Samplerrr ", trackUrl, imageUrl)
         }
@@ -52,11 +55,9 @@
         loadAndDrawImage(imageUrl);
         Tone.loaded().then(() => {
             sampleDuration = player.buffer.duration;
-            baseSampleDuration = sampleDuration / numSamples;
+            baseSampleDuration = (sampleDuration / numSamples) ;
             trackLoaded =  player.loaded;
             console.log("LOADED");
-
-
         });
         
     }
@@ -95,7 +96,8 @@
             canvas.width = canvasWidth;
             canvas.height = canvasHeight;
             canvas.id = i.toString();
-            canvas.className = "pad";
+            // canvas.className = "pad";
+            
             const ctx = canvas.getContext('2d');
             const col = i % numCols;
             const row = Math.floor(i / numCols);
@@ -111,39 +113,75 @@
     function selectSample(index) {
         if (selectedSampleIndex !== -1) {
             sampleGrid.children[selectedSampleIndex].classList.remove('selected');
+            sampleGrid.children[selectedSampleIndex].classList.remove('pad');
         }
         selectedSampleIndex = index;
-        updateLoopLengthDisplay(loopLengths[index]);
+        updateLoopLength(loopLengths[index]);
+        updateLoopStart(loopStarts[index]);
         sampleGrid.children[index].classList.add('selected');
+        sampleGrid.children[index].classList.add('pad');
+        // sampleGrid.children[index].classList.add(selected_class);
+
         durationSlider = baseSampleDuration;
+        
         updateDurationDisplay(baseSampleDuration);
-        // player.loop = true; // Reset looping whenever a new sample is selected
-        console.log("player.loop", player.loop)
+        // console.log(sampleGrid.children[index])
+
+        // loopSample();
+    }
+    function adjustLoopStart(value) {
+        loopStartValue = value;
+        startTime = value;
+         if (selectedSampleIndex !== -1) {
+            loopStarts[selectedSampleIndex] = parseFloat(value);
+            updateLoopStart(value);
+            playSample(selectedSampleIndex, parseFloat(loopLengthValue));
+         }
+
     }
     function adjustLoopLength(value) {
         loopLengthValue = value;
         loopLength = sampleDuration - loopLengthValue;
+        
         if (selectedSampleIndex !== -1) {
             loopLengths[selectedSampleIndex] = parseFloat(value);
-            updateLoopLengthDisplay(value);
+            updateLoopLength(value);
             playSample(selectedSampleIndex, parseFloat(loopLengthValue));
-            console.log("adjustLoopLength", value, "loopLength", loopLength)
-        }
+         }
     }
-    function updateLoopLengthDisplay(value) {
+    function updateLoopLength(value) {
         loopLengthValue = value;
          sessionStorage.setItem('loopLengths', JSON.stringify(loopLengths));
+
     }
+    function updateLoopStart(value) {
+        loopStartValue = value;
+         sessionStorage.setItem('loopStarts', JSON.stringify(loopStarts));
+         player.loopStart = loopStartValue;
+
+    }
+
     function loadSessionData() {
         const storedLengths = JSON.parse(sessionStorage.getItem('loopLengths'));
+        const storedStarts = JSON.parse(sessionStorage.getItem('loopStarts'));
+        loopStartValue = startTime;
         if (storedLengths) {
             loopLengths = storedLengths;
+            loopStarts = storedStarts;
         }
     }
     function toggleLoop() {
         if (selectedSampleIndex !== -1) {
             player.loop = true;
         }
+    }
+    function loopSample() {
+        const loop = new Tone.Loop((time) => {
+        playSample(selectedSampleIndex, parseFloat(loopLengthValue));
+        console.log(time);
+        }, loopLengthValue).start(0);
+    // Tone.getTransport();
+        Tone.Transport.start();
     }
     function updateDurationDisplay(value) {
         durationDisplay = value;
@@ -203,10 +241,10 @@
     {#if trackLoaded}
     <div class="controls">
         <label for="bpmSlider">BPM: {bpmSliderValue} BPM</label>
-        <div class="bpmSlider">
-            <!-- <small class="time">{defaultBPM}</small>
-            <small class="fulltime">{bpmSliderValue}</small> -->
-        </div>
+        <!-- <div class="bpmSlider">
+            <small class="time">{defaultBPM}</small>
+            <small class="fulltime">{bpmSliderValue}</small>
+        </div> -->
         <br>
         <TimelineSlider
         min={60}
@@ -236,12 +274,11 @@
         thumbsliderImage = {imageUrl}
         />
         <br>
-        <label for="loop" id="loopLengthValue">loopLengthValue: {loopLengthValue}</label>
+        <label for="loop" id="loopLengthValue">loopLengthValue: {format(loopLengthValue)}</label>
         <div class="loop">
             <!-- <small class="time">startTime: {format(startTime)}</small> -->
             <!-- <small class="fulltime">{format(loopLengthValue)}</small> -->
         </div>
-        <br>
         <TimelineSlider
         min={0} 
         duration = {sampleDuration}
@@ -252,19 +289,20 @@
         sliderValue =  {loopLengthValue}
         thumbsliderImage = {imageUrl}
         />
-        <br>
-        <!-- <TimelineSliderDouble
-        start={loopStart}
-        end = {loopEnd} 
+       <br>     
+        <label for="loopstart" id="loopStartValue">loopStartValue: {format(loopStartValue)}</label>
+         <TimelineSlider
+        min={0} 
         duration = {sampleDuration}
-        timelineLeft = {loopLengthValue}
-        timelineRight = {loopLength}
+        timeline = {loopStartValue}
         {trackLoaded}
         {getPercentage}
-        timeChange =  {adjustLoopLength}
-        sliderValueLeft =  {loopLengthValue}
-        sliderValueRight =  {loopLengthValue}
-        thumbsliderImage = {imageUrl} /> -->
+        timeChange =  {adjustLoopStart}
+        sliderValue =  {loopStartValue}
+        thumbsliderImage = {imageUrl}
+        />
+        <br>
+        
         </div>
     
         {:else}
@@ -288,6 +326,21 @@
             box-shadow:1px 1px 20px 6px rgb(27 27 27);
     
         }
+        .pad {
+            width: 100px;
+            height: 100px;
+            background-color: #4CAF50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .pad.selected {
+            border: 2px solid #FFD700; /* Highlight in gold */
+        }
+        .pad:active {
+            background-color: #087f23;
+        }
     
         .controls {
         background-color: #111111e3;
@@ -298,6 +351,8 @@
         border-color: rgba(0, 0, 0, 0.53);
         border-width: 1px;
         box-shadow: 1px 1px 20px 5px rgb(27 27 27);
+        height: 220px;
+        overflow-x: hidden;
       }
         
        

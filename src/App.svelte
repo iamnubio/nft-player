@@ -1,16 +1,19 @@
 <script>
 	import Player from "./components/Player.svelte";
 	import Samplerr from "./components/Samplerr.svelte";
+	import Profile from "./components/Profile.svelte";
 	import BottomNav from "./components/BottomNav.svelte";
 	import BottomNavItem from './components/BottomNavItem.svelte'
 	import { WalletSolid, UserCircleSolid, GridOutline, ListMusicSolid } from 'flowbite-svelte-icons';
-	import { showPlayer, showSamplerr, currentPage, samplerrTrack, samplerrImage } from "./store";
+	import { showPlayer, showSamplerr, showProfile, currentPage, samplerrTrack, samplerrImage } from "./store";
 	import { onMount } from "svelte";
     import TonePlayer from "./components/TonePlayer.svelte";
 	
 	let pages = [
 	  {index: 0, name: "Player", href: './components/Player.svelte'},
-	  {index: 1, name: "Samplerr", href: './components/Samplerr.svelte'}] 
+	  {index: 1, name: "Samplerr", href: './components/Samplerr.svelte'},
+	  {index: 3, name: "Profile", href: './components/Profile.svelte'}] 
+ 
 	
 	let pagesIndex = 0 ; 
 	let selectedPage;
@@ -27,11 +30,19 @@
 		if ($currentPage === "Player") {
 			$showPlayer = true;
 		  	$showSamplerr = false;
+			$showProfile = false;
 		  
 		} else if ($currentPage === "Samplerr") {
 			$showPlayer = false;
 		  	$showSamplerr = true;
+			$showProfile = false;
+
+		} else if ($currentPage === "Profile") {
+			$showPlayer = false;
+		  	$showSamplerr = false;
+			$showProfile = true;
 		}
+		
 	  });
 	  pages = pages;
 	}
@@ -56,7 +67,11 @@
 		{:else if $showSamplerr}	
 		<div class="samplerr" >			
 		<Samplerr />
-	  </div>  
+	 	</div>  
+		 {:else if $showProfile}	
+		 <div class="profile" >			
+		 <Profile />
+		  </div>  
 		{/if} 
 	  </div> 
 	</main>
@@ -68,7 +83,7 @@
 	  <BottomNavItem id="Samplerr" btnName="Samplerr" on:click={getComponenet} >
 		<GridOutline class="w-5 h-5 mb-1 text-white-500 dark:text-white-400 group-hover:text-primary-600 dark:group-hover:text-primary-500" />
 	  </BottomNavItem>
-	  <BottomNavItem id="Profile" btnName="Profile">
+	  <BottomNavItem id="Profile" btnName="Profile" on:click={getComponenet} >
 		<UserCircleSolid class="w-5 h-5 mb-1 text-white-500 dark:text-white-400 group-hover:text-primary-600 dark:group-hover:text-primary-500" />
 	  </BottomNavItem>
 	  <BottomNavItem id="Wallet" btnName="Wallet">

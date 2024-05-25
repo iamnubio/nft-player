@@ -23,6 +23,7 @@
   },
   "dependencies": {
     "@fontsource/material-symbols-outlined": "^5.0.16",
+    "@nostr-dev-kit/ndk": "^2.8.2",
     "svelte-device-info": "^1.0.0",
     "svelte-grid-responsive": "^1.2.4",
     "tone": "^14.9.17"
