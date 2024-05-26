@@ -75,21 +75,16 @@
     }
 
     function loadTrack() {
-        // randomAlbumIndex.set(randomalbumindex);
-        // randomTrackIndex.set(randomtrackindex); 
         
         artists = tracks[trackindex].Artist;
         duration = tracks[trackindex].Length;
         audioSrc = "assets/" + tracks[$randomAlbumIndex].Album + "/" + tracks[$randomTrackIndex].Filename;
-        console.log("audioSrc", audioSrc)
-        console.log("loadTrack()" + "trackindex", trackindex) 
+        audioPlayer.load();
+        instumentalImage = "assets/"  + tracks[$randomTrackIndex].Image;
 
         samplerrTrackURL.set(audioSrc)
         currentTrack.set(audioSrc)
-        audioPlayer.load();
-
-        instumentalImage = "assets/"  + tracks[$randomTrackIndex].Image;
-
+        
         switchTrack();
         handleLoadedAudio();
         if ("mediaSession" in navigator) {
@@ -186,7 +181,6 @@
     }
 
     onMount(() => {
-        // console.log("$randomTrackIndex", $randomTrackIndex, "trackindex", trackindex, tracks) 
         loadTrack();
      });
 </script>
