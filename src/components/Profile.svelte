@@ -16,10 +16,9 @@ async function nostrConnect() {
     nip07signer.user().then(async (user) => {
     if (!!user.npub) {
         console.log("Permission granted to read their public key:", user.npub);
-        ndk.explicitRelayUrls = ndk.explicitRelayUrls;
         console.log(ndk.explicitRelayUrls)
     }
-});
+    });
 
 }
 
@@ -27,12 +26,10 @@ async function nostrConnect() {
     const ndkEvent = new NDKEvent(ndk);
     ndkEvent.kind = 30023;
     ndkEvent.content = ($samplerrTrackURL);
-    // ndkEvent.tags =  ($samplerrTrackURL);
-    ndkEvent.tags =  [($samplerrImage), $samplerrTrackURL];
-
-
+    ndkEvent.created_at = Math.floor(Date.now() / 1000),
+    ndkEvent.tags =  [$samplerrImage, $samplerrTrackURL];
     // ndkEvent.publish(); // This will trigger the extension to ask the user to confirm signing.
-    console.log(ndkEvent)
+    console.log(ndkEvent, ndkEvent.tags[0])
     
 }
         onMount(() => {
@@ -53,8 +50,6 @@ class="h-64  md:w24 absolute 1 p-5"
 src={$samplerrImage}
 alt="artistimage" />
 
-
-    
 </div>
 
 <style>
