@@ -1,26 +1,28 @@
 <script>
     import { onMount } from "svelte";
     import { currentAlbum, currentTrack, randomAlbumIndex, randomTrackIndex, samplerrImage, samplerrTrack, samplerrTrackURL } from "../store";
-    import { Skeleton, ImagePlaceholder } from "flowbite-svelte";
+    import TimelineSlider from "./TimelineSlider.svelte";
+    import "@fontsource/material-symbols-outlined";
     import album1 from "../lib/Dragon_Intro_Money_Ras_Kane.json";
     import album2 from "../lib/Kane_Ras_Sand.json";
     import album3 from "../lib/Money_Numb_Kane.json";
     import album4 from "../lib/Money_Ras_Numb.json";
     import album5 from "../lib/Sand_Bitoshi_Numb.json";
     import album6 from "../lib/Sand_Bitoshi_Ras.json";
-    import TimelineSlider from "./TimelineSlider.svelte";
-    import "@fontsource/material-symbols-outlined";
 
     let albums = [album1, album2, album3, album4, album5, album6];    
     randomAlbumIndex.set(Math.floor(Math.random() * albums.length));
+    let randomalbumindex = $randomAlbumIndex;
 
     let selectedalbum = albums[$randomAlbumIndex];
-    let selectedTrack = selectedalbum[$randomTrackIndex] 
-    let albumname = selectedalbum; 
-    let tracks = selectedalbum;
-    let trackindex;
+    let selectedTrack = selectedalbum[$randomTrackIndex]; 
+    let albumname = selectedalbum;
+
+    let tracks = albums[$randomAlbumIndex];
     randomTrackIndex.set(Math.floor(Math.random() * tracks.length)); 
-    let randomtrackindex = $randomTrackIndex
+    let randomtrackindex = $randomTrackIndex;
+
+    let trackindex;
     trackindex = randomtrackindex -1 ;  
 
     let trackPlaying = false;
@@ -54,8 +56,7 @@
         randomTrackIndex.set(trackindex);
         samplerrImage.set("assets/"  + tracks[$randomTrackIndex].Image)
         // console.log("randomTrackIndex.set", $randomTrackIndex)
-        trackindex = $randomTrackIndex 
-    }
+     }
     
     export function playPause() {
         if (trackPlaying === false) {
@@ -73,19 +74,22 @@
         loadTrack();
     }
 
-    function loadTrack() { 
+    function loadTrack() {
+        // randomAlbumIndex.set(randomalbumindex);
+        // randomTrackIndex.set(randomtrackindex); 
         
-        // timeline = 0;
         artists = tracks[trackindex].Artist;
         duration = tracks[trackindex].Length;
-        let imgURL = "assets/" + albumname[trackindex].Album + "/" + `${tracks[trackindex].Image}`;
-        image = imgURL;
-        instumentalImage = "assets/"  + tracks[$randomTrackIndex].Image;
-        audioSrc = "assets/" + albumname[trackindex].Album + "/" + tracks[$randomTrackIndex].Filename;
+        audioSrc = "assets/" + tracks[$randomAlbumIndex].Album + "/" + tracks[$randomTrackIndex].Filename;
+        console.log("audioSrc", audioSrc)
+        console.log("loadTrack()" + "trackindex", trackindex) 
+
         samplerrTrackURL.set(audioSrc)
         currentTrack.set(audioSrc)
         audioPlayer.load();
-        // console.log("loadTrack()" + "trackindex", trackindex) 
+
+        instumentalImage = "assets/"  + tracks[$randomTrackIndex].Image;
+
         switchTrack();
         handleLoadedAudio();
         if ("mediaSession" in navigator) {
@@ -149,7 +153,7 @@
            trackindex--; 
            console.log("prevTrack()" + "trackindex", trackindex) 
        } else {
-        console.log("else)" + "trackindex", trackindex) 
+        console.log("else()" + "trackindex", trackindex) 
         trackindex = tracks.length - 1;
        }
        trackPlaying = true;
