@@ -12,11 +12,6 @@
 
     let albums = [album1, album2, album3, album4, album5, album6];    
     randomAlbumIndex.set(Math.floor(Math.random() * albums.length));
-    let randomalbumindex = $randomAlbumIndex;
-
-    let selectedalbum = albums[$randomAlbumIndex];
-    let selectedTrack = selectedalbum[$randomTrackIndex]; 
-    let albumname = selectedalbum;
 
     let tracks = albums[$randomAlbumIndex];
     randomTrackIndex.set(Math.floor(Math.random() * tracks.length)); 
@@ -35,27 +30,20 @@
     let trackLoaded = false;
     let audioSrc; 
     let artists = [];
-    let image;
     let instumentalImage;
     let artistImagePath = './images/logos/'; 
 
     $: if (trackLoaded) {
         tracks = albums[$randomAlbumIndex];  
-
         currentAlbum.set(tracks[$randomAlbumIndex].Album);
         currentTrack.set(tracks[$randomTrackIndex].Filename);
         samplerrTrack.set(tracks[$randomTrackIndex].Title);
-
-        trackindex = $randomTrackIndex
-        // console.log("tracks.length", tracks.length )
-
-        
+        trackindex = $randomTrackIndex;
     }
 
     $: if(trackindex) {
         randomTrackIndex.set(trackindex);
-        samplerrImage.set("assets/"  + tracks[$randomTrackIndex].Image)
-        // console.log("randomTrackIndex.set", $randomTrackIndex)
+        samplerrImage.set("assets/"  + tracks[$randomTrackIndex].Image);
      }
     
     export function playPause() {
@@ -70,10 +58,6 @@
         }
     }
 
-    function loadAlbum() { 
-        loadTrack();
-    }
-
     function loadTrack() {
         
         artists = tracks[trackindex].Artist;
@@ -81,7 +65,7 @@
         audioSrc = "assets/" + tracks[$randomAlbumIndex].Album + "/" + tracks[$randomTrackIndex].Filename;
         audioPlayer.load();
         instumentalImage = "assets/"  + tracks[$randomTrackIndex].Image;
-
+        console.log(audioSrc)
         samplerrTrackURL.set(audioSrc)
         currentTrack.set(audioSrc)
         
@@ -146,28 +130,24 @@
     export function prevTrack() { 
        if (trackindex > 0) { 
            trackindex--; 
+           
            console.log("prevTrack()" + "trackindex", trackindex) 
        } else {
-        console.log("else()" + "trackindex", trackindex) 
         trackindex = tracks.length - 1;
        }
        trackPlaying = true;
-
-       loadTrack();
+        loadTrack();
        switchTrack();
    }
    export function nextTrack() { 
- 
-       if (trackindex < tracks.length) {
-        
-           trackindex++; 
-           console.log("$randomTrackIndex", $randomTrackIndex, "trackindex", trackindex) 
+        if (trackindex < tracks.length + 1) {
+            trackindex++; 
+           console.log("nextTrack()", $randomTrackIndex, "trackindex", trackindex) 
        } else {
            trackindex = 0;
        }
        trackPlaying = true;
-
-       loadTrack();
+        loadTrack();
        switchTrack();
    }
    function muteUnmute() {
@@ -224,7 +204,7 @@
 
     <select class="dropdown" name="tracks" bind:value={$randomTrackIndex} on:change={loadTrack}>
         {#each tracks as track, index}
-            <option class="dropdown-content" value={index}>{tracks[index].Title}</option>
+            <option class="dropdown-content" value={index}>{tracks[index].Title}:{$randomTrackIndex}</option>
         {/each}
     </select>
 </div>
