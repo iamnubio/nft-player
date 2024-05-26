@@ -2,9 +2,9 @@
 import { onMount } from "svelte";
 import NDK, { NDKEvent, NDKNip07Signer } from "@nostr-dev-kit/ndk";
 import { samplerrImage, samplerrTrack, samplerrTrackURL } from "../store";
-import EventCard from "./EventCard.svelte";
 
 
+let ordImageURL = "https://ordinals.com/content/99d1ce468eccac8a43eb07fc99f83d920bbd4846255d477fc9746b28f877ee4ci0";
 const nip07signer = new NDKNip07Signer();
     const ndk = new NDK({
     explicitRelayUrls: ["wss://relay.bitmapstr.io"], signer: nip07signer 
@@ -12,25 +12,27 @@ const nip07signer = new NDKNip07Signer();
 );
 
 async function nostrConnect() {
-       
-    await ndk.connect();  
-    
+    await ndk.connect(); 
     nip07signer.user().then(async (user) => {
     if (!!user.npub) {
         console.log("Permission granted to read their public key:", user.npub);
-        console.log(user)
+        ndk.explicitRelayUrls = ndk.explicitRelayUrls;
+        console.log(ndk.explicitRelayUrls)
     }
 });
 
 }
 
-
  function publishEvent() {
     const ndkEvent = new NDKEvent(ndk);
-    ndkEvent.kind = 1;
-    ndkEvent.content = "Hello, world!";
+    ndkEvent.kind = 30023;
+    ndkEvent.content = ($samplerrTrackURL);
+    // ndkEvent.tags =  ($samplerrTrackURL);
+    ndkEvent.tags =  [($samplerrImage), $samplerrTrackURL];
+
+
     // ndkEvent.publish(); // This will trigger the extension to ask the user to confirm signing.
-    console.log(ndkEvent.content)
+    console.log(ndkEvent)
     
 }
         onMount(() => {
@@ -47,11 +49,10 @@ async function nostrConnect() {
 
 <audio src={$samplerrTrackURL} controls></audio>
 <img id="artistimage" 
-class="h-24  md:w24 absolute 1 p-5"
+class="h-64  md:w24 absolute 1 p-5"
 src={$samplerrImage}
 alt="artistimage" />
 
-<EventCard />
 
     
 </div>
