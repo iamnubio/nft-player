@@ -41,14 +41,6 @@
         randomTrackIndex.set(trackindex);
      }
 
-     $: if (trackLoaded) {
-        tracks = albums[randomalbumindex];  
-        currentAlbum.set(tracks[randomalbumindex].Album);
-        currentTrack.set(tracks[randomtrackindex].Filename);
-        samplerrTrack.set(tracks[randomtrackindex].Title);
-         artists = tracks[randomtrackindex].Artist
-        // console.log("$currentAlbum", $currentAlbum, "$currentTrack", $currentTrack)
-    }
 
     function getRandom() {
         randomAlbumIndex.set(Math.floor(Math.random() * albums.length));
@@ -57,9 +49,8 @@
 
         randomTrackIndex.set(Math.floor(Math.random() * tracks.length)); 
         randomtrackindex = $randomTrackIndex;
-        trackindex = randomtrackindex;  
+        trackindex = $randomTrackIndex;  
         artists = tracks[randomtrackindex].Artist
-
     }
     
     export function playPause() {
@@ -75,9 +66,15 @@
     }
 
     function loadTrack() {
-        // artists = tracks[randomtrackindex].Artist;
+        tracks = albums[randomalbumindex];  
+        currentAlbum.set(tracks[randomalbumindex].Album);
+        currentTrack.set(tracks[randomtrackindex].Filename);
+        samplerrTrack.set(tracks[randomtrackindex].Title);
+        artists = tracks[randomtrackindex].Artist
+        console.log("$currentAlbum", $currentAlbum, "$currentTrack", $currentTrack);
+
         duration = tracks[randomtrackindex].Length;
-        audioSrc = "assets/" + tracks[randomalbumindex].Album + "/" + tracks[randomtrackindex].Filename;
+        audioSrc = "assets/" + $currentAlbum + "/" + $currentTrack;
         audioPlayer.load();
         instumentalImage = "assets/"  + tracks[randomtrackindex].Image;
         console.log(audioSrc)
@@ -143,10 +140,8 @@
         }
     }
     export function prevTrack() { 
-       if (trackindex > 0) { 
-           trackindex--; 
-           
-           console.log("randomtrackindex", randomtrackindex,  "trackindex", trackindex) 
+        if (trackindex > 0) { 
+           trackindex--;            
        } else {
         trackindex = tracks.length - 1;
        }
@@ -157,8 +152,7 @@
    export function nextTrack() { 
         if (trackindex < tracks.length + 1) {
             trackindex++; 
-           console.log("randomtrackindex", randomtrackindex, "trackindex", trackindex) 
-       } else {
+        } else {
            trackindex = 0;
        }
        trackPlaying = true;
@@ -178,7 +172,7 @@
     onMount(() => {
         getRandom();
         loadTrack();
-     });
+      });
 </script>
 
 <div class="max-w-md mx-auto overflow-hidden md:max-w-6xl pt-10 ">
