@@ -58,15 +58,14 @@
         currentAlbum.set(tracks[randomalbumindex].Album);
         currentTrack.set(tracks[randomtrackindex].Filename);
         samplerrTrack.set(tracks[randomtrackindex].Title);
+        samplerrImage.set("assets/"  + tracks[randomtrackindex].Image);
         artists = tracks[randomtrackindex].Artist
-        console.log("$currentAlbum", $currentAlbum, "$currentTrack", $currentTrack);
         trackindex = randomtrackindex;
 
         duration = tracks[randomtrackindex].Length;
         audioSrc = "assets/" + $currentAlbum + "/" + $currentTrack;
         audioPlayer.load();
         instumentalImage = "assets/"  + tracks[randomtrackindex].Image;
-        console.log(audioSrc, trackindex)
         samplerrTrackURL.set(audioSrc)
         currentTrack.set(audioSrc)
         
@@ -130,13 +129,10 @@
     }
     export function prevTrack() { 
         if (randomtrackindex > 0) { 
-            randomtrackindex--; 
-           console.log("prevTrack ? ", trackindex)
-           
+            randomtrackindex--;            
        } else {
         randomtrackindex = tracks.length - 1;
-        console.log("prevTrack error")
-       }
+        }
        trackPlaying = true;
         loadTrack();
         switchTrack();
@@ -144,11 +140,8 @@
    export function nextTrack() { 
         if (randomtrackindex < tracks.length - 1) {
             randomtrackindex++; 
-            console.log("nextTrack ? ", randomtrackindex)
-
         } else {
             randomtrackindex = 0;
-
        }
        trackPlaying = true;
         loadTrack();
