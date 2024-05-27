@@ -1,6 +1,6 @@
 <script>
     import { onMount } from "svelte";
-    import { currentAlbum, currentTrack, randomAlbumIndex, randomTrackIndex, samplerrImage, samplerrTrack, samplerrTrackURL } from "../store";
+    import { currentAlbum, currentTrack, randomAlbumIndex, randomTrackIndex, samplerrImage, samplerrTrack, samplerrTrackURL, trackIndex } from "../store";
     import TimelineSlider from "./TimelineSlider.svelte";
     import "@fontsource/material-symbols-outlined";
     import album1 from "../lib/Dragon_Intro_Money_Ras_Kane.json";
@@ -29,23 +29,11 @@
     let albums = [album1, album2, album3, album4, album5, album6];    
     let tracks = albums[randomalbumindex];
    
-    let albumindex = 0;
-    let trackindex = 0;
-
-    $: if(albumindex) {
-        randomAlbumIndex.set(albumindex);
-        samplerrImage.set("assets/"  + tracks[randomtrackindex].Image);
-    }
-
-    $: if(trackindex) {
-        randomTrackIndex.set(trackindex);
-     }
-
+    let trackindex;
 
     function getRandom() {
         randomAlbumIndex.set(Math.floor(Math.random() * albums.length));
         randomalbumindex = $randomAlbumIndex; 
-        albumindex = randomalbumindex;
 
         randomTrackIndex.set(Math.floor(Math.random() * tracks.length)); 
         randomtrackindex = $randomTrackIndex;
@@ -72,12 +60,13 @@
         samplerrTrack.set(tracks[randomtrackindex].Title);
         artists = tracks[randomtrackindex].Artist
         console.log("$currentAlbum", $currentAlbum, "$currentTrack", $currentTrack);
+        trackindex = randomtrackindex;
 
         duration = tracks[randomtrackindex].Length;
         audioSrc = "assets/" + $currentAlbum + "/" + $currentTrack;
         audioPlayer.load();
         instumentalImage = "assets/"  + tracks[randomtrackindex].Image;
-        console.log(audioSrc)
+        console.log(audioSrc, trackindex)
         samplerrTrackURL.set(audioSrc)
         currentTrack.set(audioSrc)
         
@@ -140,24 +129,30 @@
         }
     }
     export function prevTrack() { 
-        if (trackindex > 0) { 
-           trackindex--;            
+        if (randomtrackindex > 0) { 
+            randomtrackindex--; 
+           console.log("prevTrack ? ", trackindex)
+           
        } else {
-        trackindex = tracks.length - 1;
+        randomtrackindex = tracks.length - 1;
+        console.log("prevTrack error")
        }
        trackPlaying = true;
         loadTrack();
-       switchTrack();
+        switchTrack();
    }
    export function nextTrack() { 
-        if (trackindex < tracks.length + 1) {
-            trackindex++; 
+        if (randomtrackindex < tracks.length - 1) {
+            randomtrackindex++; 
+            console.log("nextTrack ? ", randomtrackindex)
+
         } else {
-           trackindex = 0;
+            randomtrackindex = 0;
+
        }
        trackPlaying = true;
         loadTrack();
-       switchTrack();
+        switchTrack();
    }
    function muteUnmute() {
         if (volumemuted === true) {
