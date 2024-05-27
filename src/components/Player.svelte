@@ -47,7 +47,7 @@
         currentTrack.set(tracks[randomtrackindex].Filename);
         samplerrTrack.set(tracks[randomtrackindex].Title);
          artists = tracks[randomtrackindex].Artist
-        console.log("$currentAlbum", $currentAlbum, "$currentTrack", $currentTrack)
+        // console.log("$currentAlbum", $currentAlbum, "$currentTrack", $currentTrack)
     }
 
     function getRandom() {
@@ -77,7 +77,7 @@
     function loadTrack() {
         // artists = tracks[randomtrackindex].Artist;
         duration = tracks[randomtrackindex].Length;
-        audioSrc = "assets/" + tracks[randomalbumindex].Album + "/" + tracks[randomalbumindex].Filename;
+        audioSrc = "assets/" + tracks[randomalbumindex].Album + "/" + tracks[randomtrackindex].Filename;
         audioPlayer.load();
         instumentalImage = "assets/"  + tracks[randomtrackindex].Image;
         console.log(audioSrc)
