@@ -36,7 +36,7 @@
     let clearCanvas;
     
     let timeline;
-    let startTime = 0;
+    let startTime;
     let sampleDuration;
     let trackLoaded = false;
     let sliderValue = 0;
@@ -127,11 +127,11 @@
         updateDurationDisplay(baseSampleDuration);
         // console.log(sampleGrid.children[index])
 
-        // loopSample();
+            // loopSample();
     }
     function adjustLoopStart(value) {
         loopStartValue = value;
-        startTime = value;
+        startTime = loopStartValue;
          if (selectedSampleIndex !== -1) {
             loopStarts[selectedSampleIndex] = parseFloat(value);
             updateLoopStart(value);
@@ -157,7 +157,7 @@
     function updateLoopStart(value) {
         loopStartValue = value;
          sessionStorage.setItem('loopStarts', JSON.stringify(loopStarts));
-         player.loopStart = loopStartValue;
+         player.loopStart = value;
 
     }
 
@@ -198,12 +198,11 @@
         player.loopStart = startTime;
         player.loopEnd = startTime + sampleDuration;
         player.playbackRate = bpmSliderValue / defaultBPM;
-        player.start(Tone.now(), startTime, sampleDuration);
+        player.start(Tone.now(), loopStartValue, sampleDuration);
      }
     function updateBPM(value) {
         bpmSliderValue = value;
-        console.log("updateBPM", value)
-        if (selectedSampleIndex !== -1) {
+         if (selectedSampleIndex !== -1) {
             playSample(selectedSampleIndex, parseFloat(loopLengthValue));
         }
     }
@@ -303,7 +302,7 @@
         />
         <br>
         
-        </div>
+    </div>
     
         {:else}
         <p class="text-sm font-bold text-center font-mono p-2">...Loading</p>
@@ -351,7 +350,7 @@
         border-color: rgba(0, 0, 0, 0.53);
         border-width: 1px;
         box-shadow: 1px 1px 20px 5px rgb(27 27 27);
-        height: 220px;
+        height: 240px;
         overflow-x: hidden;
       }
         
