@@ -174,7 +174,7 @@
     />
     <img
     id=""
-    class="h-24  md:w24 absolute bottom-0 left-0 -z-1 p-5"
+    class="h-24  md:w24 absolute bottom-10 left-0 -z-1 p-5"
     src="images/Advisory.jpg"
     alt="cover"
 />
