@@ -39,7 +39,7 @@ async function nostrConnect() {
 
 </script>
 
-<div class="profile container max-w-md mx-auto overflow-hidden md:max-w-6xl">
+<!-- <div class="profile container max-w-md mx-auto overflow-hidden md:max-w-6xl">
 <button on:click={nostrConnect}>Nostr Connect</button>
 <button on:click={publishEvent}>Publish</button>
 
@@ -50,7 +50,7 @@ class="h-64  md:w24 absolute 1 p-5"
 src={$samplerrImage}
 alt="artistimage" />
 
-</div>
+</div> -->
 
 <style>
 
