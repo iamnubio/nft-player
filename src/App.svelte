@@ -73,24 +73,25 @@
 		 <Profile />
 		  </div>  
 		{/if} 
-	  </div> 
-	</main>
-	<div> 
-	  <BottomNav position="absolute" classInner="grid-cols-4" >
+			<div> 
+	  <BottomNav position="absolute" classInner="grid-cols-2" >
 	  <BottomNavItem id="Player" btnName="Player" on:click={getComponenet}  >
 		<ListMusicSolid class="w-5 h-5 mb-1 text-white-500 dark:text-white-400 group-hover:text-primary-600 dark:group-hover:text-primary-500" />
 	  </BottomNavItem> 
 	  <BottomNavItem id="Samplerr" btnName="Samplerr" on:click={getComponenet} >
 		<GridOutline class="w-5 h-5 mb-1 text-white-500 dark:text-white-400 group-hover:text-primary-600 dark:group-hover:text-primary-500" />
 	  </BottomNavItem>
-	  <BottomNavItem id="Profile" btnName="Profile" on:click={getComponenet} >
+	  <!-- <BottomNavItem id="Profile" btnName="Profile" on:click={getComponenet} >
 		<UserCircleSolid class="w-5 h-5 mb-1 text-white-500 dark:text-white-400 group-hover:text-primary-600 dark:group-hover:text-primary-500" />
 	  </BottomNavItem>
 	  <BottomNavItem id="Wallet" btnName="Wallet">
 		<WalletSolid class="w-5 h-5 mb-1 text-white-500 dark:text-white-400 group-hover:text-primary-600 dark:group-hover:text-primary-500" />
-	  </BottomNavItem>
+	  </BottomNavItem> -->
 	  </BottomNav>
 	  </div>
+
+	  </div> 
+	</main>
 	  
 	
 	
