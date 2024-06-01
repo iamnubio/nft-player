@@ -350,7 +350,7 @@
         border-color: rgba(0, 0, 0, 0.53);
         border-width: 1px;
         box-shadow: 1px 1px 20px 5px rgb(27 27 27);
-        height: 240px;
+        height: 270px;
         overflow-x: hidden;
       }
         
