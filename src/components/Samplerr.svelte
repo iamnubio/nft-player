@@ -291,7 +291,7 @@
         durationDisplay = value;
         if (selectedSampleIndex !== -1) {
             playSample(selectedSampleIndex, parseFloat(loopLengthValue));
-            console.log("updateDurationDisplay", durationDisplay);
+            // console.log("updateDurationDisplay" ,durationDisplay)
         }
     }
 
