@@ -57,46 +57,42 @@
 	}
 	
 	</script>
- 	<main> 
-		<!-- <Navbar color="none" class = "p-0" >
-			<NavBrand href="/">
-			  <img src="images/logos/ba-logo.svg" class="me-3 h-6 sm:h-9" alt="Bitcoin Audio Logo" />
-			  <span class="self-center whitespace-nowrap text-l  dark:text-white">Bitcoin Audio</span>
-			</NavBrand>
-			<NavHamburger  />
-			<NavUl  >
-			  <NavLi class="w-5 h-5 mb-1 text-white-500 dark:text-white-400 group-hover:text-primary-600 dark:group-hover:text-primary-500" id="Player" btnName="Player" on:click={getComponenet} >Player</NavLi>
-			  <NavLi class="w-5 h-5 mb-1 text-white-500 dark:text-white-400 group-hover:text-primary-600 dark:group-hover:text-primary-500" id="Samplerr" btnName="Samplerr"  on:click={getComponenet}>Samplerr</NavLi>
-			</NavUl>
-		  </Navbar> -->
-	    <div class="appContent grid grid-cols-1" > 
+	
+	<main class="flex grid grid-rows-2 grid-cols-1 gap-4"> 
+	  <div class="appContent" > 
+		{#if $showPlayer} 
+		<div class="player "> 
+ 		<Player/> 
+	    </div>
+		{:else if $showSamplerr}	
+		<div class="samplerr flex" >			
+		<Samplerr />
+	 	</div>  
+		 {:else if $showProfile}	
+		 <div class="profile" >			
+		 <Profile />
+		  </div>  
+		{/if} 
+  <div class="bottomNav flex"> 
+		<BottomNav position="absolute" classInner="grid-cols-2 p-2" >
+		<BottomNavItem id="Player" btnName="Player" on:click={getComponenet}  >
+		  <ListMusicSolid class="w-5 h-5 mb-1 text-white-500 dark:text-white-400 group-hover:text-primary-600 dark:group-hover:text-primary-500" />
+		</BottomNavItem> 
+		<BottomNavItem id="Samplerr" btnName="Samplerr" on:click={getComponenet} >
+		  <GridOutline class="w-5 h-5 mb-1 text-white-500 dark:text-white-400 group-hover:text-primary-600 dark:group-hover:text-primary-500" />
+		</BottomNavItem>
+		<!-- <BottomNavItem id="Profile" btnName="Profile" on:click={getComponenet} >
+		  <UserCircleSolid class="w-5 h-5 mb-1 text-white-500 dark:text-white-400 group-hover:text-primary-600 dark:group-hover:text-primary-500" />
+		</BottomNavItem>
+		<BottomNavItem id="Wallet" btnName="Wallet">
+		  <WalletSolid class="w-5 h-5 mb-1 text-white-500 dark:text-white-400 group-hover:text-primary-600 dark:group-hover:text-primary-500" />
+		</BottomNavItem> -->
+		</BottomNav>
+	  </div>
+  
+	  </div> 
 
-			{#if $showPlayer} 
-			<div id="player" class="player "> 
-			<Player/> 
-			</div>
-
-			{:else if $showSamplerr}	
-			<div id="samplerr" class="samplerr" >			
-			<Samplerr />
-			</div>
-
-			{:else if $showProfile}	
-			<div id="profile" class="profile" >			
-			<Profile />
-			</div>  
-			{/if} 
-
-			<BottomNav class="bottom-nav" position="absolute" classInner="grid-cols-2" >
-			<BottomNavItem id="Player" btnName="Player" on:click={getComponenet}  >
-			  <ListMusicSolid class="w-5 h-5 mb-1 text-white-500 dark:text-white-400 group-hover:text-primary-600 dark:group-hover:text-primary-500" />
-			</BottomNavItem> 
-			<BottomNavItem id="Samplerr" btnName="Samplerr" on:click={getComponenet} >
-			  <GridOutline class="w-5 h-5 mb-1 text-white-500 dark:text-white-400 group-hover:text-primary-600 dark:group-hover:text-primary-500" />
-			</BottomNavItem>
-			</BottomNav>
-
-	    </div> 
+	
 	</main>
 	  
 	<style>
@@ -126,5 +122,6 @@
     border-width: 1px;
     box-shadow: 1px 1px 20px 10px rgba(0, 0, 0, 0.76);
 	}
+	
 	</style>
 	
