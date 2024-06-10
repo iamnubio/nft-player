@@ -40,6 +40,11 @@
     let sampleDuration;
     let trackLoaded = false;
     let sliderValue = 0;
+
+    let midi = null; // global MIDIAccess object
+    let midiAccess = null;
+
+
     
 
     $: if($samplerrTrack) {
@@ -96,7 +101,6 @@
             canvas.width = canvasWidth;
             canvas.height = canvasHeight;
             canvas.id = i.toString();
-            // canvas.className = "pad";
             
             const ctx = canvas.getContext('2d');
             const col = i % numCols;
@@ -106,29 +110,81 @@
     
             ctx.drawImage(img, sx + (col * sWidth / numCols), sy + (row * sHeight / numRows), sWidth / numCols, sHeight / numRows, 0, 0, canvasWidth, canvasHeight);
             sampleGrid.appendChild(canvas);
-            canvas.addEventListener('click', () => selectSample(i));
-            
+            canvas.addEventListener('click', () => selectSample(i));            
+
         }
     }
     function selectSample(index) {
         if (selectedSampleIndex !== -1) {
             sampleGrid.children[selectedSampleIndex].classList.remove('selected');
             sampleGrid.children[selectedSampleIndex].classList.remove('pad');
+            sampleGrid.children[selectedSampleIndex].style.border = "";
+
+
         }
+        selected = true;
+
         selectedSampleIndex = index;
         updateLoopLength(loopLengths[index]);
         updateLoopStart(loopStarts[index]);
         sampleGrid.children[index].classList.add('selected');
         sampleGrid.children[index].classList.add('pad');
+        sampleGrid.children[index].style.border = "2px solid yellow";
+
+
         // sampleGrid.children[index].classList.add(selected_class);
 
         durationSlider = baseSampleDuration;
         
         updateDurationDisplay(baseSampleDuration);
-        // console.log(sampleGrid.children[index])
+        console.log(selected_class)
 
-            // loopSample();
+         // loopSample();
     }
+
+function handleMIDIMessage(event) {
+        const data = event.data;
+        const command = data[0];
+        const note = data[1];
+        const velocity = data.length > 2 ? data[2] : 0;
+        console.log( command, note)
+
+        if (command === 144 && velocity > 0) {
+            // Note on message
+            const index = note - 36; // Assuming pads start from note 36
+            if (index >= 0 && index < numSamples) {
+                selectSample(index);
+                playSample(index, loopLengths[index]);
+            }
+        }
+    }
+
+
+function onMIDIMessage(event) {
+  let str = `MIDI message received at timestamp ${event.timeStamp}[${event.data.length} bytes]: `;
+  for (const character of event.data) {
+    str += `0x${character.toString(16)} `;
+  }
+  console.log(str);
+}
+
+function startLoggingMIDIInput(midiAccess) {
+  midiAccess.inputs.forEach((entry) => {
+    entry.onmidimessage = onMIDIMessage;
+  });
+}
+
+function setupMIDI() {
+        navigator.requestMIDIAccess()
+            .then(midi => {
+                midiAccess = midi;
+                for (let input of midiAccess.inputs.values()) {
+                    input.onmidimessage = handleMIDIMessage;
+                }
+            })
+            .catch(err => console.error('Failed to get MIDI access', err));
+    }
+
     function adjustLoopStart(value) {
         loopStartValue = value;
         startTime = loopStartValue;
@@ -229,6 +285,7 @@
      onMount(() => {
         loadSessionData();
         loadSoundAndImage(trackUrl, imageUrl);
+        setupMIDI();
            
          });
     
