@@ -30,6 +30,7 @@
     let loopStarts = new Array(numSamples).fill(1.0); ;
     let loopEnd;
     let loopLengths = new Array(numSamples).fill(1.0); 
+    let loopBPM = new Array(numSamples).fill(120)
     let volumemuted = false;
     let volume = 0.5;
     let maxVolume = 100;
@@ -127,6 +128,7 @@
         selectedSampleIndex = index;
         updateLoopLength(loopLengths[index]);
         updateLoopStart(loopStarts[index]);
+        updateLoopBPM(loopBPM[index]);
         sampleGrid.children[index].classList.add('selected');
         sampleGrid.children[index].classList.add('pad');
         sampleGrid.children[index].style.border = "2px solid yellow";
@@ -142,7 +144,7 @@
          // loopSample();
     }
 
-function handleMIDIMessage(event) {
+    function handleMIDIMessage(event) {
         const data = event.data;
         const command = data[0];
         const note = data[1];
@@ -160,21 +162,21 @@ function handleMIDIMessage(event) {
     }
 
 
-function onMIDIMessage(event) {
-  let str = `MIDI message received at timestamp ${event.timeStamp}[${event.data.length} bytes]: `;
-  for (const character of event.data) {
-    str += `0x${character.toString(16)} `;
-  }
-  console.log(str);
-}
+    function onMIDIMessage(event) {
+    let str = `MIDI message received at timestamp ${event.timeStamp}[${event.data.length} bytes]: `;
+    for (const character of event.data) {
+        str += `0x${character.toString(16)} `;
+    }
+    console.log(str);
+    }
 
-function startLoggingMIDIInput(midiAccess) {
-  midiAccess.inputs.forEach((entry) => {
-    entry.onmidimessage = onMIDIMessage;
-  });
-}
+    function startLoggingMIDIInput(midiAccess) {
+    midiAccess.inputs.forEach((entry) => {
+        entry.onmidimessage = onMIDIMessage;
+    });
+    }
 
-function setupMIDI() {
+    function setupMIDI() {
         navigator.requestMIDIAccess()
             .then(midi => {
                 midiAccess = midi;
@@ -205,6 +207,16 @@ function setupMIDI() {
             playSample(selectedSampleIndex, parseFloat(loopLengthValue));
          }
     }
+    function adjustLoopBPM(value) {
+        bpmSliderValue = value
+        
+        if (selectedSampleIndex !== -1) {
+            loopBPM[selectedSampleIndex] = parseFloat(value);
+            updateLoopBPM(value);
+            updateBPM(value)
+            playSample(selectedSampleIndex, bpmSliderValue);
+         }
+    }
     function updateLoopLength(value) {
         loopLengthValue = value;
          sessionStorage.setItem('loopLengths', JSON.stringify(loopLengths));
@@ -216,14 +228,22 @@ function setupMIDI() {
          player.loopStart = value;
 
     }
+    function updateLoopBPM(value) {
+        bpmSliderValue = value;
+        sessionStorage.setItem('loopBPM', JSON.stringify(loopBPM));
+
+    }
 
     function loadSessionData() {
         const storedLengths = JSON.parse(sessionStorage.getItem('loopLengths'));
         const storedStarts = JSON.parse(sessionStorage.getItem('loopStarts'));
+        const storedBPM = JSON.parse(sessionStorage.getItem('loopBPM'));
+
         loopStartValue = startTime;
         if (storedLengths) {
             loopLengths = storedLengths;
             loopStarts = storedStarts;
+            loopBPM = storedBPM;
         }
     }
     function toggleLoop() {
@@ -260,6 +280,7 @@ function setupMIDI() {
         bpmSliderValue = value;
          if (selectedSampleIndex !== -1) {
             playSample(selectedSampleIndex, parseFloat(loopLengthValue));
+            updateLoopBPM(value);
         }
     }
      function changeVolume() {
@@ -308,7 +329,7 @@ function setupMIDI() {
         timeline = {bpmSliderValue}
         {trackLoaded}
         {getPercentage} 
-        timeChange = {updateBPM}
+        timeChange = {adjustLoopBPM}
         sliderValue = {bpmSliderValue}
         thumbsliderImage = {imageUrl}
         />
