@@ -4,7 +4,6 @@
     import * as Tone from "tone";
     import VolumeSlider from './VolumeSlider.svelte';
     import TimelineSlider from "./TimelineSlider.svelte";
-    import TimelineSliderDouble from "./TimelineSliderDouble.svelte";
     
     let sampleGrid;
     let durationSlider ;
@@ -32,7 +31,7 @@
     let loopLengths = new Array(numSamples).fill(1.0); 
     let loopBPM = new Array(numSamples).fill(120)
     let volumemuted = false;
-    let volume = 0.5;
+    let volumeValue = 0.5;
     let maxVolume = 100;
     let clearCanvas;
     
@@ -45,8 +44,13 @@
     let midi = null; // global MIDIAccess object
     let midiAccess = null;
 
-
-    
+    let listeningFor = null;
+    let midiAssignments = {
+        volume: null,
+        bpm: null,
+        loopStart: null,
+        loopLength: null
+    };
 
     $: if($samplerrTrack) {
             console.log("from:Samplerrr ", trackUrl, imageUrl)
@@ -120,8 +124,6 @@
             sampleGrid.children[selectedSampleIndex].classList.remove('selected');
             sampleGrid.children[selectedSampleIndex].classList.remove('pad');
             sampleGrid.children[selectedSampleIndex].style.border = "";
-
-
         }
         selected = true;
 
@@ -132,16 +134,9 @@
         sampleGrid.children[index].classList.add('selected');
         sampleGrid.children[index].classList.add('pad');
         sampleGrid.children[index].style.border = "2px solid yellow";
-
-
-        // sampleGrid.children[index].classList.add(selected_class);
-
         durationSlider = baseSampleDuration;
-        
         updateDurationDisplay(baseSampleDuration);
-        console.log(selected_class)
-
-         // loopSample();
+        console.log(selected_class);
     }
 
     function handleMIDIMessage(event) {
@@ -149,7 +144,6 @@
         const command = data[0];
         const note = data[1];
         const velocity = data.length > 2 ? data[2] : 0;
-        console.log( command, note)
 
         if (command === 144 && velocity > 0) {
             // Note on message
@@ -158,22 +152,41 @@
                 selectSample(index);
                 playSample(index, loopLengths[index]);
             }
+        } else if (command === 176) {
+            // Control change message
+            const control = note;
+            const value = velocity / 127;
+
+            if (listeningFor) {
+                midiAssignments[listeningFor] = control;
+                alert(`Assigned control ${control} to ${listeningFor}`);
+                listeningFor = null;
+            } else {
+                if (control === midiAssignments.volume) {
+                    adjustVolume(value);
+                } else if (control === midiAssignments.bpm) {
+                    adjustLoopBPM(value * 180); // Scale to BPM range
+                } else if (control === midiAssignments.loopStart) {
+                    adjustLoopStart(value * sampleDuration); // Scale to sample duration
+                } else if (control === midiAssignments.loopLength) {
+                    adjustLoopLength(value * sampleDuration); // Scale to sample duration
+                }
+            }
         }
     }
 
-
     function onMIDIMessage(event) {
-    let str = `MIDI message received at timestamp ${event.timeStamp}[${event.data.length} bytes]: `;
-    for (const character of event.data) {
-        str += `0x${character.toString(16)} `;
-    }
-    console.log(str);
+        let str = `MIDI message received at timestamp ${event.timeStamp}[${event.data.length} bytes]: `;
+        for (const character of event.data) {
+            str += `0x${character.toString(16)} `;
+        }
+        console.log(str);
     }
 
     function startLoggingMIDIInput(midiAccess) {
-    midiAccess.inputs.forEach((entry) => {
-        entry.onmidimessage = onMIDIMessage;
-    });
+        midiAccess.inputs.forEach((entry) => {
+            entry.onmidimessage = onMIDIMessage;
+        });
     }
 
     function setupMIDI() {
@@ -187,51 +200,55 @@
             .catch(err => console.error('Failed to get MIDI access', err));
     }
 
+    function adjustVolume(value) {
+        volumeValue = value;
+        player.volume.value = Tone.gainToDb(value);
+    }
+
     function adjustLoopStart(value) {
         loopStartValue = value;
         startTime = loopStartValue;
-         if (selectedSampleIndex !== -1) {
+        if (selectedSampleIndex !== -1) {
             loopStarts[selectedSampleIndex] = parseFloat(value);
             updateLoopStart(value);
             playSample(selectedSampleIndex, parseFloat(loopLengthValue));
-         }
-
+        }
     }
+
     function adjustLoopLength(value) {
         loopLengthValue = value;
         loopLength = sampleDuration - loopLengthValue;
-        
         if (selectedSampleIndex !== -1) {
             loopLengths[selectedSampleIndex] = parseFloat(value);
             updateLoopLength(value);
             playSample(selectedSampleIndex, parseFloat(loopLengthValue));
-         }
+        }
     }
+
     function adjustLoopBPM(value) {
-        bpmSliderValue = value
-        
+        bpmSliderValue = value;
         if (selectedSampleIndex !== -1) {
             loopBPM[selectedSampleIndex] = parseFloat(value);
             updateLoopBPM(value);
-            updateBPM(value)
+            updateBPM(value);
             playSample(selectedSampleIndex, bpmSliderValue);
-         }
+        }
     }
+
     function updateLoopLength(value) {
         loopLengthValue = value;
-         sessionStorage.setItem('loopLengths', JSON.stringify(loopLengths));
-
+        sessionStorage.setItem('loopLengths', JSON.stringify(loopLengths));
     }
+
     function updateLoopStart(value) {
         loopStartValue = value;
-         sessionStorage.setItem('loopStarts', JSON.stringify(loopStarts));
-         player.loopStart = value;
-
+        sessionStorage.setItem('loopStarts', JSON.stringify(loopStarts));
+        player.loopStart = value;
     }
+
     function updateLoopBPM(value) {
         bpmSliderValue = value;
         sessionStorage.setItem('loopBPM', JSON.stringify(loopBPM));
-
     }
 
     function loadSessionData() {
@@ -246,26 +263,29 @@
             loopBPM = storedBPM;
         }
     }
+
     function toggleLoop() {
         if (selectedSampleIndex !== -1) {
             player.loop = true;
         }
     }
+
     function loopSample() {
         const loop = new Tone.Loop((time) => {
-        playSample(selectedSampleIndex, parseFloat(loopLengthValue));
-        console.log(time);
+            playSample(selectedSampleIndex, parseFloat(loopLengthValue));
+            console.log(time);
         }, loopLengthValue).start(0);
-    // Tone.getTransport();
         Tone.Transport.start();
     }
+
     function updateDurationDisplay(value) {
         durationDisplay = value;
         if (selectedSampleIndex !== -1) {
             playSample(selectedSampleIndex, parseFloat(loopLengthValue));
-            console.log("updateDurationDisplay" ,durationDisplay)
+            console.log("updateDurationDisplay", durationDisplay);
         }
     }
+
     function playSample(index, sampleDuration) {
         startTime = index * baseSampleDuration;
         if (!player.loop) {
@@ -275,151 +295,140 @@
         player.loopEnd = startTime + sampleDuration;
         player.playbackRate = bpmSliderValue / defaultBPM;
         player.start(Tone.now(), loopStartValue, sampleDuration);
-     }
+    }
+
     function updateBPM(value) {
         bpmSliderValue = value;
-         if (selectedSampleIndex !== -1) {
+        if (selectedSampleIndex !== -1) {
             playSample(selectedSampleIndex, parseFloat(loopLengthValue));
             updateLoopBPM(value);
         }
     }
-     function changeVolume() {
-        console.log("changeVolume")
+
+    function changeVolume() {
+        console.log("changeVolume");
     }
-     function format(seconds) {
-          const minutes = Math.floor(seconds / 60);
-          seconds = Math.floor(seconds % 60);
-          if (seconds < 10) {
-              seconds = "0" + seconds;
-          }
-          return `${minutes}:${seconds}`;
+
+    function format(seconds) {
+        const minutes = Math.floor(seconds / 60);
+        seconds = Math.floor(seconds % 60);
+        if (seconds < 10) {
+            seconds = "0" + seconds;
+        }
+        return `${minutes}:${seconds}`;
     }
-      function getPercentage(currentTime) {
-          const percentage = (Math.floor(currentTime) / sampleDuration) * 100 + "%";
-          return percentage;
+
+    function getPercentage(currentTime) {
+        const percentage = (Math.floor(currentTime) / sampleDuration) * 100 + "%";
+        return percentage;
     }
-      function timeChange(sliderValue) {
-          timeline = sliderValue;
-    
+
+    function timeChange(sliderValue) {
+        timeline = sliderValue;
     }
-    
-     onMount(() => {
+
+    function listenForControl(parameter) {
+        listeningFor = parameter;
+        alert(`Listening for MIDI control to assign to ${parameter}...`);
+    }
+
+    onMount(() => {
         loadSessionData();
         loadSoundAndImage(trackUrl, imageUrl);
         setupMIDI();
-           
-         });
-    
-    </script>
-    <div class="container max-w-md mx-auto overflow-hidden md:max-w-6xl " >
-    <div id="sampleGrid"  bind:this={sampleGrid} class="grid" style="background-image: {imageUrl};"></div>
+    });
+</script>
+
+<div class="container max-w-md mx-auto overflow-hidden md:max-w-6xl">
+    <div id="sampleGrid" bind:this={sampleGrid} class="grid" style="background-image: {imageUrl};"></div>
     <p class="text-sm font-bold text-center font-mono p-2">{$samplerrTrack}</p>
-    
+
     {#if trackLoaded}
-    <div class="controls">
-        <label for="bpmSlider">BPM: {bpmSliderValue} BPM</label>
-        <!-- <div class="bpmSlider">
-            <small class="time">{defaultBPM}</small>
-            <small class="fulltime">{bpmSliderValue}</small>
-        </div> -->
-        <br>
-        <TimelineSlider
-        min={60}
-        duration = {180}
-        timeline = {bpmSliderValue}
-        {trackLoaded}
-        {getPercentage} 
-        timeChange = {adjustLoopBPM}
-        sliderValue = {bpmSliderValue}
-        thumbsliderImage = {imageUrl}
-        />
-        <br>
-        <!-- <label for="durationSlider">Sample Duration: {format(durationDisplay)} <span id="durationDisplay"></span> sec</label>  -->
-        <div class="durationSlider">
-            <small class="time">startTime: {format(startTime)}</small>
-            <small class="fulltime">Sample Length: {format(durationDisplay)}</small>
+        <div class="controls">
+            <label for="bpmSlider">BPM: {bpmSliderValue} BPM</label>
+            <button on:click={() => listenForControl('bpm')}>Listen for BPM</button>
+            <TimelineSlider
+                min={60}
+                duration={180}
+                timeline={bpmSliderValue}
+                {trackLoaded}
+                {getPercentage}
+                timeChange={adjustLoopBPM}
+                sliderValue={bpmSliderValue}
+                thumbsliderImage={imageUrl}
+            />
+            <br>
+            <div class="durationSlider">
+                <small class="time">startTime: {format(startTime)}</small>
+                <small class="fulltime">Sample Length: {format(durationDisplay)}</small>
+            </div>
+            <br>
+            <TimelineSlider
+                min={0}
+                duration={sampleDuration}
+                timeline={durationDisplay}
+                {trackLoaded}
+                {getPercentage}
+                timeChange={updateDurationDisplay}
+                sliderValue={baseSampleDuration}
+                thumbsliderImage={imageUrl}
+            />
+            <br>
+            <label for="loop" id="loopLengthValue">loopLengthValue: {format(loopLengthValue)}</label>
+            <button on:click={() => listenForControl('loopLength')}>Listen for Loop Length</button>
+            <TimelineSlider
+                min={0}
+                duration={sampleDuration}
+                timeline={loopLengthValue}
+                {trackLoaded}
+                {getPercentage}
+                timeChange={adjustLoopLength}
+                sliderValue={loopLengthValue}
+                thumbsliderImage={imageUrl}
+            />
+            <br>
+            <label for="loopstart" id="loopStartValue">loopStartValue: {format(loopStartValue)}</label>
+            <button on:click={() => listenForControl('loopStart')}>Listen for Loop Start</button>
+            <TimelineSlider
+                min={0}
+                duration={sampleDuration}
+                timeline={loopStartValue}
+                {trackLoaded}
+                {getPercentage}
+                timeChange={adjustLoopStart}
+                sliderValue={loopStartValue}
+                thumbsliderImage={imageUrl}
+            />
+            <br>
+            <label for="volumeSlider">Volume: {format(volumeValue)}</label>
+            <button on:click={() => listenForControl('volume')}>Listen for Volume</button>
+            <VolumeSlider
+                min={0}
+                max={1}
+                changeVolume={adjustVolume}
+                volume={volumeValue}
+                volumeSliderValue
+            />
+            <br>
         </div>
-        <br>
-        <TimelineSlider
-        min={0}
-        duration = {sampleDuration}
-        timeline = {durationDisplay}
-        {trackLoaded}
-        {getPercentage}
-        timeChange =  {updateDurationDisplay}
-        sliderValue =  {baseSampleDuration}
-        thumbsliderImage = {imageUrl}
-        />
-        <br>
-        <label for="loop" id="loopLengthValue">loopLengthValue: {format(loopLengthValue)}</label>
-        <div class="loop">
-            <!-- <small class="time">startTime: {format(startTime)}</small> -->
-            <!-- <small class="fulltime">{format(loopLengthValue)}</small> -->
-        </div>
-        <TimelineSlider
-        min={0} 
-        duration = {sampleDuration}
-        timeline = {loopLengthValue}
-        {trackLoaded}
-        {getPercentage}
-        timeChange =  {adjustLoopLength}
-        sliderValue =  {loopLengthValue}
-        thumbsliderImage = {imageUrl}
-        />
-       <br>     
-        <label for="loopstart" id="loopStartValue">loopStartValue: {format(loopStartValue)}</label>
-         <TimelineSlider
-        min={0} 
-        duration = {sampleDuration}
-        timeline = {loopStartValue}
-        {trackLoaded}
-        {getPercentage}
-        timeChange =  {adjustLoopStart}
-        sliderValue =  {loopStartValue}
-        thumbsliderImage = {imageUrl}
-        />
-        <br>
-        
-    </div>
-    
-        {:else}
+    {:else}
         <p class="text-sm font-bold text-center font-mono p-2">...Loading</p>
     {/if}
-    
-    
-    </div>
-    
-    <style>
-        .container {
-            /* color: black;
-        background-size: 1%; */
+</div>
+
+<style>
+    .container {
         font-size: 1em;
-        }
-       
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(4, 100px);
-            grid-gap: 4px;
-            box-shadow:1px 1px 20px 6px rgb(27 27 27);
-    
-        }
-        .pad {
-            width: 100px;
-            height: 100px;
-            background-color: #4CAF50;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-        }
-        .pad.selected {
-            border: 2px solid #FFD700; /* Highlight in gold */
-        }
-        .pad:active {
-            background-color: #087f23;
-        }
-    
-        .controls {
+    }
+   
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(4, 100px);
+        grid-gap: 4px;
+        box-shadow: 1px 1px 20px 6px rgb(27, 27, 27);
+    }
+
+    .controls {
         background-color: #111111e3;
         border: #1c2023;
         padding: 10px;
@@ -427,17 +436,10 @@
         border-radius: 8px;
         border-color: rgba(0, 0, 0, 0.53);
         border-width: 1px;
-        box-shadow: 1px 1px 20px 5px rgb(27 27 27);
+        box-shadow: 1px 1px 20px 5px rgb(27, 27, 27);
         height: 270px;
         overflow-x: hidden;
-      }
-        
-       
-        
-        /* canvas {
-            width: 50px;
-            height: 50px;
-            background-color: #4CAF50;
-        } */
-    </style>
-    
+    }
+
+  
+</style>
