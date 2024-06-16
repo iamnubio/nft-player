@@ -72,7 +72,7 @@
 	    <div class="appContent grid grid-cols-1" > 
 
 			{#if $showPlayer} 
-			<div id="player" class="grid grid-cols-1 "> 
+			<div id="player" class="player "> 
 			<Player/> 
 			</div>
 
@@ -94,12 +94,6 @@
 			<BottomNavItem id="Samplerr" btnName="Samplerr" on:click={getComponenet} >
 			  <GridOutline class="w-5 h-5 mb-1 text-white-500 dark:text-white-400 group-hover:text-primary-600 dark:group-hover:text-primary-500" />
 			</BottomNavItem>
-			<!-- <BottomNavItem id="Profile" btnName="Profile" on:click={getComponenet} >
-			  <UserCircleSolid class="w-5 h-5 mb-1 text-white-500 dark:text-white-400 group-hover:text-primary-600 dark:group-hover:text-primary-500" />
-			</BottomNavItem>
-			<BottomNavItem id="Wallet" btnName="Wallet">
-			  <WalletSolid class="w-5 h-5 mb-1 text-white-500 dark:text-white-400 group-hover:text-primary-600 dark:group-hover:text-primary-500" />
-			</BottomNavItem> -->
 			</BottomNav>
 
 	    </div> 
@@ -123,7 +117,7 @@
 	
 	.samplerr {
 	background-size: 4%;
-	padding: 16px;
+	/* padding: 16px; */
 	/* background-color:rgba(34, 33, 33, 0.848) ; */
 	/* border: 0.2em #1c2023 solid; */
 	border-radius:4px;
