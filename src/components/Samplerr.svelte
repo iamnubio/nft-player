@@ -350,7 +350,7 @@
 </script>
 
 <div class="container max-w-md mx-auto overflow-hidden md:max-w-6xl">
-    <div id="sampleGrid" bind:this={sampleGrid} class="grid" style="background-image: {imageUrl};"></div>
+    <div id="sampleGrid" bind:this={sampleGrid} class="grid md:flex" style="background-image: {imageUrl};"></div>
     <p class="text-sm font-bold text-center font-mono p-2">{$samplerrTrack}</p>
     {#if trackLoaded}
     <small class="text-xsm font-bold text-center font-mono p-2">startTime: {format(startTime)}</small>
@@ -440,6 +440,7 @@
 
 <style>
     .container {
+        margin-top: 0px;
         font-size: 1em;
     }
    
