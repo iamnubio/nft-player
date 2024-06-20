@@ -20,8 +20,7 @@
     let player;
     let selected = false;
 	
-	$: selected_class = selected ? 'selected bg-cyan hover:bg-rebeccapurple' : '';
-    let selectedSampleIndex = -1;
+     let selectedSampleIndex = -1;
     let baseSampleDuration = 0;
     let defaultBPM = 120;
     let bpmSliderValue = defaultBPM;
@@ -54,7 +53,7 @@
     let midiAvailable = false;
 
     $: if ($samplerrTrack) {
-        console.log("from:Samplerrr ", trackUrl, imageUrl);
+        console.log("Samplerrr ", trackUrl, imageUrl);
     }
 
     function loadSoundAndImage(url, imageUrl) {
@@ -113,9 +112,10 @@
             const col = i % numCols;
             const row = Math.floor(i / numCols);
             const dx = col * canvasWidth;
-            const dy = row * canvasHeight;
+            const dy = (numRows - 1 - row) * canvasHeight; // Reverse the row order
     
             ctx.drawImage(img, sx + (col * sWidth / numCols), sy + (row * sHeight / numRows), sWidth / numCols, sHeight / numRows, 0, 0, canvasWidth, canvasHeight);
+          
             sampleGrid.appendChild(canvas);
             canvas.addEventListener('click', () => selectSample(i));
         }
@@ -138,8 +138,7 @@
         sampleGrid.children[index].style.border = "2px solid yellow";
         durationSlider = baseSampleDuration;
         updateDurationDisplay(baseSampleDuration);
-        console.log(selected_class);
-    }
+     }
 
     function handleMIDIMessage(event) {
         const data = event.data;
@@ -235,7 +234,7 @@
         bpmSliderValue = Math.round(value); // Ensure the BPM value is a whole number
         if (selectedSampleIndex !== -1) {
             loopBPM[selectedSampleIndex] = bpmSliderValue;
-            updateLoopBPM(bpmSliderValue);
+            // updateLoopBPM(bpmSliderValue);
             playSample(selectedSampleIndex, bpmSliderValue);
         }
     }
@@ -313,10 +312,6 @@
             playSample(selectedSampleIndex, parseFloat(loopLengthValue));
             updateLoopBPM(value);
         }
-    }
-
-    function changeVolume() {
-        console.log("changeVolume");
     }
 
     function format(seconds) {
