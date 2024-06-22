@@ -18,6 +18,7 @@ export const trackIndex = writable();
 export const currentAudioSource = writable();
 export const selectedArtistsStore = writable();
 export const currentAudioTime = writable();
+export const currentInstrumental = writable();
 export const selectedInstrumental = writable();
 export const selectedTrack = writable();
 export const selectedInstrumantalImg = writable();
@@ -25,5 +26,6 @@ export const isPlayingStore = writable(false);
 export const showPlayer = writable(false);
 export const showProfile = writable(false);
 export const showSamplerr = writable();
+export const showElements = writable();
 export const currentPage = writable("");
 
