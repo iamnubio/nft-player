@@ -1,6 +1,6 @@
 <script>
 import { onMount } from "svelte";
-import { currentInstrumental, selectedInstrumantalImg, isPlayingStore, selectedInstrumental, selectedInstrumentalsStore } from "../store";
+import { currentInstrumental, selectedInstrumantalImg, isPlayingStore, selectedInstrumental } from "../store";
 import MultiTrack from "./MultiTrack.svelte";
 import ElementSelector from "./ElementSelector.svelte";
 import { instrumentals } from "../lib/instrumentals";
@@ -13,7 +13,7 @@ let instrumantalsAudioPath = '/audio/instrumentals/';
 let selectedBaseTrack;
 
 function playBaseTrack() {
-    $selectedInstrumentalsStore = selectedBaseTrack;
+    // $selectedInstrumentalsStore = selectedBaseTrack;
     instrumentalPlaying = true;
     console.log(selectedBaseTrack)
 
