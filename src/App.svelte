@@ -1,19 +1,19 @@
 <script>
 	import Player from "./components/Player.svelte";
 	import Samplerr from "./components/Samplerr.svelte";
-	import Profile from "./components/Profile.svelte";
+	import ElementSelector from "./components/ElementSelector.svelte";
 	import BottomNav from "./components/BottomNav.svelte";
 	import BottomNavItem from './components/BottomNavItem.svelte';
 	import { Navbar, NavBrand, NavLi, NavUl, NavHamburger } from 'flowbite-svelte';
 	import { WalletSolid, UserCircleSolid, GridOutline, ListMusicSolid } from 'flowbite-svelte-icons';
-	import { showPlayer, showSamplerr, showProfile, currentPage, samplerrTrack, samplerrImage } from "./store";
+	import { showPlayer, showSamplerr, showElements, showProfile, currentPage, samplerrTrack, samplerrImage } from "./store";
 	import { onMount } from "svelte";
     import TonePlayer from "./components/TonePlayer.svelte";
 	
 	let pages = [
 	  {index: 0, name: "Player", href: './components/Player.svelte'},
 	  {index: 1, name: "Samplerr", href: './components/Samplerr.svelte'},
-	  {index: 3, name: "Profile", href: './components/Profile.svelte'}] 
+	  {index: 3, name: "ElementSelector", href: './components/ElementSelector.svelte'}] 
  
 	
 	let pagesIndex = 0 ; 
@@ -31,17 +31,17 @@
 		if ($currentPage === "Player") {
 			$showPlayer = true;
 		  	$showSamplerr = false;
-			$showProfile = false;
+			$showElements = false;
 		  
 		} else if ($currentPage === "Samplerr") {
 			$showPlayer = false;
 		  	$showSamplerr = true;
-			$showProfile = false;
+			$showElements = false;
 
-		} else if ($currentPage === "Profile") {
+		} else if ($currentPage === "ElementSelector") {
 			$showPlayer = false;
 		  	$showSamplerr = false;
-			$showProfile = true;
+			$showElements = true;
 		}
 		
 	  });
