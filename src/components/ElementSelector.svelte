@@ -4,9 +4,7 @@
   import { artists } from "../lib/artists";
   import { instrumentals } from "../lib/instrumentals";
   import MultiTrack from "./MultiTrack.svelte";
-  import Instrumental from "./Instrumental.svelte";
   import "@fontsource/material-symbols-outlined";
-    import ElementsPlayer from "./ElementsPlayer.svelte";
 
   let trackPlaying = false;
   let versesPath = '/audio/verses/';
@@ -56,8 +54,7 @@
     instrumental: randomInstrumental,
     track: randombaseAudio
   };
-}  
-
+  }  
   function randomizeSelection() {
 
     const shuffledArtists = [...artists].sort(() => 0.5 - Math.random());    
@@ -80,7 +77,6 @@
     selectedInstrumantalImg.set(instrumantalsImgPath + $selectedInstrumental.logo);
 
   }
-  
   function updateSongConfiguration() {
     songConfiguration = selectedArtists.map((artist) => {
       const verses = artist.verses.slice(
@@ -90,7 +86,6 @@
       return { artist: artist, verses: versesPath + verses };
     });
   }
-
   $: if (selectedArtists.length > 0 || $selectedInstrumental) {
     updateSongConfiguration();
   }
