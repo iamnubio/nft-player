@@ -3,7 +3,7 @@
     import { currentAlbum, currentTrack, randomAlbumIndex, randomTrackIndex, samplerrImage, samplerrTrack, samplerrTrackURL, trackIndex } from "../store";
     import TimelineSlider from "./TimelineSlider.svelte";
     import "@fontsource/material-symbols-outlined";
-    import album1 from "../lib/Dragon_Intro_Money_Ras_Kane.json";
+    import album1 from "../lib/Kane_Bitoshi_Numb.json"
     import album2 from "../lib/Kane_Ras_Sand.json";
     import album3 from "../lib/Money_Numb_Kane.json";
     import album4 from "../lib/Money_Ras_Numb.json";
@@ -182,9 +182,9 @@
       </div>
       
 
-      <div class="player">
+      <div class="player p-5">
         <div class="text-center">
-        <div class="flex justify-center content-center" >
+        <div class="flex justify-center content-center p-2" >
             {#each artists as artist, index}
             <img id="artistimage" 
             class="artistimage"
@@ -193,7 +193,7 @@
 
         {/each}
         </div>
-
+<div class="grid grid-cols-1 ">
     <select class="dropdown" name="albums" bind:value={randomalbumindex} on:change={loadTrack}>
         {#each albums as name, albums_index}
             <option class="dropdown-content" value={albums_index}>{albums[albums_index][albums_index].Album}</option>
@@ -205,6 +205,7 @@
             <option class="dropdown-content" value={index}>{tracks[index].Title}</option>
         {/each}
     </select>
+</div>
 </div>
         
 
@@ -395,9 +396,9 @@
         color: #eee;
         margin: 2px;
         font-size: 0.95em;
-        border-radius: 8px;
+        /* border-radius: 8px; */
         border-color: rgba(0, 0, 0, 0.53);
-        border-width: 1px;
+        /* border-width: 1px; */
         box-shadow: 1px 1px 10px 6px rgba(0, 0, 0, 0.511);
     }
 
@@ -406,8 +407,7 @@
     border: #1c2023;
     padding: 10px;
     font-size: 0.65em;
-    border-radius: 8px;
-    border-color: rgba(0, 0, 0, 0.53);
+    /* border-color: rgba(0, 0, 0, 0.53); */
     border-width: 1px;
     box-shadow: inset 1px 1px 20px 10px rgba(0, 0, 0, 0.76);
   }

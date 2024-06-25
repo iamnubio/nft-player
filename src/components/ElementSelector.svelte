@@ -60,7 +60,8 @@
     const shuffledArtists = [...artists].sort(() => 0.5 - Math.random());    
     selectedArtists = shuffledArtists.slice(0, Math.floor(Math.random() * 3) + 1);  
     selectedArtists = [...selectedArtists];
-    $selectedArtistsStore = selectedArtists;
+    selectedArtistsStore.set(selectedArtists);
+    console.log($selectedArtistsStore)
 
     const randomInstrumentalIndex = Math.floor(Math.random() * instrumentals.length);
     const baseAudio = instrumentals[randomInstrumentalIndex].baseAudio;

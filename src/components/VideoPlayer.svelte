@@ -1,10 +1,11 @@
 <script>
     import Device from "svelte-device-info";
     import { albumName } from "../store";
+    import {videos} from '../lib/videos.js'
     let video1 = "";
     let video2 = "";
     let video3 = ""    
-    let videos = [video1, video2, video3];
+    // let videos = [video1, video2, video3];
     let video_count = videos.length;
     let video_index = 0;
     let videoPlayer;
@@ -68,7 +69,7 @@
     on:ended={nextVid}
 
 >
-    <source src={videos[video_index]} type="video/mp4" />
+    <source src={videos[video_index].name} type="video/mp4" />
 </video>
     
 {:else}
