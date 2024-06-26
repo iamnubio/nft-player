@@ -385,7 +385,7 @@
             /> -->
             <br>
             <label for="loop" id="loopLengthValue">loopLengthValue: {format(loopLengthValue)}</label>
-            {#if midiAvailable}
+            {#if player.loaded}
             <button on:click={() => listenForControl('loopLength')}>Listen for Loop Length</button>
             {/if}
             <TimelineSlider
