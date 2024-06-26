@@ -193,6 +193,7 @@
     }
 
     function setupMIDI() {
+        navigator.permissions.query({ name: "midi"}).then((result) => {console.log(result)})
         navigator.requestMIDIAccess()
             .then(midi => {
                 midiAccess = midi;
