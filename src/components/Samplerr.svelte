@@ -354,7 +354,7 @@
 
         <div class="controls">
             <label for="bpmSlider">BPM: {bpmSliderValue} BPM</label>
-            {#if midiAvailable}
+            {#if trackLoaded}
              <button on:click={() => listenForControl('bpm')}>Listen for BPM</button>
              {/if}
              <TimelineSlider
@@ -385,7 +385,7 @@
             /> -->
             <br>
             <label for="loop" id="loopLengthValue">loopLengthValue: {format(loopLengthValue)}</label>
-            {#if player.loaded}
+            {#if midiAvailable}
             <button on:click={() => listenForControl('loopLength')}>Listen for Loop Length</button>
             {/if}
             <TimelineSlider
