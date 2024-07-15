@@ -1,30 +1,30 @@
 <script>
     import Device from "svelte-device-info";
     import { albumName } from "../store";
-    import {videos} from '../lib/videos.js'
-    let video1 = "";
-    let video2 = "";
-    let video3 = ""    
-    // let videos = [video1, video2, video3];
+    let video1 = "videos/IOMv2.mp4";
+    let video2 = "videos/IOMv3.mp4";
+    let video3 = "videos/Ides_of_March_1080p_3.mp4"    
+    let videos = [video1, video2, video3];
     let video_count = videos.length;
     let video_index = 0;
     let videoPlayer;
     let videosource;
     let selectedalbum;
-    let color = "#ffffff";
+    let albumcolor = "";
+    let color = "#ffffff"
    
     export let vidPlaying = false;
-    
+
     $: if ($albumName) {
        selectedalbum = $albumName;
        updateBgcolor($albumName);             
     }
 
-    function updateBgcolor(album) {
+    function updateBgcolor(albumcolor) {
        
-        if (album == "album1") {
+        if (albumcolor == "Dust") {
             color = '#312f2f';
-        } else if ( album == "album2") {
+        } else if ( albumcolor == "Electrum") {
             color = '#787e28';
         }
 
@@ -56,8 +56,7 @@
 </script>
 
 
-
-{#if $albumName == "album1"}
+{#if $albumName == $albumName}
 <video
     autoplay
     muted
@@ -69,7 +68,7 @@
     on:ended={nextVid}
 
 >
-    <source src={videos[video_index].name} type="video/mp4" />
+    <source src={videos[video_index]} type="video/mp4" />
 </video>
     
 {:else}
@@ -77,12 +76,11 @@
     autoplay
     muted
     playsinline
-    loop
     poster=""
     id="bgvid"
     bind:this={videoPlayer}
     on:load={playpauseVid}
-    
+    on:ended={nextVid}
 >
     <source src={video3} type="video/mp4" />
 </video>
@@ -92,33 +90,11 @@
 <style>
     video {
         object-fit: fill;
-        width: 400px;
-        height: 560px;
-        position: fixed;
-        /* top: 0;
-        left: 0; */
+        top: 0;
+        left: 0;
         z-index: -1;
-        opacity: 0.8;
-        border-radius: 4%;
         -webkit-backface-visibility: hidden; /* Safari */
         backface-visibility: hidden;
         visibility: visible;
     }
-
-    @media (max-width: 300px) {
-        video {
-        object-fit: fill;
-        width: 400px;
-        height: 560px;
-        position: fixed;
-        /* top: 0;
-        left: 0; */
-        z-index: -1;
-        opacity: 0.8;
-        border-radius: 4%;
-        -webkit-backface-visibility: hidden; /* Safari */
-        backface-visibility: hidden;
-        visibility:hidden;
-    }
-}
 </style>

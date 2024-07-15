@@ -193,7 +193,6 @@
     }
 
     function setupMIDI() {
-        navigator.permissions.query({ name: "midi"}).then((result) => {console.log(result)})
         navigator.requestMIDIAccess()
             .then(midi => {
                 midiAccess = midi;
@@ -292,7 +291,7 @@
         durationDisplay = value;
         if (selectedSampleIndex !== -1) {
             playSample(selectedSampleIndex, parseFloat(loopLengthValue));
-            // console.log("updateDurationDisplay" ,durationDisplay)
+            console.log("updateDurationDisplay", durationDisplay);
         }
     }
 
@@ -354,7 +353,7 @@
 
         <div class="controls">
             <label for="bpmSlider">BPM: {bpmSliderValue} BPM</label>
-            {#if trackLoaded}
+            {#if midiAvailable}
              <button on:click={() => listenForControl('bpm')}>Listen for BPM</button>
              {/if}
              <TimelineSlider

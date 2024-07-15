@@ -10,6 +10,7 @@
     import album5 from "../lib/Money_Ras_Numb.json";
     import album6 from "../lib/Sand_Bitoshi_Numb.json";
     import album7 from "../lib/Sand_Bitoshi_Ras.json";
+    import VideoPlayer from "./VideoPlayer.svelte";
 
     let trackPlaying = false;
     let volumemuted = false;
@@ -165,14 +166,17 @@
 </script>
 
 <div class="max-w-md mx-auto overflow-hidden md:max-w-6xl pt-20 ">
-    <div class="md:flex">
+    <div class="">
       <div class="md:shrink-0 static">
-        <img
+        <div id="covervideo"
+        class="covervideo  ">
+        <VideoPlayer /></div>
+        <!-- <img
         id="coverimage"
         class="coverimage w-full object-cover  "
         src="images/background.jpg"
         alt="cover"
-    />
+    /> -->
     <img
     id=""
     class="h-24  md:w24 absolute bottom-10 left-0 -z-1 p-5"
@@ -182,7 +186,6 @@
        
       </div>
       
-
       <div class="player p-5">
         <div class="text-center">
         <div class="flex justify-center content-center p-2" >
@@ -313,6 +316,11 @@
  
 
     .coverimage{
+        display: inline-block;
+        max-width: 26em;
+        /* box-shadow: 1px 1px 20px 8px rgb(0, 0, 0); */
+    }
+    .covervideo{
         display: inline-block;
         max-width: 26em;
         /* box-shadow: 1px 1px 20px 8px rgb(0, 0, 0); */

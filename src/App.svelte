@@ -68,10 +68,10 @@
 		<div class="samplerr flex" >			
 		<Samplerr />
 	 	</div>  
-		 {:else if $showProfile}	
+		 <!-- {:else if $showProfile}	
 		 <div class="profile" >			
 		 <Profile />
-		  </div>  
+		  </div>   -->
 		{/if} 
   <div class="bottomNav flex"> 
 		<BottomNav position="absolute" classInner="grid-cols-2 p-2" >
