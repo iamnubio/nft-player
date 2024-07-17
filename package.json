@@ -1,6 +1,6 @@
 {
-  "name": "idesofmarch-test",
-  "version": "0.0.1",
+  "name": "Bitcoin Audio Player - Vanilla",
+  "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
