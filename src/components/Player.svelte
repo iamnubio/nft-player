@@ -3,13 +3,7 @@
     import { currentAlbum, currentTrack, randomAlbumIndex, randomTrackIndex, samplerrImage, samplerrTrack, samplerrTrackURL, trackIndex } from "../store";
     import TimelineSlider from "./TimelineSlider.svelte";
     import "@fontsource/material-symbols-outlined";
-    import album1 from "../lib/Dragon_Intro_Money_Ras_Kane.json"
-    import album2 from "../lib/Kane_Bitoshi_Numb.json"
-    import album3 from "../lib/Kane_Ras_Sand.json";
-    import album4 from "../lib/Money_Numb_Kane.json";
-    import album5 from "../lib/Money_Ras_Numb.json";
-    import album6 from "../lib/Sand_Bitoshi_Numb.json";
-    import album7 from "../lib/Sand_Bitoshi_Ras.json";
+    import album1 from "../lib/Vanilla_Album.json"
     import VideoPlayer from "./VideoPlayer.svelte";
 
     let trackPlaying = false;
@@ -28,7 +22,7 @@
     let randomalbumindex = 0;
     let randomtrackindex = 0;
 
-    let albums = [album1, album2, album3, album4, album5, album6, album7];    
+    let albums = [album1];    
     let tracks = albums[randomalbumindex];
    
     let trackindex;
