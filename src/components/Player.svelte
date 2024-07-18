@@ -1,6 +1,6 @@
 <script>
     import { onMount } from "svelte";
-    import { currentAlbum, currentTrack, randomAlbumIndex, randomTrackIndex, samplerrImage, samplerrTrack, samplerrTrackURL, trackIndex } from "../store";
+    import { currentAlbum, currentTrack, trackIndex } from "../store";
     import TimelineSlider from "./TimelineSlider.svelte";
     import "@fontsource/material-symbols-outlined";
     import album1 from "../lib/Vanilla_Album.json"
@@ -27,15 +27,6 @@
    
     let trackindex;
 
-    function getRandom() {
-        randomAlbumIndex.set(Math.floor(Math.random() * albums.length));
-        randomalbumindex = $randomAlbumIndex; 
-
-        randomTrackIndex.set(Math.floor(Math.random() * tracks.length)); 
-        randomtrackindex = $randomTrackIndex;
-        trackindex = $randomTrackIndex;  
-        artists = tracks[randomtrackindex].Artist
-    }
     
     export function playPause() {
         if (trackPlaying === false) {
@@ -53,8 +44,6 @@
         tracks = albums[randomalbumindex];  
         currentAlbum.set(tracks[randomalbumindex].Album);
         currentTrack.set(tracks[randomtrackindex].Filename);
-        samplerrTrack.set(tracks[randomtrackindex].Title);
-        samplerrImage.set("assets/"  + tracks[randomtrackindex].Image);
         artists = tracks[randomtrackindex].Artist
         trackindex = randomtrackindex;
 
@@ -62,7 +51,6 @@
         audioSrc = "assets/" + $currentAlbum + "/" + $currentTrack;
         audioPlayer.load();
         instumentalImage = "assets/"  + tracks[randomtrackindex].Image;
-        samplerrTrackURL.set(audioSrc)
         currentTrack.set(audioSrc)
         
         switchTrack();
@@ -154,7 +142,6 @@
     }
 
     onMount(() => {
-        getRandom();
         loadTrack();
       });
 </script>
@@ -163,14 +150,15 @@
     <div class="">
       <div class="md:shrink-0 static">
         <div id="covervideo"
-        class="covervideo  ">
-        <VideoPlayer /></div>
-        <!-- <img
+        class="covervideo">
+     
+    </div>
+        <img
         id="coverimage"
         class="coverimage w-full object-cover  "
         src="images/background.jpg"
         alt="cover"
-    /> -->
+    />
     <img
     id=""
     class="h-24  md:w24 absolute bottom-10 left-0 -z-1 p-5"
@@ -206,7 +194,6 @@
 </div>
 </div>
         
-
         <div>
             <div id="timeline" class="timeline-slider">
                 <div class="timeline">
@@ -238,10 +225,8 @@
             </button>
         </div>
 
-        
       </div>
      
-
     </div>
   </div>
 
@@ -300,14 +285,10 @@
     .btn-main {
         background: none;
     }
-    .btn-main:hover {
-        /* background: linear-gradient(60deg, #c79611, #ffff019e); */
-    }
+ 
     .btn-main span {
         color: #fff;
     }
-
- 
 
     .coverimage{
         display: inline-block;
@@ -384,13 +365,6 @@
         text-align: center;
         z-index: 1;
     }
-
-    /* .dropdown:hover {
-        box-shadow: 0 0 4px rgb(204, 204, 204);
-    }
-    .dropdown:active {
-        background-color: #00000036;
-    } */
 
     .player {
         background-color: #000000a4;
