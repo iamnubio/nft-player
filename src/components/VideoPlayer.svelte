@@ -1,9 +1,9 @@
 <script>
     import Device from "svelte-device-info";
     import { albumName } from "../store";
-    let video1 = "videos/IOMv2.mp4";
-    let video2 = "videos/IOMv3.mp4";
-    let video3 = "videos/Ides_of_March_1080p_3.mp4"    
+    let video1 = " ";
+    let video2 = " ";
+    let video3 = " "    
     let videos = [video1, video2, video3];
     let video_count = videos.length;
     let video_index = 0;
@@ -22,9 +22,9 @@
 
     function updateBgcolor(albumcolor) {
        
-        if (albumcolor == "Dust") {
+        if (albumcolor == "") {
             color = '#312f2f';
-        } else if ( albumcolor == "Electrum") {
+        } else if ( albumcolor == "") {
             color = '#787e28';
         }
 

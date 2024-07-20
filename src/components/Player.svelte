@@ -148,27 +148,9 @@
 
 <div class="max-w-md mx-auto overflow-hidden md:max-w-6xl pt-20 ">
     <div class="">
-      <div class="md:shrink-0 static">
-        <div id="covervideo"
-        class="covervideo">
-     
-    </div>
-        <img
-        id="coverimage"
-        class="coverimage w-full object-cover  "
-        src="images/background.jpg"
-        alt="cover"
-    />
-    <img
-    id=""
-    class="h-24  md:w24 absolute bottom-10 left-0 -z-1 p-5"
-    src="images/Advisory.jpg"
-    alt="cover"
-/>
-       
-      </div>
-      
-      <div class="player p-5">
+        <VideoPlayer />
+
+       <!-- <div class="player border-solid border-8 border-orange-500  p-5">
         <div class="text-center">
         <div class="flex justify-center content-center p-2" >
             {#each artists as artist, index}
@@ -225,7 +207,7 @@
             </button>
         </div>
 
-      </div>
+      </div> -->
      
     </div>
   </div>
@@ -367,16 +349,12 @@
     }
 
     .player {
-        background-color: #000000a4;
-        font-family: "Material Symbols Outlined";
-        text-align: center;
+        margin: 1em;
+        /* background: linear-gradient(-60deg, #a7a73df2, #d8c63d); */
+         box-shadow: 1px 3px 20px 0px rgb(0, 0, 0);
+        border-radius: 4%;
+        cursor: pointer;
         color: #eee;
-        margin: 2px;
-        font-size: 0.95em;
-        /* border-radius: 8px; */
-        border-color: rgba(0, 0, 0, 0.53);
-        /* border-width: 1px; */
-        box-shadow: 1px 1px 10px 6px rgba(0, 0, 0, 0.511);
     }
 
     .controls {

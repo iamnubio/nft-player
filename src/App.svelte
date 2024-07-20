@@ -2,9 +2,10 @@
 	import Player from "./components/Player.svelte";
 </script>
 
-<main class="flex grid grid-rows-2 grid-cols-1 gap-4">
+<main >
 	<div class="appContent">
-		<!-- <Player /> -->
+		
+		<Player />
 	</div>
 </main>
 
@@ -14,5 +15,9 @@
 		display: flex;
 		justify-content: center;
 		width: auto;
+	}
+
+	.camera {
+		background-color: orangered;
 	}
 </style>
