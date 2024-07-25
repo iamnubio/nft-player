@@ -1,0 +1,371 @@
+<script>
+    import { onMount } from "svelte";
+    import { currentAlbum, currentTrack, trackIndex } from "../store";
+    import TimelineSlider from "./TimelineSlider.svelte";
+    import "@fontsource/material-symbols-outlined";
+    import album1 from "../lib/Vanilla_Album.json"
+    import VideoPlayer from "./VideoPlayer.svelte";
+    import ModelViewer from "./ModelViewer.svelte";
+
+    let trackPlaying = false;
+    let volumemuted = false;
+    let volume = 0.5;
+    let audioPlayer;
+    let timeline = 0;
+    let sliderValue = 0;
+    let duration;
+    let trackLoaded = false;
+    let audioSrc; 
+    let artists = [];
+    let instumentalImage;
+    let artistImagePath = './images/logos/'; 
+
+    let randomalbumindex = 0;
+    let randomtrackindex = 0;
+
+    let albums = [album1];    
+    let tracks = albums[randomalbumindex];
+   
+    let trackindex;
+
+    
+    export function playPause() {
+        if (trackPlaying === false) {
+            trackPlaying = true;
+            audioPlayer.play();
+            navigator.mediaSession.playbackState = "playing";
+        } else {
+            audioPlayer.pause();
+            trackPlaying = false;
+            navigator.mediaSession.playbackState = "paused";
+        }
+    }
+
+    function loadTrack() {
+        tracks = albums[randomalbumindex];  
+        currentAlbum.set(tracks[randomalbumindex].Album);
+        currentTrack.set(tracks[randomtrackindex].Filename);
+        artists = tracks[randomtrackindex].Artist
+        trackindex = randomtrackindex;
+
+        duration = tracks[randomtrackindex].Length;
+        audioSrc = "assets/" + $currentAlbum + "/" + $currentTrack;
+        audioPlayer.load();
+        instumentalImage = "assets/"  + tracks[randomtrackindex].Image;
+        currentTrack.set(audioSrc)
+        
+        switchTrack();
+        handleLoadedAudio();
+        if ("mediaSession" in navigator) {
+            navigator.mediaSession.metadata = new MediaMetadata({
+                title: "Ides of March",
+                artist: artists.toString(),
+                album: "Album",
+                artwork: [
+                    {
+                        src: "images/background.jpg",
+                        type: "image/jpg",
+                    },
+                ],
+            });
+            navigator.mediaSession.setActionHandler("play", () => {
+                playPause();
+            });
+            navigator.mediaSession.setActionHandler("pause", () => {
+                playPause();
+            });
+            navigator.mediaSession.setActionHandler("previoustrack", () => {
+                prevTrack();
+            });
+            navigator.mediaSession.setActionHandler("nexttrack", () => {
+                nextTrack();
+            });
+            navigator.mediaSession.setActionHandler("seekbackward", () => {
+                timeChange(audioPlayer.currentTime - 5);
+            });
+            navigator.mediaSession.setActionHandler("seekforward", () => {
+                timeChange(audioPlayer.currentTime + 5);
+            });
+        }
+    }
+
+    function handleLoadedAudio() {
+        trackLoaded = true;
+    }
+    function format(seconds) {
+        const minutes = Math.floor(seconds / 60);
+        seconds = Math.floor(seconds % 60);
+        if (seconds < 10) {
+            seconds = "0" + seconds;
+        }
+        return `${minutes}:${seconds}`;
+    }
+    function getPercentage(currentTime) {
+        const percentage = (Math.floor(currentTime) / duration) * 100 + "%";
+        return percentage;
+    }
+    function timeChange(sliderValue) {
+        timeline = sliderValue;
+    }
+    function switchTrack() {
+        if (trackPlaying === true) {
+            audioPlayer.play();
+        }
+    }
+    export function prevTrack() { 
+        if (randomtrackindex > 0) { 
+            randomtrackindex--;            
+       } else {
+        randomtrackindex = tracks.length - 1;
+        }
+       trackPlaying = true;
+        loadTrack();
+        switchTrack();
+   }
+   export function nextTrack() { 
+        if (randomtrackindex < tracks.length - 1) {
+            randomtrackindex++; 
+        } else {
+            randomtrackindex = 0;
+       }
+       trackPlaying = true;
+        loadTrack();
+        switchTrack();
+   }
+   function muteUnmute() {
+        if (volumemuted === true) {
+            volumemuted = false;
+            volume = 0.5;
+        } else {
+            volumemuted = true;
+            volume = 0;
+        }
+    }
+
+    onMount(() => {
+        loadTrack();
+      });
+</script>
+
+<div class="max-w-md mx-auto overflow-hidden md:max-w-6xl pt-20 ">
+    <div class="">
+        <VideoPlayer />
+
+       <!-- <div class="player border-solid border-8 border-orange-500  p-5">
+        <div class="text-center">
+        <div class="flex justify-center content-center p-2" >
+            {#each artists as artist, index}
+            <img id="artistimage" 
+            class="artistimage"
+            src={artistImagePath + artist + ".jpg"}
+            alt="artistimage" />
+
+        {/each}
+        </div>
+<div class="grid grid-cols-1 ">
+    <select class="dropdown" name="albums" bind:value={randomalbumindex} on:change={loadTrack}>
+        {#each albums as name, albums_index}
+            <option class="dropdown-content" value={albums_index}>{albums[albums_index][albums_index].Album}</option>
+        {/each}
+    </select>
+
+    <select class="dropdown" name="tracks" bind:value={randomtrackindex} on:change={loadTrack}>
+        {#each tracks as track, index}
+            <option class="dropdown-content" value={index}>{tracks[index].Title}</option>
+        {/each}
+    </select>
+</div>
+</div>
+        
+        <div>
+            <div id="timeline" class="timeline-slider">
+                <div class="timeline">
+                    <small class="time">{format(timeline)}</small>
+                    <small class="fulltime">{format(duration)}</small>
+                </div>
+                <TimelineSlider
+                    min={0}
+                    {timeline}
+                    {trackLoaded}
+                    {duration}
+                    {getPercentage}
+                    {timeChange}
+                    {sliderValue}
+                    thumbsliderImage={instumentalImage}
+                />
+            </div>
+
+            <button id="prevbtn" class="btn" on:click={prevTrack}>
+                <span class="material-symbols-outlined"> fast_rewind </span>
+            </button>
+            <button id="btnmain" class="btn" on:click={playPause}>
+                <span class="material-symbols-outlined">
+                    {trackPlaying ? "pause" : "play_arrow"}
+                </span>
+            </button>
+            <button id="nextbtn" class="btn" on:click={nextTrack}>
+                <span class="material-symbols-outlined"> fast_forward </span>
+            </button>
+        </div>
+
+      </div> -->
+     
+    </div>
+  </div>
+
+<audio
+    id="audio"
+    bind:this={audioPlayer}
+    on:loadeddata={handleLoadedAudio}
+    bind:duration
+    bind:currentTime={timeline}
+    on:ended={nextTrack}
+    bind:volume
+    hidden
+>
+    <source src={audioSrc} />
+</audio>
+
+<style>
+    .btn {
+        margin: 1em;
+        /* background: linear-gradient(-60deg, #a7a73df2, #d8c63d); */
+        border: none;
+        box-shadow: 1px 3px 20px 0px rgb(0, 0, 0);
+        width: 2em;
+        height: 2em;
+        border: 0.2em #1c2023 solid;
+        border-radius: 10%;
+        cursor: pointer;
+        color: #eee;
+    }
+    .prevbtn {
+        margin: 1em;
+        background: none;
+        border: none;
+        box-shadow: 1px 3px 20px 6px rgb(0, 0, 0);
+        width: 4em;
+        height: 4em;
+        border: 0.2em #1c2023 solid;
+        border-radius: 50%;
+    }
+    .nextbtn {
+        margin: 1em;
+        background: none;
+        border: none;
+        box-shadow: 1px 3px 20px 6px rgb(0, 0, 0);
+        width: 4em;
+        height: 4em;
+        border: 0.2em #1c2023 solid;
+        border-radius: 50%;
+    }
+
+    .btn:hover {
+        box-shadow: 0 0 4px rgb(204, 204, 204);
+        /* background: linear-gradient(60deg, #c79611, #ffff0196); */
+    }
+
+    .btn-main {
+        background: none;
+    }
+ 
+    .btn-main span {
+        color: #fff;
+    }
+
+    .coverimage{
+        display: inline-block;
+        max-width: 26em;
+        /* box-shadow: 1px 1px 20px 8px rgb(0, 0, 0); */
+    }
+    .covervideo{
+        display: inline-block;
+        max-width: 26em;
+        /* box-shadow: 1px 1px 20px 8px rgb(0, 0, 0); */
+    }
+    .artistimage {
+    width: 60px; 
+    height: 60px; 
+    border-radius: 15%;
+    margin: 5px;
+    background-size: cover;
+    /* border: 2px solid white;  */
+  }
+
+    .timeline-slider {
+        margin: 0em auto;
+        max-width: 20em;
+    }
+
+    .timeline {
+        font-size: 0.75em;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .volume-slider {
+        max-width: 20em;
+        margin: 0em auto;
+        cursor: pointer;
+    }
+
+    .volume-icon {
+        margin: 0 0.5em;
+        cursor: pointer;
+    }
+
+    .volume-icon span {
+        font-size: 1.25em;
+        padding-top: 0%;
+    }
+
+    .dropdown {
+        font-family:Arial, Helvetica, sans-serif;
+        margin: 0 0.5em;
+        cursor: pointer;
+        appearance: none;
+        outline: 0;
+        background: #eeeeee00;
+        background-image: none;
+        color: rgb(218, 218, 218);
+        cursor: pointer;
+        border: none;
+        /* border: 1px solid black;
+        border-radius: 3px; */
+        /* width: 80%; */
+        text-align: center;
+        /* font-size: 1.6em; */
+        text-transform: uppercase;
+    }
+    .dropdown-content {
+        position: absolute;
+        background-color: #000000cf;
+        min-width: 160px;
+        box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+        padding: 12px 16px;
+        font-size: 1em;
+        text-align: center;
+        z-index: 1;
+    }
+
+    .player {
+        margin: 1em;
+        /* background: linear-gradient(-60deg, #a7a73df2, #d8c63d); */
+         box-shadow: 1px 3px 20px 0px rgb(0, 0, 0);
+        border-radius: 4%;
+        cursor: pointer;
+        color: #eee;
+    }
+
+    .controls {
+    background-color: #77766f;
+    border: #1c2023;
+    padding: 10px;
+    font-size: 0.65em;
+    /* border-color: rgba(0, 0, 0, 0.53); */
+    border-width: 1px;
+    box-shadow: inset 1px 1px 20px 10px rgba(0, 0, 0, 0.76);
+  }
+
+</style>

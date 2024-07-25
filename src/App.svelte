@@ -18,6 +18,6 @@
 	}
 
 	.camera {
-		background-color: orangered;
+		background-color: rgb(14, 13, 13);
 	}
 </style>

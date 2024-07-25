@@ -1,4 +1,6 @@
+// @ts-ignore
 import App from "./App.svelte";
+// @ts-ignore
 import { registerSW } from "virtual:pwa-register";
 import "./app.pcss";
 if (window.self !== window.top) {
@@ -8,6 +10,7 @@ if (window.self !== window.top) {
 const app = new App({
   target: document.getElementById("app"),
 });
+// @ts-ignore
 const updateSW = registerSW({
   onNeedRefresh() {},
   onOfflineReady() {},

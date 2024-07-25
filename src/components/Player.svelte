@@ -5,6 +5,7 @@
     import "@fontsource/material-symbols-outlined";
     import album1 from "../lib/Vanilla_Album.json"
     import VideoPlayer from "./VideoPlayer.svelte";
+    import ModelViewer from "./ModelViewer.svelte";
 
     let trackPlaying = false;
     let volumemuted = false;
