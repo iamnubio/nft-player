@@ -157,7 +157,7 @@
            
             <img id="artistimage" 
             class="artistimage"
-            src={"pubic/Assets/Cover Art.PNG"}
+            src={"public/Assets/Cover Art.PNG"}
             alt="artistimage" />
 
                </div>
@@ -236,7 +236,8 @@
         border: 0.2em #1c2023 solid;
         border-radius: 10%;
         cursor: pointer;
-        color: #eee;
+        color: #aca4a4; 
+     
     }
     .prevbtn {
         margin: 1em;
@@ -283,8 +284,8 @@
         /* box-shadow: 1px 1px 20px 8px rgb(0, 0, 0); */
     }
     .artistimage {
-    width: 60px; 
-    height: 60px; 
+    width: 100px; 
+    height: 100px; 
     border-radius: 15%;
     margin: 5px;
     background-size: cover;

@@ -92,6 +92,8 @@
 <style>
     video {
         object-fit: fill;
+        width: 340px;
+        height: 300px;
         top: 0;
         left: 0;
         z-index: -1;

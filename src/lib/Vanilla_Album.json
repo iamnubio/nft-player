@@ -1,16 +1,44 @@
 [
   {
-    "Title": " ",
-    "Artist": [" "," "," "],
-    "Album": " ",
-    "Track": " ",
+    "Title": "CROSSROADS",
+    "Artist": ["KUSH NUBIA"],
+    "Album": "AGELESS ASHES",
+    "Track": "01",
     "Year": "",
     "Length": 404,
     "Size": " ",
     "Last Modified": "",
-    "Filename": " ",
+    "Filename": "public/Audio/crossroad-kushnubia.mp3",
     "Lyrics": " ",
-    "Image": " ",
+    "Image": "public/Assets/Cover Art.PNG",
+    "": ""
+  },
+  {
+    "Title": "NJOO KWANGI",
+    "Artist": ["KUSH NUBIA"],
+    "Album": "AGELESS ASHES",
+    "Track": "02",
+    "Year": "",
+    "Length": 404,
+    "Size": " ",
+    "Last Modified": "",
+    "Filename": "public/Audio/njookwangi-kushnubia.mp3",
+    "Lyrics": " ",
+    "Image": "public/Assets/Cover Art.PNG",
+    "": ""
+  }, 
+  {
+    "Title": "AGELESS ASHES",
+    "Artist": ["KUSH NUBIA"],
+    "Album": "AGELESS ASHES",
+    "Track": "03",
+    "Year": "",
+    "Length": 404,
+    "Size": " ",
+    "Last Modified": "",
+    "Filename": "public/Audio/agelessashes-kushnubia.mp3",
+    "Lyrics": " ",
+    "Image": "public/Assets/Cover Art.PNG",
     "": ""
   }
 ]
