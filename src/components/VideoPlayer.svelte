@@ -1,7 +1,7 @@
 <script>
     import Device from "svelte-device-info";
     import { albumName } from "../store";
-    let video1 = "Video/SHANGOMASTER.mp4";
+    let video1 = "public/Video/Untitleddesign.mp4";
     let video2 = " ";
     let video3 = " "    
     let videos = [video1, video2, video3];

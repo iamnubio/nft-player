@@ -5,7 +5,7 @@
     import "@fontsource/material-symbols-outlined";
     import album1 from "../lib/Vanilla_Album.json"
     import VideoPlayer from "./VideoPlayer.svelte";
-    import ModelViewer from "./ModelViewer.svelte";
+    //import ModelViewer from "./ModelViewer.svelte";
 
     let trackPlaying = false;
     let volumemuted = false;
@@ -25,6 +25,7 @@
 
     let albums = [album1];    
     let tracks = albums[randomalbumindex];
+
    
     let trackindex;
 
@@ -212,6 +213,7 @@
     </div>
   </div>
 
+
 <audio
     id="audio"
     bind:this={audioPlayer}
@@ -270,7 +272,7 @@
     }
  
     .btn-main span {
-        color: #fff;
+        color: #111111;
     }
 
     .coverimage{
