@@ -190,7 +190,7 @@
                     {getPercentage}
                     {timeChange}
                     {sliderValue}
-                    thumbsliderImage={instumentalImage}
+                    thumbsliderImage={"public/Images/Logos/IMG_3464.JPG"}
                 />
             </div>
 
@@ -284,8 +284,8 @@
         /* box-shadow: 1px 1px 20px 8px rgb(0, 0, 0); */
     }
     .artistimage {
-    width: 100px; 
-    height: 100px; 
+    width: 200px; 
+    height: 200px; 
     border-radius: 15%;
     margin: 5px;
     background-size: cover;
