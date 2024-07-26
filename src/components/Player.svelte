@@ -151,17 +151,16 @@
     <div class="">
         <VideoPlayer />
 
-       <!-- <div class="player border-solid border-8 border-orange-500  p-5">
+       <div class="player">
         <div class="text-center">
         <div class="flex justify-center content-center p-2" >
-            {#each artists as artist, index}
+           
             <img id="artistimage" 
             class="artistimage"
-            src={artistImagePath + artist + ".jpg"}
+            src={"pubic/Assets/Cover Art.PNG"}
             alt="artistimage" />
 
-        {/each}
-        </div>
+               </div>
 <div class="grid grid-cols-1 ">
     <select class="dropdown" name="albums" bind:value={randomalbumindex} on:change={loadTrack}>
         {#each albums as name, albums_index}
@@ -208,7 +207,7 @@
             </button>
         </div>
 
-      </div> -->
+      </div>
      
     </div>
   </div>

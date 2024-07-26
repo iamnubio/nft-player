@@ -1,7 +1,7 @@
 <script>
     import Device from "svelte-device-info";
     import { albumName } from "../store";
-    let video1 = " ";
+    let video1 = "Video/SHANGOMASTER.mp4";
     let video2 = " ";
     let video3 = " "    
     let videos = [video1, video2, video3];
@@ -58,6 +58,7 @@
 
 {#if $albumName == $albumName}
 <video
+    loop
     autoplay
     muted
     playsinline
@@ -68,11 +69,12 @@
     on:ended={nextVid}
 
 >
-    <source src={videos[video_index]} type="video/mp4" />
+    <source src={videos[video_index]} type="video/mp4"/>
 </video>
     
 {:else}
 <video
+    loop
     autoplay
     muted
     playsinline
@@ -82,7 +84,7 @@
     on:load={playpauseVid}
     on:ended={nextVid}
 >
-    <source src={video3} type="video/mp4" />
+    <source src={video3} type="video/mp4"/>
 </video>
    
 {/if}
