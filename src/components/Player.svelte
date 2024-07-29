@@ -229,7 +229,7 @@
 
 <style>
     .btn {
-        margin: 1em;
+        margin: 2em;
         /* background: linear-gradient(-60deg, #a7a73df2, #d8c63d); */
         border: none;
         box-shadow: 1px 3px 20px 0px rgb(0, 0, 0);
