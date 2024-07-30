@@ -1,9 +1,9 @@
 <script>
     import Device from "svelte-device-info";
     import { albumName } from "../store";
-    let video1 = "public/Videos/Model1-Crossroad.webm ";
-    let video2 = "public/Videos/Model2-Crossroads.webm";
-    let video3 = " "    
+    let video2 = "public/Videos/Model1-Crossroad.webm ";
+    let video3 = "public/Videos/Model2-NjooKwangi.webm";
+    let video1 = "public/Videos/Model3-Ageless Ashes.webm"    
     let videos = [video1, video2, video3];
     let video_count = videos.length;
     let video_index = 0;
@@ -92,7 +92,7 @@
 <style>
     video {
         object-fit: fill;
-        width: 370px;
+        width: 495px;
         height: 300px;
         top: 0;
         left: 0;
