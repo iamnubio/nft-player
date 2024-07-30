@@ -1,8 +1,8 @@
 <script>
     import Device from "svelte-device-info";
     import { albumName } from "../store";
-    let video1 = "public/Videos/0000-0250.avi_0000000-0249.webm";
-    let video2 = " ";
+    let video1 = "public/Videos/Model1-Crossroad.webm ";
+    let video2 = "public/Videos/Model2-Crossroads.webm";
     let video3 = " "    
     let videos = [video1, video2, video3];
     let video_count = videos.length;
@@ -69,7 +69,7 @@
     on:ended={nextVid}
 
 >
-    <source src={videos[video_index]} type="video/mp4"/>
+    <source src={videos[video_index]} type="video/webm"/>
 </video>
     
 {:else}
@@ -84,7 +84,7 @@
     on:load={playpauseVid}
     on:ended={nextVid}
 >
-    <source src={video3} type="video/mp4"/>
+    <source src={video3} type="video/webm"/>
 </video>
    
 {/if}
