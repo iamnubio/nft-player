@@ -272,7 +272,7 @@
     }
  
     .btn-main span {
-        color: #111111;
+        color: #f5f4f4;
     }
 
     .coverimage{
@@ -352,7 +352,7 @@
     }
 
     .player {
-        margin: 1em;
+        margin: 0.5em;
         /* background: linear-gradient(-60deg, #a7a73df2, #d8c63d); */
          box-shadow: 1px 3px 20px 0px rgb(0, 0, 0);
         border-radius: 4%;
