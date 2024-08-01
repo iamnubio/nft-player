@@ -196,7 +196,7 @@
             </div>
 
             <button id="prevbtn" class="btn" on:click={prevTrack}>
-                <span class="material-symbols-outlined"> </span>
+                <span class="material-symbols-outlined"> fast_forward </span>
             </button>
             <button id="btnmain" class="btn" on:click={playPause}>
                 <span class="material-symbols-outlined">
@@ -204,7 +204,7 @@
                 </span>
             </button>
             <button id="nextbtn" class="btn" on:click={nextTrack}>
-                <span class="material-symbols-outlined"> </span>
+                <span class="material-symbols-outlined"> fast_rewind </span>
             </button>
         </div>
 
