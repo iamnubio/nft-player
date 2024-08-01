@@ -5,6 +5,7 @@
     import "@fontsource/material-symbols-outlined";
     import album1 from "../lib/Vanilla_Album.json"
     import VideoPlayer from "./VideoPlayer.svelte";
+    import trackvideosvid from "../lib/trackVideos.json"
     //import ModelViewer from "./ModelViewer.svelte";
 
     let trackPlaying = false;
@@ -15,7 +16,9 @@
     let sliderValue = 0;
     let duration;
     let trackLoaded = false;
-    let audioSrc; 
+    let audioSrc;
+    let videoSrc;
+    let currentTrackFilename = '';
     let artists = [];
     let instumentalImage;
     let artistImagePath = './images/logos/'; 
@@ -25,11 +28,13 @@
 
     let albums = [album1];    
     let tracks = albums[randomalbumindex];
+    let vidsrc
 
    
     let trackindex;
 
-    
+    export let src = [VideoPlayer];
+
     export function playPause() {
         if (trackPlaying === false) {
             trackPlaying = true;
@@ -41,7 +46,9 @@
             navigator.mediaSession.playbackState = "paused";
         }
     }
-
+    function handleLoadedAudio() {
+        trackLoaded = true;
+    }
     function loadTrack() {
         tracks = albums[randomalbumindex];  
         currentAlbum.set(tracks[randomalbumindex].Album);
@@ -51,6 +58,7 @@
 
         duration = tracks[randomtrackindex].Length;
         audioSrc = "assets/" + $currentAlbum + "/" + $currentTrack;
+        videoSrc = "assets/videos/" + tracks[randomtrackindex].video;  // Set the video source
         audioPlayer.load();
         instumentalImage = "assets/"  + tracks[randomtrackindex].Image;
         currentTrack.set(audioSrc)
@@ -59,7 +67,7 @@
         handleLoadedAudio();
         if ("mediaSession" in navigator) {
             navigator.mediaSession.metadata = new MediaMetadata({
-                title: "Ides of March",
+                title: "Agesless Ashes",
                 artist: artists.toString(),
                 album: "Album",
                 artwork: [
@@ -90,9 +98,7 @@
         }
     }
 
-    function handleLoadedAudio() {
-        trackLoaded = true;
-    }
+
     function format(seconds) {
         const minutes = Math.floor(seconds / 60);
         seconds = Math.floor(seconds % 60);
@@ -143,6 +149,8 @@
         }
     }
 
+
+
     onMount(() => {
         loadTrack();
       });
@@ -150,7 +158,7 @@
 
 <div class="max-w-md mx-auto overflow-hidden md:max-w-6xl pt-20 ">
     <div class="">
-        <VideoPlayer />
+        <VideoPlayer  />
 
        <div class="player">
         <div class="text-center">
@@ -328,9 +336,9 @@
         cursor: pointer;
         appearance: none;
         outline: 0;
-        background: #eeeeee00;
+        background: #8f8d8d00;
         background-image: none;
-        color: rgb(218, 218, 218);
+        color: rgb(7, 7, 7);
         cursor: pointer;
         border: none;
         /* border: 1px solid black;
@@ -342,7 +350,7 @@
     }
     .dropdown-content {
         position: absolute;
-        background-color: #000000cf;
+        background-color: #00000000;
         min-width: 160px;
         box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
         padding: 12px 16px;

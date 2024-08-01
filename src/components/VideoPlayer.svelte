@@ -1,9 +1,9 @@
 <script>
     import Device from "svelte-device-info";
     import { albumName } from "../store";
-    let video2 = "public/Videos/Model1-Crossroad.webm ";
-    let video3 = "public/Videos/Model2-NjooKwangi.webm";
-    let video1 = "public/Videos/Model3-Ageless Ashes.webm"    
+    let video1 = "public/Videos/Model1-Crossroad.webm ";
+    let video2 = "public/Videos/Model2-NjooKwangi.webm";
+    let video3 = "public/Videos/Model3-Ageless Ashes.webm"    
     let videos = [video1, video2, video3];
     let video_count = videos.length;
     let video_index = 0;
@@ -14,6 +14,7 @@
     let color = "#ffffff"
    
     export let vidPlaying = false;
+    ///export let src = 
 
     $: if ($albumName) {
        selectedalbum = $albumName;
