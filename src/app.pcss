@@ -115,6 +115,17 @@ body {
   position: relative;
   display: flex;
   user-select: none;
+
+.volume-slider { 
+        width: 0;
+}
+
+}
+.volume-slider {
+    position: relative;
+    width: 100%; /* Adjust width as needed */
+    max-width: 300px; /* Optional max width */
+    margin: 0 auto; /* Center the slider */
 }
 
 .slider {
@@ -131,12 +142,24 @@ body {
   cursor: pointer;
 }
 
+.slider:hover {
+    opacity:
+}
 .slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   width: 1.7em;
   height: 1.7em;
   z-index: 3;
   position: relative;
+}
+
+.slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: #4CAF50;
+    cursor: pointer;
+    border-radius: 50%;
+    border: 2px solid #333;
 }
 
 .progress {

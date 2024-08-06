@@ -5,7 +5,7 @@
     import "@fontsource/material-symbols-outlined";
     import album1 from "../lib/Vanilla_Album.json"
     import VideoPlayer from "./VideoPlayer.svelte";
-    import trackvideosvid from "../lib/trackVideos.json"
+    import videos from "../lib/trackVideos.json"; 
     //import ModelViewer from "./ModelViewer.svelte";
 
     let trackPlaying = false;
@@ -17,7 +17,7 @@
     let duration;
     let trackLoaded = false;
     let audioSrc;
-    let videoSrc;
+    let videoSrc = '';
     let currentTrackFilename = '';
     let artists = [];
     let instumentalImage;
@@ -25,17 +25,26 @@
 
     let randomalbumindex = 0;
     let randomtrackindex = 0;
+    
 
     let albums = [album1];    
     let tracks = albums[randomalbumindex];
-    let vidsrc
 
    
     let trackindex;
 
-    export let src = [VideoPlayer];
-
     export function playPause() {
+        if (trackPlaying === false) {
+            trackPlaying = true;
+            audioPlayer.play();
+            navigator.mediaSession.playbackState = "playing";
+
+        } else {
+            audioPlayer.pause();
+            trackPlaying = false;
+            navigator.mediaSession.playbackState = "paused";
+        }  
+
         if (trackPlaying === false) {
             trackPlaying = true;
             audioPlayer.play();
@@ -153,12 +162,15 @@
 
     onMount(() => {
         loadTrack();
+        console.log;
       });
+
+
 </script>
 
 <div class="max-w-md mx-auto overflow-hidden md:max-w-6xl pt-20 ">
     <div class="">
-        <VideoPlayer  />
+        <VideoPlayer src={videoSrc} />
 
        <div class="player">
         <div class="text-center">
@@ -336,7 +348,7 @@
         cursor: pointer;
         appearance: none;
         outline: 0;
-        background: #8f8d8d00;
+        background: #e7e4e400;
         background-image: none;
         color: rgb(7, 7, 7);
         cursor: pointer;
@@ -350,7 +362,7 @@
     }
     .dropdown-content {
         position: absolute;
-        background-color: #00000000;
+        background-color: #eee7e7cf;
         min-width: 160px;
         box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
         padding: 12px 16px;

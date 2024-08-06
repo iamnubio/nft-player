@@ -1,6 +1,8 @@
 <script>
     import Device from "svelte-device-info";
-    import { albumName } from "../store";
+    import { albumName, currentTrack } from "../store";
+    export let src = '';
+
     let video1 = "public/Videos/Model1-Crossroad.webm ";
     let video2 = "public/Videos/Model2-NjooKwangi.webm";
     let video3 = "public/Videos/Model3-Ageless Ashes.webm"    
@@ -12,9 +14,15 @@
     let selectedalbum;
     let albumcolor = "";
     let color = "#ffffff"
+
+
+
    
     export let vidPlaying = false;
-    ///export let src = 
+  
+
+
+    
 
     $: if ($albumName) {
        selectedalbum = $albumName;
@@ -31,6 +39,8 @@
 
         document.documentElement.style.setProperty('background-color', color);
     }
+    $: videoSource = src;
+
 
     function playpauseVid() {
         
@@ -87,8 +97,11 @@
 >
     <source src={video3} type="video/webm"/>
 </video>
+
+
    
 {/if}
+
 
 <style>
     video {

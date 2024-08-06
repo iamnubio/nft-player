@@ -9,6 +9,7 @@
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^3.0.1",
+    "@types/three": "^0.167.1",
     "autoprefixer": "^10.4.16",
     "flowbite": "^2.3.0",
     "flowbite-svelte": "^0.44.24",
@@ -22,9 +23,9 @@
     "workbox-cli": "^7.0.0"
   },
   "dependencies": {
-    "@fontsource/material-symbols-outlined": "^5.0.16",
-    "@fortawesome/fontawesome-free": "^6.6.0",
-    "@types/three": "^0.167.1",
-    "svelte-device-info": "^1.0.0"
+    "@fontsource/material-symbols-outlined": "^5.0.31",
+    "svelte-device-info": "^1.0.0",
+    "three":"^0.167.0"
+    
   }
 }
