@@ -6,6 +6,8 @@
 	<div class="appContent">
 		
 		<Player />
+
+	
 	</div>
 </main>
 

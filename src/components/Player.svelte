@@ -6,6 +6,7 @@
     import album1 from "../lib/Vanilla_Album.json"
     import VideoPlayer from "./VideoPlayer.svelte";
     import videos from "../lib/trackVideos.json"; 
+    //import { Source } from "three/src/Three.js";
     //import ModelViewer from "./ModelViewer.svelte";
 
     let trackPlaying = false;
@@ -18,6 +19,7 @@
     let trackLoaded = false;
     let audioSrc;
     let videoSrc = '';
+    let video;
     let currentTrackFilename = '';
     let artists = [];
     let instumentalImage;
@@ -170,7 +172,7 @@
 
 <div class="max-w-md mx-auto overflow-hidden md:max-w-6xl pt-20 ">
     <div class="">
-        <VideoPlayer src={videoSrc} />
+        <VideoPlayer src= "src/lib/trackVideos.json" />
 
        <div class="player">
         <div class="text-center">
@@ -247,6 +249,7 @@
     <source src={audioSrc} />
 </audio>
 
+    
 <style>
     .btn {
         margin: 3em;
