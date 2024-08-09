@@ -1,20 +1,22 @@
 <script>
     import Device from "svelte-device-info";
-    import { albumName, currentTrack } from "../store";
-    export let src = '';
+    import { albumName, currentTrack, trackIndex } from "../store";
+    import album1 from "../lib/Vanilla_Album.json" 
 
-    let video1 = "public/Videos/Model1-Crossroad.webm ";
-    let video2 = "public/Videos/Model2-NjooKwangi.webm";
-    let video3 = "public/Videos/Model3-Ageless Ashes.webm"    
-    let videos = [video1, video2, video3];
-    let video_count = videos.length;
+    let videoPath = "/Videos/"
     let video_index = 0;
+
+    let video1 = videoPath + album1 [video_index].video;
+    
+   
     let videoPlayer;
     let videosource;
     let selectedalbum;
     let albumcolor = "";
     let color = "#ffffff"
 
+
+    //let videoP = "Videos/" + tracks[randomtrackindex].video; 
 
 
    
@@ -39,7 +41,7 @@
 
         document.documentElement.style.setProperty('background-color', color);
     }
-    $: videoSource = src;
+  
 
 
     function playpauseVid() {
@@ -58,16 +60,16 @@
 
     function nextVid() {  
         video_index++;
-        if (video_index > video_count - 1) video_index = 0;
-        videosource = videos[video_index];
-        videoPlayer.src = videosource;
+        //if (video_index > video_count - 1) video_index = 0;
+        videosource = video1[video_index];
+        videoPlayer.src = video1;
         videoPlayer.play();
     }
 
 </script>
 
 
-{#if $albumName == $albumName}
+
 <video
     loop
     autoplay
@@ -80,27 +82,8 @@
     on:ended={nextVid}
 
 >
-    <source src={videos[video_index]} type="video/webm"/>
+    <source src={video1} type="video/webm"/>
 </video>
-    
-{:else}
-<video
-    loop
-    autoplay
-    muted
-    playsinline
-    poster=""
-    id="bgvid"
-    bind:this={videoPlayer}
-    on:load={playpauseVid}
-    on:ended={nextVid}
->
-    <source src={video3} type="video/webm"/>
-</video>
-
-
-   
-{/if}
 
 
 <style>

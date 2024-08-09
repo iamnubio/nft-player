@@ -47,16 +47,8 @@
             navigator.mediaSession.playbackState = "paused";
         }  
 
-        if (trackPlaying === false) {
-            trackPlaying = true;
-            audioPlayer.play();
-            navigator.mediaSession.playbackState = "playing";
-        } else {
-            audioPlayer.pause();
-            trackPlaying = false;
-            navigator.mediaSession.playbackState = "paused";
         }
-    }
+
     function handleLoadedAudio() {
         trackLoaded = true;
     }
@@ -64,6 +56,8 @@
         tracks = albums[randomalbumindex];  
         currentAlbum.set(tracks[randomalbumindex].Album);
         currentTrack.set(tracks[randomtrackindex].Filename);
+        trackIndex.set (randomtrackindex)
+        console.log ($trackIndex)
         artists = tracks[randomtrackindex].Artist
         trackindex = randomtrackindex;
 
@@ -172,7 +166,7 @@
 
 <div class="max-w-md mx-auto overflow-hidden md:max-w-6xl pt-20 ">
     <div class="">
-        <VideoPlayer src= "src/lib/trackVideos.json" />
+        <VideoPlayer />
 
        <div class="player">
         <div class="text-center">
@@ -221,7 +215,7 @@
                 <span class="material-symbols-outlined"> fast_rewind </span>
             </button>
             <button id="btnmain" class="btn" on:click={playPause}>
-                <span class="material-symbols-outlined">
+                <span class="material-symbols-outlined"> 
                     {trackPlaying ? "pause" : "play_arrow"}
                 </span>
             </button>
