@@ -1,10 +1,10 @@
 // store.js
 import { writable } from 'svelte/store';
-import VideoPlayer from './components/VideoPlayer.svelte';
+//import VideoPlayer from './components/VideoPlayer.svelte';
 
-export const albumName = writable('Agesless Ashes');
-export const currentAlbum = writable('default-album');
-export const currentTrack = writable('default-track.mp3');
+export const albumName = writable();
+export const currentAlbum = writable();
+export const currentTrack = writable();
 export const trackIndex = writable();
 export const currentAudioSource = writable();
 export const selectedArtistsStore = writable();

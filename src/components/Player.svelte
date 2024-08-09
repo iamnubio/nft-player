@@ -68,10 +68,10 @@
         trackindex = randomtrackindex;
 
         duration = tracks[randomtrackindex].Length;
-        audioSrc = "assets/" + $currentAlbum + "/" + $currentTrack;
-        videoSrc = "assets/videos/" + tracks[randomtrackindex].video;  // Set the video source
+        audioSrc = "Audio/" + $currentTrack;
+        videoSrc = "Video/" + tracks[randomtrackindex].video;  // Set the video source
         audioPlayer.load();
-        instumentalImage = "assets/"  + tracks[randomtrackindex].Image;
+        instumentalImage = "Audio/"  + tracks[randomtrackindex].Image;
         currentTrack.set(audioSrc)
         
         switchTrack();
