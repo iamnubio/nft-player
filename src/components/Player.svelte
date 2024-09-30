@@ -207,7 +207,7 @@
                     {getPercentage}
                     {timeChange}
                     {sliderValue}
-                    thumbsliderImage={"public/Images/Logos/IMG_3464.JPG"}
+                    thumbsliderImage={"public/Images/Logos/REDLIONLOGO.jpg"}
                 />
             </div>
 
@@ -345,9 +345,9 @@
         cursor: pointer;
         appearance: none;
         outline: 0;
-        background: #e7e4e400;
+        background: #adabab00;
         background-image: none;
-        color: rgb(7, 7, 7);
+        color: rgb(245, 239, 239);
         cursor: pointer;
         border: none;
         /* border: 1px solid black;
