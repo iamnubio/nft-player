@@ -174,7 +174,7 @@
            
             <img id="artistimage" 
             class="artistimage"
-            src={"public/Assets/Cover Art.PNG"}
+            src={"public/Assets/OMEGA Cover Art.jpg"}
             alt="artistimage" />
 
                </div>
