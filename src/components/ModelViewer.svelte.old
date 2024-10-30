@@ -1,6 +1,6 @@
 <script>
 
-    export let modelSrc = 'public/Model/TekfritiMaster.glb';
+    export let modelSrc = './Model/TekfritiMaster.glb';
 
 
 <model-viewer src={modelSrc} auto-rotate camera-controls></model-viewer>
