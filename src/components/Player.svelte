@@ -207,7 +207,7 @@
                     {getPercentage}
                     {timeChange}
                     {sliderValue}
-                    thumbsliderImage={"public/Images/Logos/REDLIONLOGO.jpg"}
+                    thumbsliderImage={"./Images/Logos/REDLIONLOGO.jpg"}
                 />
             </div>
 
