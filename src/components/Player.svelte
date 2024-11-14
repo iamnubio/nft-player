@@ -72,7 +72,7 @@
         handleLoadedAudio();
         if ("mediaSession" in navigator) {
             navigator.mediaSession.metadata = new MediaMetadata({
-                title: "Agesless Ashes",
+                title: "OMEGA",
                 artist: artists.toString(),
                 album: "Album",
                 artwork: [

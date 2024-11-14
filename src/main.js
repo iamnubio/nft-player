@@ -14,6 +14,7 @@ const app = new App({
 const updateSW = registerSW({
   onNeedRefresh() {},
   onOfflineReady() {},
+
 });
 
 export default app;

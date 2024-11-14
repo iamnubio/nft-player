@@ -81,9 +81,9 @@
     on:load={playpauseVid}
     on:ended={nextVid}
 
->
+></video>
     <source src={video1} type="video/webm"/>
-</video>
+
 
 
 <style>

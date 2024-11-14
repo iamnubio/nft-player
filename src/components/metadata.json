@@ -1,0 +1,47 @@
+{
+    "name": "Omega NFT Player",
+    "description": "This NFT includes a song and video featuring Kush Nubia and TruNoLies, along with a custom player showcasing track details and visuals.",
+    "image": "/dist/assets/OMEGA_COVER_ART.jpg", 
+    "animation_url": "/dist/videos/Omega-kushnubia.webm", 
+    "audio_url": "/dist/audio/OMEGA-KUSHNUBIA_TRUNOLIES.mp3", 
+    "external_url": "/dist/index.html", 
+    "attributes": [
+      {
+        "trait_type": "Artist",
+        "value": "Kush Nubia"
+      },
+      {
+        "trait_type": "Collaboration",
+        "value": "TruNoLies"
+      },
+      {
+        "trait_type": "Album",
+        "value": "Omega"
+      },
+      {
+        "trait_type": "Track Title",
+        "value": "Omega"
+      },
+      {
+        "trait_type": "Duration",
+        "value": "5:30"
+      },
+      {
+        "trait_type": "Format",
+        "value": "WebM and MP3"
+      }
+    ],
+    "background_color": "#000000",
+    "animation_details": {
+      "mime_type": "video/webm",
+      "video_url": "/dist/Videos/Omega-kushnubia.webm"
+    },
+    "artwork": {
+      "type": "image/jpeg",
+      "art_url": "/dist/assets/OMEGA_COVER_ART.jpg"
+    },
+    "media": {
+      "audio_url": "/dist/audio/OMEGA-KUSHNUBIA_TRUNOLIES.mp3", 
+      "video_url": "/dist/videos/Omega-kushnubia.webm" 
+    }
+  }
