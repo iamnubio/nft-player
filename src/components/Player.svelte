@@ -63,9 +63,9 @@
 
         duration = tracks[randomtrackindex].Length;
         audioSrc = "./Audio/OMEGA-KUSHNUBIA_TRUNOLIES.mp3"
-        videoSrc = "Video/" + tracks[randomtrackindex].video;  // Set the video source
+        videoSrc = "video/" + tracks[randomtrackindex].video;  // Set the video source
         audioPlayer.load();
-        instumentalImage = "Audio/"  + tracks[randomtrackindex].Image;
+        instumentalImage = "audio/"  + tracks[randomtrackindex].Image;
         currentTrack.set(audioSrc)
         
         switchTrack();
@@ -174,7 +174,7 @@
            
             <img id="artistimage" 
             class="artistimage"
-            src={"./Assets/OMEGA_COVER_ART.jpg"}
+            src={"./assets/OMEGA_COVER_ART.jpg" }
             alt="artistimage" />
 
                </div>
